@@ -1,0 +1,3401 @@
+{
+  "utc": "2026-11-03T14:38:59.094659+00:00",
+  "profile_root": "/data-hk/active/peg_public_datasets/experiments/peg_bench_continuation_20261103/profile_final",
+  "scope": "read-only final saved-output verification; no new timed execution, model fitting or inference workload",
+  "all_checks_passed": true,
+  "check_count": 847,
+  "failures": [],
+  "run_count": 42,
+  "unique_file_hashes_verified": 95,
+  "current_source_sha256": "8b317a9a9874c4f79888ebb8b645b4d5884a6f24a72d56361b8ddd68cf95bcda",
+  "checks": [
+    {
+      "name": "current_matches_preparation",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_matches",
+      "passed": true
+    },
+    {
+      "name": "summary_source_matches",
+      "passed": true
+    },
+    {
+      "name": "exact_42_run_grid",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:inputs/synthetic_n100000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:runs/run_n100000_e1_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:sha:runs/run_n100000_e1_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:inputs/synthetic_n100000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:runs/run_n100000_e1_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:sha:runs/run_n100000_e1_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:inputs/synthetic_n100000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:runs/run_n100000_e1_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:sha:runs/run_n100000_e1_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e1_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:runs/run_n100000_e16_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:sha:runs/run_n100000_e16_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:runs/run_n100000_e16_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:sha:runs/run_n100000_e16_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:runs/run_n100000_e16_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:sha:runs/run_n100000_e16_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:runs/run_n100000_e16_w2_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:sha:runs/run_n100000_e16_w2_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:runs/run_n100000_e16_w2_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:sha:runs/run_n100000_e16_w2_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:runs/run_n100000_e16_w2_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:sha:runs/run_n100000_e16_w2_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w2_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:runs/run_n100000_e16_w4_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:sha:runs/run_n100000_e16_w4_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:runs/run_n100000_e16_w4_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:sha:runs/run_n100000_e16_w4_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:inputs/synthetic_n100000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:runs/run_n100000_e16_w4_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:sha:runs/run_n100000_e16_w4_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e16_w4_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:runs/run_n100000_e256_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:sha:runs/run_n100000_e256_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:runs/run_n100000_e256_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:sha:runs/run_n100000_e256_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:runs/run_n100000_e256_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:sha:runs/run_n100000_e256_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:runs/run_n100000_e256_w2_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:sha:runs/run_n100000_e256_w2_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:runs/run_n100000_e256_w2_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:sha:runs/run_n100000_e256_w2_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:runs/run_n100000_e256_w2_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:sha:runs/run_n100000_e256_w2_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w2_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:runs/run_n100000_e256_w4_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:sha:runs/run_n100000_e256_w4_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:runs/run_n100000_e256_w4_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:sha:runs/run_n100000_e256_w4_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:inputs/synthetic_n100000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:runs/run_n100000_e256_w4_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:sha:runs/run_n100000_e256_w4_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n100000_e256_w4_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:inputs/synthetic_n1000000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:runs/run_n1000000_e1_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:sha:runs/run_n1000000_e1_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:inputs/synthetic_n1000000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:runs/run_n1000000_e1_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:sha:runs/run_n1000000_e1_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:inputs/synthetic_n1000000_e1.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:runs/run_n1000000_e1_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:sha:runs/run_n1000000_e1_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e1_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:runs/run_n1000000_e16_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:sha:runs/run_n1000000_e16_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:runs/run_n1000000_e16_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:sha:runs/run_n1000000_e16_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:runs/run_n1000000_e16_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:sha:runs/run_n1000000_e16_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:runs/run_n1000000_e16_w2_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:sha:runs/run_n1000000_e16_w2_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:runs/run_n1000000_e16_w2_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:sha:runs/run_n1000000_e16_w2_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:runs/run_n1000000_e16_w2_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:sha:runs/run_n1000000_e16_w2_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w2_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:runs/run_n1000000_e16_w4_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:sha:runs/run_n1000000_e16_w4_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:runs/run_n1000000_e16_w4_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:sha:runs/run_n1000000_e16_w4_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:inputs/synthetic_n1000000_e16.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:runs/run_n1000000_e16_w4_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:sha:runs/run_n1000000_e16_w4_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e16_w4_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:runs/run_n1000000_e256_w1_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:sha:runs/run_n1000000_e256_w1_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:runs/run_n1000000_e256_w1_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:sha:runs/run_n1000000_e256_w1_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:runs/run_n1000000_e256_w1_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:sha:runs/run_n1000000_e256_w1_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w1_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:runs/run_n1000000_e256_w2_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:sha:runs/run_n1000000_e256_w2_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:runs/run_n1000000_e256_w2_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:sha:runs/run_n1000000_e256_w2_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:runs/run_n1000000_e256_w2_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:sha:runs/run_n1000000_e256_w2_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w2_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:runs/run_n1000000_e256_w4_r0/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:sha:runs/run_n1000000_e256_w4_r0/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r0:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:runs/run_n1000000_e256_w4_r1/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:sha:runs/run_n1000000_e256_w4_r1/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r1:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:metrics_match_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:source",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:environment",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:inference_actual",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:stages",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:positive_inference_timing",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:cpu_aggregation",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:cpu_contains_worker_compute",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:resource_and_workload",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:throughput_denominator",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:environment.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:inputs/synthetic_n1000000_e256.npz",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:runs/run_n1000000_e256_w4_r2/ledger_totals.json",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:sha:runs/run_n1000000_e256_w4_r2/paired_pseudo_date_means.npy",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:daily_shape",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:parallel_repeat_equivalence",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:paired_summary",
+      "passed": true
+    },
+    {
+      "name": "n1000000_e256_w4_r2:one_terminal_per_entity",
+      "passed": true
+    },
+    {
+      "name": "accounting_checks_before_n1000000.json",
+      "passed": true
+    },
+    {
+      "name": "accounting_checks_before_n100000.json",
+      "passed": true
+    },
+    {
+      "name": "accounting_checks.json",
+      "passed": true
+    }
+  ]
+}

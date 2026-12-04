@@ -1,0 +1,9 @@
+{
+  "input_path": "/data-hk/active/peg_public_datasets/sources/uci_online_retail_ii_502/online_retail_II.xlsx",
+  "input_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "input_bytes": 45622278,
+  "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "doi": "10.24432/C5CG6D",
+  "read_started_utc": "2026-11-03T14:30:29.435835+00:00",
+  "protocol_sha256": "1fc6b505b1ec292263d9337ac092126661ae646c47384fa4c743f345a072ebb7"
+}

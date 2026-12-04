@@ -1,0 +1,4 @@
+model,records,seconds,includes
+Ridge,150288,0.059906875001615845,"model deserialization, transforms, prediction; excludes all_features and input read"
+LightGBM,150288,0.46538661200611386,"model deserialization, transforms, prediction; excludes all_features and input read"
+KMeans64,150288,0.06440438999561593,"model deserialization, transforms, prediction; excludes all_features and input read"

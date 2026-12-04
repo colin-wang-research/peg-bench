@@ -1,0 +1,55 @@
+\section{Matched Temporal and Public-Trace Experiments}
+\label{sec:new_experiments}
+
+The evaluation extends to newly trained predictors and public decision tasks. Financial experiments use a common snapshot chronology with nonoverlapping inventory accounting. Cloud capacity and retail inventory supply state-dependent sequential comparisons. Each task specifies its own state transition and cost; numerical utilities are not comparable across domains.
+
+\subsection{Common Forecasts and Inventory Accounting}
+
+Eleven complete one-second BTCUSDT snapshot files cover September 28--October 8, 2025. We use the first five dates for training, the next two for validation, and the final four for testing; an incomplete October 9 file is excluded. These dates precede the original benchmark test period and were part of its training calendar. This constitutes a new temporal split, not an independent temporal replication of the original December comparison.
+
+Ridge, LightGBM, a newly trained Kairos-style VQ64 model, and a continuous-latent control share 43,145 training and 69,028 test forecast windows. Neural models share a training-only VQ-trained convolutional encoder and comparable two-layer, 32-dimensional Transformers; the discrete model uses a 64-code EMA dictionary. Neural inputs use the preceding 64 snapshots ending one second before the forecast timestamp; tabular models additionally receive lagged price returns. This comparison holds forecast indices fixed but does not supply all model families with identical information. This experiment uses simple-return targets in basis points, $y_t^{\mathrm{new},h}=10^4(m_{t+h}/m_t-1)$, for $h\in\{5,20,50\}$ seconds; labels do not cross dates or splits. Neural training standardizes each target using its training-period mean and standard deviation, then converts predictions back to basis points. These targets differ from the historical log returns in Equation~\ref{eq:target}. The new small VQ64 configuration is distinct from the historical checkpoint.
+
+At horizon $h$, the evaluator updates inventory every $h$ seconds and holds it until the next accounting point. For inventory $q_t\in[-1,1]$ BTC,
+\begin{equation}
+ g_t=q_t(m_{t+h}-m_t)-|q_t-q_{t-h}|m_t(f+b_{t-1}/2)10^{-4},
+\end{equation}
+where $f$ is the one-way fee in bps and $b_{t-1}$ is the lagged visible spread in bps. For each date, inventory starts flat at the first retained forecast and is closed, with fees and lagged half-spread charged, at the end of the last retained $h$-step interval. Any remaining tail of the snapshot file is omitted, so terminal points can differ across horizons; models and mappings within a horizon share the same endpoints. Dates are separate sessions. Each evaluated price interval is counted once; cost estimates use no forward return. The ledger assumes price taking and idealized mark-to-mid fills with a spread charge; capital constraints, financing, market impact, and queue dynamics are absent.
+
+Within each of four mapping families, validation selects threshold and smoothing parameter by mean daily P\&L at 3 bps. The threshold grid comprises zero and the 50th, 75th, 90th, and 95th percentiles of absolute validation forecasts; $\rho\in\{0,0.5,0.9,0.99\}$. Actions are then fixed for the 0/1/3/5/10 bps fee scan. Table~\ref{tab:new_inventory} reports the combined mapping. LightGBM leads test RankIC at $h=5$; Ridge leads at $h=20$ and $h=50$. The largest combined-mapping cash estimates instead come from VQ64 at $h=5$ and LightGBM at the two longer horizons; all four models remain negative. These are observed orderings; zero cash contribution is available from inactivity. LightGBM's daily turnover falls from 12,447.5, 2,592.5, and 583.5 BTC under raw signs to 15.78, 5.35, and 2.44 BTC, respectively. Its mean absolute exposure also falls to 0.028, 0.057, and 0.068 BTC. Activity therefore encompasses exposure intensity, not merely whether a smoothed position is nonzero.
+
+\input{tables/new_financial}
+
+VQ64 minus LightGBM has mean daily combined-mapping differences of $66.7$, $-116.0$, and $-364.9$ USDT. Paired day-bootstrap 95\% intervals are $[-83.7,245.5]$, $[-591.9,217.1]$, and $[-1599.5,349.5]$. Comparisons with the continuous control also span zero at all three horizons. These exploratory intervals use common dates, with block lengths one and two and a prespecified 15-comparison family. Four dates cannot establish stable small-sample coverage or persistent ranking differences. Figure~\ref{fig:new_paired} shows paired comparisons.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/new_financial_paired.pdf}
+\caption{New inventory experiment: VQ64 minus each comparator under validation-selected combined mappings at 3 bps plus lagged spread. Blue intervals are pointwise 95\%; gray intervals apply a Bonferroni adjustment over the 15 planned contrasts. The four-date bootstrap is exploratory; adjustment does not remedy the short time span.}
+\label{fig:new_paired}
+\end{figure*}
+
+Snapshot timing remains a qualification. Raw event-arrival records and the exact constructor for these saved arrays are unavailable; related retained constructor code updates the book after crossing a sampling cut. A one-snapshot input lag does not certify historical information availability. The experiment thus supports a comparison conditional on the saved snapshots, not a verified causal replay of the original feed.
+
+\subsection{Cloud Capacity and Inventory Decisions}
+
+The Alibaba 2018 machine-usage trace~\cite{alibaba2018trace} contains 246.9 million rows over approximately eight days. We aggregate valid CPU observations into half-hour means. A training-only coverage rule admits 404 machines; the first 256 fit shared predictors and select mappings, while 148 are reserved from model fitting. A 4/2/2-day chronological split determines prediction and decision evaluation. Capacity has eleven levels from zero to one; changes take one complete interval to become effective. Normalized cost is capacity plus ten times shortfall plus $\lambda$ times the absolute capacity change. Observed usage is an exogenous scenario, not identified demand under arbitrary allocation policies.
+
+The inventory task uses UCI Online Retail~\cite{chen2015retail}, with 541,909 source transactions. We select 256 products using only their training-period sales activity. Training spans December 1, 2010--August 31, 2011; September selects parameters; October--November supply 61 decision-evaluation dates. The two-day targets yield 62,720 training windows and 15,360 test label windows, while the inventory ledger contains 15,616 product-days. The final test day remains in the ledger but lacks a complete two-day prediction label. Shared predictors use 28 completed sales days to forecast current-plus-next-day sales, scaled by each product's training mean. Orders arrive the next morning. Cost is $0.05$ times ending inventory plus lost sales plus $\lambda$ per order. Sales are an observed scenario: unobserved demand, real stockouts, procurement margins, and actual lead times are not recovered from transactions. No terminal salvage credit is awarded; ending inventory and outstanding orders are retained.
+
+\input{tables/new_public}
+
+\paragraph{Cloud rankings depend on the test date.}
+In Table~\ref{tab:new_public}, LightGBM has lower test MSE than Ridge (0.00502 versus 0.00555) yet higher decision cost at $\lambda=0.1$. Its daily cost differences from persistence are $-0.0229$ and $+0.0407$ on trace days 6 and 7. Frozen models evaluated on the 148 machines excluded from fitting, using those machines' earlier histories, show the same directional change: $-0.0181$ and $+0.1014$. Over both days, persistence costs 0.582 on these machines, compared with 0.591 for Ridge, 0.624 for LightGBM, and 0.622 for KMeans64. Additional entities therefore do not resolve temporal sensitivity: two test days support a descriptive comparison with no cross-day significance claim.
+
+\paragraph{A stronger inventory baseline changes the effect size.}
+LightGBM reduces mean cost by 21.66\% relative to the same-weekday forecast but only 2.57\% relative to Ridge. The latter difference, $-0.02643$ per product-day, decomposes into $-0.04983$ in shortfall cost, $+0.02678$ in holding cost, and $-0.00338$ in order cost. The improvement thus trades additional inventory for fewer lost sales and orders. Table~\ref{tab:new_public_paired} reports all three paired contrasts under a common resampling analysis.
+
+\input{tables/new_public_paired}
+
+For each block length, 19,999 circular date-block resamples share indices across all products and contrasts. We resample completed daily outcomes, preserving original state trajectories. For LightGBM--Ridge, Bonferroni intervals for the three displayed contrasts are $[-0.05117,-0.00513]$ and $[-0.05516,-0.00191]$ at seven- and fourteen-day blocks. All three contrasts exclude zero at both block lengths, including this adjustment. The Ridge comparison was added after inspecting results: these intervals are exploratory, and the three-contrast adjustment does not account for all model and analysis choices. The evidence concerns frozen policies in one observed-sales simulation, not independently replicated operational savings.
+
+\subsection{State Continuity and Computational Scale}
+
+Real-trace evaluations cover 38,784 machine intervals and 15,616 product-days. To examine computation separately from empirical support, we also evaluate deterministic synthetic trajectories at $10^4$, $10^5$, and $10^6$ total events, with one or sixteen independent entity states. Splitting each trajectory into consecutive chunks of 1,137 events preserves every final state field exactly relative to uninterrupted replay in all six settings. Inventory, cash, and accounting state carry across chunks; liquidation occurs only at the final endpoint.
+
+With one CPU worker and three repetitions, median times for one million events are 8.84 seconds for a single entity and 11.06 seconds for sixteen entities; chunked replay takes 10.29 and 10.75 seconds. Timing includes synthetic event generation, action mapping, accounting, and final closing. It excludes input I/O, model inference, and event-file output. These measurements establish state-preserving serial replay at the tested synthetic scale; they do not measure parallel speedup or end-to-end real-trace throughput. Reading 246.9 million cloud source rows is a separate preprocessing workload.

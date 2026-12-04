@@ -1,0 +1,38 @@
+% Generated from the frozen experiment records; integrate alongside prior studies.
+\section{Dependence, Retail, and Runtime Extensions}
+\label{sec:dependent_extension}
+We executed the previously specified dependent-path calibration, earlier-year retail replication, and complete-pipeline profiling. These results supplement the completed independent-episode and 2011 retail studies; they do not change their original empirical identity.
+
+\paragraph{Dependent-path calibration.}
+For $\rho\in\{0,0.8,0.98\}$, we generated 500 independent longest paths from the four-state transition $P_\rho=\rho I+(1-\rho)\mathbf{1}\mathbf{1}^\top/4$, starting uniformly with flat inventory. A day comprises 12 transitions, and nested prefixes contain 16, 64, or 256 days. Always-long, always-short, and signal-following policies share signals but maintain their own inventories; each prefix pays its own terminal cost, with no daily reset. Forward propagation provides exact finite-horizon expected differences, independently checked against closed-form finite-horizon values under stationary signal initialization. The always-long minus always-short contrast has zero expectation and nonzero pathwise variance.
+
+We resample paired realized daily increments with circular block lengths one and four, using 1,999 resamples per cell. Pointwise 95\% intervals and two-contrast Bonferroni intervals are reported separately; Wilson Monte Carlo intervals use the 500 independent long paths. Prefix sizes and block choices share paths. At 256 days and $\rho=0.98$, the null pointwise coverage is 47.6\% (Wilson 95\% interval 43.3--52.0\%) for one-day blocks and 77.0\% (73.1--80.5\%) for four-day blocks. Corresponding false-positive rates are 52.4\% and 23.0\%. Thus correct accounting and longer evaluation paths do not ensure calibrated intervals with these fixed short blocks. Figure~\ref{fig:dependent_coverage} shows all dependence levels and both contrasts; the archive retains both interval families.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/new_evidence/dependence_coverage.pdf}
+\caption{Dependent-path calibration. Points show empirical coverage of nominal 95\% paired intervals across 500 independent longest paths; error bars are Wilson Monte Carlo intervals. At strong persistence, fixed one- and four-day blocks remain below nominal coverage.}
+\label{fig:dependent_coverage}
+\end{figure*}
+
+\paragraph{Earlier-year frozen retail replication.}
+UCI Online Retail II supplies a 2009--2010 assessment at the same merchant. Training ends August 31, mapping selection uses September 1--15, model selection uses September 16--30, and testing spans October--November 2010. Training-only eligibility selects 256 products; predictions use completed 28-day histories and targets do not cross the training boundary. The candidate set is seasonal persistence, Ridge ($\alpha=100$), and LightGBM (200 trees, 31 leaves). Mapping safety factors from $\{1,1.5,2,3\}$ and both selected model IDs are frozen before test aggregation. The simulation uses integer physical inventories, one-day lead time, once-only arrivals, and no terminal salvage.
+
+At primary ordering fee 0.1, LightGBM selected safety attains normalized mean cost 0.88134791 versus Ridge 0.91706784, a 3.90\% reduction. Their paired cost difference is $-0.03572$; three-contrast Bonferroni intervals are $[-0.05021,-0.02252]$ with seven-day blocks and $[-0.04704,-0.02524]$ with fourteen-day blocks. LightGBM selected versus fixed safety has difference $-0.07717$, with adjusted intervals $[-0.09942,-0.05413]$ and $[-0.10214,-0.05156]$. Both prediction-MSE and utility selection choose LightGBM, giving exactly zero incremental selection gain. Figure~\ref{fig:retail_replication} summarizes these three contrasts. LightGBM also leads prediction MSE on this window, so the result is not an additional ranking reversal. All comparisons use 61 shared dates, 19,999 bootstrap draws, and equal product weights; 256 products are not independent temporal replications. Observed sales define a simulated scenario, not an identified business intervention. These date-block intervals condition on fixed products and fitted policies; their real-data coverage is not established by the controlled calibration study.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/new_evidence/retail_replication.pdf}
+\caption{Earlier-year same-merchant retail replication at ordering fee 0.1. A: LightGBM minus Ridge, both with selected safety. C: LightGBM selected safety minus fixed $s=1$. Both panels show pointwise 95\% and three-contrast Bonferroni intervals using seven- and fourteen-day date blocks. B: MSE and utility select the same LightGBM candidate, giving zero selection gain. Negative cost differences favor the first-named candidate.}
+\label{fig:retail_replication}
+\end{figure*}
+
+\paragraph{Complete-pipeline profiling.}
+Two frozen eight-feature Ridge predictors perform actual inference in 14 configurations repeated three times (42 timed subprocess runs): $N\in\{10^5,10^6\}$ input events, $E\in\{1,16,256\}$ entities, and $W\in\{1,2,4\}$ workers with $W>E$ omitted. Elapsed time includes process startup, input decompression, preprocessing, model loading, inference, state accounting, outputs, paired bootstrap, and hashing. Training and development selection are measured separately. Million-event run times range from 1.180 to 3.770 seconds; maximum sampled aggregate process-tree RSS is 532.2 MiB. Figure~\ref{fig:pipeline_profile} reports mean elapsed times and repetition variability. CPU is aggregated over reaped descendants; RSS is sampled every 20ms and counts shared pages per process. Cache state and background host load are uncontrolled. These measurements establish an executable small-model synthetic workload, not real-market throughput or general parallel speedup. Worker/repetition outputs agree with absolute and relative tolerances of $10^{-12}$. A temporary-file sampling race was repaired and all final runs repeated under one frozen source hash.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/new_evidence/pipeline_profile.pdf}
+\caption{Complete-pipeline profile on the declared synthetic workload. Each point averages three full subprocess runs, including actual inference, state accounting, paired bootstrap, output, and hashing. Error bars are run standard deviations; cache and host background load were uncontrolled.}
+\label{fig:pipeline_profile}
+\end{figure*}

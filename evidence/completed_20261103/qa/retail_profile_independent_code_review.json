@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-03T14:34:40.577825+00:00",
+  "review": "independent read-only scientific and implementation review",
+  "priority_0_or_1_findings": [],
+  "retail": {
+    "scope": "earlier year at the same merchant; observed-sales cost simulation, not causal savings",
+    "checks": [
+      "features uses sales[t-28:t] and known weekday; current and next sales are excluded",
+      "xtrain uses t=28 through train_end-2, matching labels sales[t]+sales[t+1] through August 31 only",
+      "selection MSE drops September 30 because next-day target is outside selection; decision ledger retains all 15 dates",
+      "test MSE has 60 labels and ledger has 61 dates, matching the frozen design",
+      "development load checks row date before using quantity or aggregation; XLSX scanning/parsing itself is not a statistical outcome inspection",
+      "training-only positive-day eligibility, lexicographic product selection and scale calculation",
+      "selected safety mapping freezes on first half of September; model IDs freeze on separate second half; evaluate verifies artifact and input hashes before test aggregation",
+      "physical integer units for initial, order, receipt, sold, onhand; previous pending cleared after exactly one receipt; current order cannot fill current sales",
+      "terminal pending retained without credit and final order fee remains charged",
+      "three contrasts are cost(left)-cost(right), so negative favors left; summary utility selection gain equals minus contrast B",
+      "date-wise equal product means then common circular date-block indices for all contrasts; 7/14 blocks, 19999 draws, 3-comparison Bonferroni; no state rerun after resampling",
+      "fee sensitivity reweights ordering indicator with fixed inventory/action paths"
+    ],
+    "source_matches_frozen_hash": true
+  },
+  "profile": {
+    "checks": [
+      "actual inference is x @ frozen fitted coefficients per entity on every timed child run; generator stores observations and later outcomes only",
+      "model fitting, threshold mapping and development selection recorded separately; input generation excluded from timed execution as declared",
+      "Popen-start through exit wall includes interpreter startup, decompression, preprocessing, model load, actual inference, ledger, report, bootstrap and hashing",
+      "per-worker inference and ledger timing sums are labeled worker-seconds and not added to elapsed parent stage timings",
+      "ProcessPoolExecutor context joins/reaps workers before measured child exits; wait4 rusage accounts for root plus its reaped descendants",
+      "RSS uses recursive live process tree and is explicitly sampled at 20ms; shared pages counted per process and short peaks may be missed",
+      "I/O per-PID observations are supplemented by worker final snapshots; cache and missed late-exit I/O caveats are declared",
+      "independent entity parallelism with sequential within-entity chunk carry; each entity pays terminal once per candidate",
+      "N counts source events and candidate updates are 2N; 42 grid runs exclude W>E",
+      "paired pseudo-date summaries are explicitly computational outputs, not actual calendar dates or coverage evidence"
+    ],
+    "source_matches_preparation_hash": true
+  },
+  "nonblocking_findings": [
+    "Retail protocol uses negative-clipped predictions for both MSE and policy evaluation; this is frozen and disclosed, so comparison must retain this exact estimand",
+    "Profile source/model identities are recorded but cached metrics reuse does not independently enforce those hashes; current preparation and review source hashes match. Do not change source/models or reuse an old output directory for a later protocol",
+    "Profiling sum-RSS is sampled and counts shared pages per process; report it as such, not exact unique physical memory",
+    "No heavy validation or independent retraining was performed during this code review"
+  ],
+  "files_sha256": {
+    "research/kdd2027/prospective_20261103/retail_replication.py": "430c2d4984aa405e9ba973f69db70e283613ccaed9e74be3eda01aa1088bc6e8",
+    "research/kdd2027/prospective_20261103/test_retail_replication.py": "54bb7f76d5fe87578d56ab87beb3d5e4c4d03c29d61027cf8f4dd654d2506392",
+    "research/kdd2027/prospective_20261103/profile_pipeline.py": "5b0d2cae670dd74ac2a8e25e919b363268997242e90d7e115f48b9ec63e6d715",
+    "research/kdd2027/prospective_20261103/test_profile_pipeline.py": "0cee50c7695aa2077f0b6fd0b17792233fe72d18edbdc4c0f23a274b3d77ffb5",
+    "arxiv_submission/research_design.tex": "048211b659c0dc4d443c6240e7e60668a46c80d3439a5a1a38ea0b9c71fd55ac",
+    "/data-hk/active/peg_public_datasets/experiments/peg_bench_continuation_20261103/retail/FROZEN_PROTOCOL.json": "1fc6b505b1ec292263d9337ac092126661ae646c47384fa4c743f345a072ebb7",
+    "/data-hk/active/peg_public_datasets/experiments/peg_bench_continuation_20261103/profile/protocol.json": "efc34c60adb7db67bb4c3fdbcc9434242eb232063093993b2073bc38ed50fa5f"
+  }
+}

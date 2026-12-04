@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "audited_utc": "2026-11-03T14:34:45.044255+00:00",
+  "unit_tests": 7,
+  "independent_scalar_replays": {
+    "paths": [
+      "Seasonal:fixed",
+      "Seasonal:selected",
+      "Ridge:fixed",
+      "Ridge:selected",
+      "LightGBM:fixed",
+      "LightGBM:selected"
+    ],
+    "products_each": 3,
+    "days_each": 61,
+    "total_product_day_checks": 1098
+  },
+  "verified": [
+    "selection lock precedes test access",
+    "all scientific frozen hashes match",
+    "61 test dates and 256 products",
+    "independent scalar one-day-lead replay matches 18 product paths",
+    "24 scenario means equal original daily means",
+    "cost components sum to totals",
+    "fee scans leave holding and shortage unchanged",
+    "all saved bootstrap quantiles reproduced",
+    "selection contrast B exactly zero in every resample"
+  ],
+  "manifest_note": "Initial MANIFEST.json was written before evaluate.log stdout flush; FINAL_MANIFEST.json records final log and all finalized artifacts.",
+  "original_manifest_postflush_differences": [
+    "evaluate.log"
+  ]
+}

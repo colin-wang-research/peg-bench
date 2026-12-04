@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: product and design contracts encode the approved direction
+ok 1 - product and design contracts encode the approved direction
+  ---
+  duration_ms: 3.00876
+  type: 'test'
+  ...
+# Subtest: poster assets and self-hosted fonts are present and identity safe
+ok 2 - poster assets and self-hosted fonts are present and identity safe
+  ---
+  duration_ms: 1.553945
+  type: 'test'
+  ...
+# Subtest: page follows the approved eight-part narrative
+ok 3 - page follows the approved eight-part narrative
+  ---
+  duration_ms: 0.93159
+  type: 'test'
+  ...
+# Subtest: application scenarios are useful but never presented as evidence
+ok 4 - application scenarios are useful but never presented as evidence
+  ---
+  duration_ms: 72.629152
+  type: 'test'
+  ...
+# Subtest: limitations consolidate every required scientific boundary
+ok 5 - limitations consolidate every required scientific boundary
+  ---
+  duration_ms: 0.734472
+  type: 'test'
+  ...
+# Subtest: deployed page omits excluded identity and venue text
+ok 6 - deployed page omits excluded identity and venue text
+  ---
+  duration_ms: 2.602498
+  type: 'test'
+  ...
+# Subtest: all local page references resolve and all fragment links have targets
+ok 7 - all local page references resolve and all fragment links have targets
+  ---
+  duration_ms: 16.114255
+  type: 'test'
+  ...
+# Subtest: CSS implements the poster system and mobile reading contract
+ok 8 - CSS implements the poster system and mobile reading contract
+  ---
+  duration_ms: 5.022677
+  type: 'test'
+  ...
+# Subtest: 404 page uses the current responsive navigation and button classes
+ok 9 - 404 page uses the current responsive navigation and button classes
+  ---
+  duration_ms: 593.489151
+  type: 'test'
+  ...
+# Subtest: small text on soft bands uses an AA poster color
+ok 10 - small text on soft bands uses an AA poster color
+  ---
+  duration_ms: 4.07099
+  type: 'test'
+  ...
+# Subtest: table wrappers do not advertise obsolete scrolling
+ok 11 - table wrappers do not advertise obsolete scrolling
+  ---
+  duration_ms: 3.369363
+  type: 'test'
+  ...
+# Subtest: ranking animation has the approved timing and a static fallback
+ok 12 - ranking animation has the approved timing and a static fallback
+  ---
+  duration_ms: 68.363171
+  type: 'test'
+  ...
+# Subtest: fragment restoration preserves section and skip-link target intent
+ok 13 - fragment restoration preserves section and skip-link target intent
+  ---
+  duration_ms: 25.945732
+  type: 'test'
+  ...
+# Subtest: fragment restoration yields to user navigation before delayed motion is ready
+ok 14 - fragment restoration yields to user navigation before delayed motion is ready
+  ---
+  duration_ms: 887.899638
+  type: 'test'
+  ...
+# Subtest: a new fragment choice re-enables restoration after earlier user navigation
+ok 15 - a new fragment choice re-enables restoration after earlier user navigation
+  ---
+  duration_ms: 10.192521
+  type: 'test'
+  ...
+# Subtest: reduced motion and malformed fragments never trigger restoration
+ok 16 - reduced motion and malformed fragments never trigger restoration
+  ---
+  duration_ms: 3.291373
+  type: 'test'
+  ...
+# Subtest: metadata and error recovery match the anonymous poster identity
+ok 17 - metadata and error recovery match the anonymous poster identity
+  ---
+  duration_ms: 86.271408
+  type: 'test'
+  ...
+# Subtest: controlled contract figure is unique, public-safe, and mobile-adapted
+ok 18 - controlled contract figure is unique, public-safe, and mobile-adapted
+  ---
+  duration_ms: 7.88754
+  type: 'test'
+  ...
+# Subtest: hero visual uses the readable landscape evidence summary
+ok 19 - hero visual uses the readable landscape evidence summary
+  ---
+  duration_ms: 1.541561
+  type: 'test'
+  ...
+# Subtest: typography scale is intentionally legible across the research narrative
+ok 20 - typography scale is intentionally legible across the research narrative
+  ---
+  duration_ms: 0.672141
+  type: 'test'
+  ...
+# Subtest: the 320px hero keeps large type while revealing the reading path
+ok 21 - the 320px hero keeps large type while revealing the reading path
+  ---
+  duration_ms: 0.704132
+  type: 'test'
+  ...
+# Subtest: the tablet hero uses the editorial split composition
+ok 22 - the tablet hero uses the editorial split composition
+  ---
+  duration_ms: 0.54153
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4227.464824

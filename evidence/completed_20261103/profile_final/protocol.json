@@ -1,0 +1,57 @@
+{
+  "accounting": "q_t chosen from x_t and own prior q; reward q_t*y_next-c*abs(q_t-q_previous); terminal c*abs(q_last) once",
+  "block_length_pseudo_dates": 4,
+  "bootstrap_replicates": 1999,
+  "bootstrap_seed": 2026110304,
+  "cache_state": "uncontrolled",
+  "candidate_alphas": [
+    1.0,
+    1000.0
+  ],
+  "candidates": [
+    "ridge_1",
+    "ridge_1000"
+  ],
+  "chunk_events": 8192,
+  "ci": "95% paired percentile interval over aligned synthetic pseudo-date means; no coverage claim",
+  "cost": 0.2,
+  "dates": "64 common relative-horizon bins; aggregate equal entity weights, not actual dates",
+  "decision": "forecast above/below selected threshold sets +1/-1; otherwise retain own position",
+  "entities": [
+    1,
+    16,
+    256
+  ],
+  "features": 8,
+  "input_seed_base": 2026110400,
+  "mapping_n": 1024,
+  "mapping_seed": 2026110302,
+  "max_artifacts_bytes": 2147483648,
+  "max_tree_rss_bytes": 12884901888,
+  "min_free_bytes": 12884901888,
+  "parallelism": "independent entities; no parallelization of a single entity across time",
+  "pseudo_dates": 64,
+  "repeats": 3,
+  "sample_interval_seconds": 0.02,
+  "scope": "synthetic execution benchmark, not financial throughput",
+  "selection_n": 1024,
+  "selection_seed": 2026110303,
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "threshold_grid": [
+    0.05,
+    0.2,
+    0.5
+  ],
+  "time_order": "x_t available at action; y_next accessed only during settlement",
+  "training_n": 4096,
+  "training_seed": 2026110301,
+  "version": "20261103-v1",
+  "workers": [
+    1,
+    2,
+    4
+  ]
+}

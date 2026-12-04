@@ -1,0 +1,7 @@
+contrast,block_days,dates,bootstrap_samples,mean_cost_difference,pointwise_low,pointwise_high,bonferroni_low,bonferroni_high,family_size,left,right,units
+A,7,61,19999,-0.035719932260384564,-0.04755619427535211,-0.024628484160149428,-0.05021346188173719,-0.022516548836512815,3,LightGBM:selected,Ridge:selected,normalized cost per product-day; negative favors left
+B,7,61,19999,0.0,0.0,0.0,0.0,0.0,3,LightGBM:selected,LightGBM:selected,normalized cost per product-day; negative favors left
+C,7,61,19999,-0.0771696858728455,-0.09559060894127734,-0.05836603110766515,-0.09941561812273506,-0.05412749986518014,3,LightGBM:selected,LightGBM:fixed,normalized cost per product-day; negative favors left
+A,14,61,19999,-0.035719932260384564,-0.044814648977095986,-0.02701736522588519,-0.04703859672904119,-0.025243084428822872,3,LightGBM:selected,Ridge:selected,normalized cost per product-day; negative favors left
+B,14,61,19999,0.0,0.0,0.0,0.0,0.0,3,LightGBM:selected,LightGBM:selected,normalized cost per product-day; negative favors left
+C,14,61,19999,-0.0771696858728455,-0.0980679668704396,-0.055843434370442306,-0.10214327819849742,-0.05155944551417625,3,LightGBM:selected,LightGBM:fixed,normalized cost per product-day; negative favors left

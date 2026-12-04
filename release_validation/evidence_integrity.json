@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "files_checked": 310,
+  "omitted_regenerable_inputs": 6,
+  "source_manifest": "research/kdd2027/SOURCE_MANIFEST.json",
+  "failures": [],
+  "scope": "Archive integrity only; numerical checks and reproduction commands are documented separately."
+}

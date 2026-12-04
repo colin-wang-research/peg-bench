@@ -1,1 +1,5 @@
 *.pdf binary
+# Frozen experiment hashes must survive checkout on every platform.
+evidence/completed_20261103/** -text
+research/kdd2027/** -text
+paper/anc/** -text

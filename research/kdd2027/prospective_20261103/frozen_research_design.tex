@@ -1,0 +1,46 @@
+\section{Prospective Research Design}
+\label{app:future_design}
+
+This appendix specifies a prospective experimental protocol to extend current evidence. No experiments under this specification have been run. The design supersedes earlier multi-domain plans in development notes; it focuses on conditions that distinguish reliable evaluation from descriptive rankings.
+
+\subsection{Research Questions and Evidence Layers}
+
+The next contribution tests reliable model comparison and selection under costly sequential decisions with explicit accounting. Three evidence layers answer different questions: (1) a controlled finite task with exact finite-horizon policy values and differences, (2) earlier-year same-merchant retail replication on public data, and (3) complete pipeline computational profiling. Each addresses a specific limitation; none alone establishes the others. Current completed results remain valid development benchmarks.
+
+\subsection{Controlled Dependence Experiment}
+
+\paragraph{Process and policies.}
+Use four observed signal values $z\in\{-1,-1/3,1/3,1\}$ with transition $P_\rho=\rho I+(1-\rho)\mathbf{1}\mathbf{1}^\top/4$ for $\rho\in\{0,0.8,0.98\}$; start $z_0$ uniformly and $q_0=0$. Each evaluation day is 12 consecutive transitions; at $n\in\{16,64,256\}$ days, the horizon is $H=12n\in\{192,768,3072\}$ transitions. Policies observe current $z_t$, own inventory $q_t$, known cost $c=0.2$, and time; actions $a_t\in\{-1,0,1\}$ set $q_{t+1}=a_t$. Reward is $a_tz_{t+1}-c|a_t-q_t|$; deduct $c|a_{H-1}|$ once after the last reward and liquidate to zero. No reset at day boundaries.
+
+Three fixed time-homogeneous policies require no fitting: $L$ (always $+1$), $S$ (always $-1$), $F=\operatorname{sign}(z_t)$. This is an evaluator calibration task. Two contrasts: $D_{\mathrm{null}}=U_L-U_S$ has exactly zero expectation under symmetry but nonzero stochastic variance; $D_{\mathrm{alt}}=U_F-U_L$ includes switching costs with truth computed by forward propagation.
+
+\paragraph{Exact truth and statistics.}
+Propagate the probability distribution over $(z,q)$ forward under $P_\rho$ to compute exact finite-horizon $\mathbb{E}[U]$ and $\mathbb{E}[(U_A-U_B)/n]$. Generate $M=500$ independent longest paths per $\rho$ with distinct recorded seeds; use nested prefixes for three $n$ values. Total independent long paths 1,500; total transitions 4,608,000. Each prefix receives its own terminal charge; longer trajectories continue from the pre-close state. The three policies share exogenous signals but maintain separate inventories. The two block lengths and three prefix lengths give 9,000 bootstrap jobs, each returning both contrasts; nested prefixes are sensitivities, not independent replications.
+
+Aggregate realized net increments into $n$ days with single terminal charge on the final day. Resample already computed paired daily increments with common circular moving-block indices; block lengths $\ell\in\{1,4\}$ days; $B=1999$ resamples. Compute pointwise 95\% percentile intervals and separately 97.5\% intervals for two-contrast Bonferroni family. Report empirical coverage against exact truth, interval width, false positive rate, and Wilson 95\% Monte Carlo uncertainty over $M=500$.
+
+\subsection{Earlier-Year Public Retail Replication}
+
+Use UCI Online Retail II (DOI 10.24432/C5CG6D, CC BY 4.0, 43.5 MB XLSX) covering 2009-12-01 to 2011-12-09. Select 2009-12-01 to 2010-11-30 for earlier-year replication at the same merchant. Splits: training through 2010-08-31; mapping 09-01 to 09-15 (15 days); selection 09-16 to 09-30 (15 days); test 10-01 to 11-30 (61 days). Filter UK, non-cancelled, positive quantity/price, product codes of five digits with an optional uppercase suffix; training eligibility requires at least 30 positive-sales days. Sort the eligible codes and take the first 256, or all if fewer qualify. The scale of each product is its mean daily training sales. Retain source transaction rows unless source documentation identifies duplication; later overlapping dates are excluded.
+
+Three predictors: seasonal persistence, Ridge (\(\alpha\)=100), LightGBM (200 estimators, 31 leaves, 0.05 learning rate, 100 min samples, 4 threads max, deterministic). Input normalized 28-day observed sales plus weekday; target two-day sales. Two mappings per predictor: fixed safety $s=1$ and selected from $\{1,1.5,2,3\}$ on mapping window at $\lambda=0.1$. Test fee grid $\{0,0.1,0.5,1\}$ with fixed-action reweighting. On September 16--30, select among the three frozen selected-mapping candidates by common-label MSE or mean cost at $\lambda=0.1$. Resolve ties in the fixed order seasonal, Ridge, LightGBM, and freeze selected IDs before test outcomes are inspected. Training targets may not cross August 31. Exclude the last period day from two-day MSE when its next-day label is unavailable, while retaining all 61 test decision dates.
+
+One-day lead time; daily sequence: (1) receive prior pending exactly once and clear it, (2) forecast and order $\lceil\max(sf_t-\text{available},0)\cdot\text{scale}\rceil$ physical units, (3) reveal sales, sell $\min(y_t,\text{available})$, record shortage and ending inventory, (4) update state, charge $0.05I_t+\text{shortage}+\lambda\mathbf{1}[Q_t>0]$. Retain the new normalized order as next-day pending. Report final on-hand and in-transit quantities without terminal salvage or future-demand credit; the last order still incurs its placement charge. Initialize separately at each launch (mapping/selection/test) with $\text{onhand}=\lceil2\cdot\text{scale}\rceil/\text{scale}$ and $\text{pending}=0$.
+
+Predeclare three primary contrasts: (A) LightGBM selected-safety minus Ridge selected-safety, (B) utility-selected minus MSE-selected, (C) LightGBM selected minus fixed $s=1$, all at $\lambda=0.1$. Resample common date blocks over all products and candidates; circular lengths 7 and 14; $B=19999$; report pointwise 95\% and three-comparison Bonferroni intervals. First average product costs equally within each date, then average paired differences over dates. Resample these original daily summaries without rerunning state transitions. The estimates condition on fixed entities and fitted policies; they do not measure real-data coverage or regret relative to an unknown best policy. The workload is two fitted predictors, 12 mapping rollouts, three selection rollouts, and at most six test rollouts: 21 state paths and 151,296 product-day updates at 256 products. Four fees give 24 test valuations on six fixed action paths.
+
+\subsection{Computational Profiling}
+
+Benchmark entry from subprocess creation through final paired report. Stages: input/decompression, preprocessing, model load, inference, state ledger, outputs, bootstrap, hashing. Training and mapping/selection are separate once-per-task measurements. Report aggregate peak RSS across the process tree, user+system CPU, wall time, bytes read/written, temporary disk peak. The same small frozen predictor must perform actual inference in every run; forecasts supplied by the generator cannot substitute for model computation. Synthetic sizes $N\in\{10^5,10^6\}$, entities $E\in\{1,16,256\}$, workers $W\in\{1,2,4\}$; skip $W>E$; three repeats; 42 timed runs total. Conditional $N=10^7$ adds 21 runs.
+
+Before each size, verify exact terminal settlement, chunk consistency, once-only charges, and future-information guards. Parallelize independent entities; carry state across time chunks. Use tolerance on numeric arrays; label cache state uncontrolled.
+
+\subsection{Resource Bounds and Stopping Rules}
+
+Current machine: 8 CPUs, 31 GiB RAM (approximately 23 GiB available), 28 GB free disk, no GPU. Run one heavy experiment at once, up to four compute threads: two workers with two threads each, or four workers with one each. Aggregate process-tree peak RSS cap 12 GiB; new output+temporary cap 8 GB; maintain \(\geq\)12 GB free. Retain inputs/provenance and daily results; per-event paths limited to predeclared traces.
+
+Reserve one to four wall hours for the controlled study after pilot timing, up to two hours for retail preparation and evaluation, and one to three hours for the base timing grid. The sequential base reservation is four to nine hours, with a 12~GiB memory cap and up to 6~GB of new files. The conditional ten-million-event tier adds at most three hours and 2~GB if pilot measurements permit. These are reservations, not measured runtimes. Stop on failed accounting checks or exhausted budgets; document repairs without altering frozen selection rules.
+
+\subsection{Scope of the Proposed Study}
+
+A newly generated protocol does not sanitize viewed outcomes. Retain already viewed results as development. Earlier-year retail is new relative to this implementation but same-merchant; limits generalization. Do not label the benchmark a deployment guarantee, profitability result, or calibrated inference for arbitrary dependence. Preserve negative results and resource constraints.

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrr}
+\toprule
+Episodes & Coverage & MC 95\% interval & Width\\
+\midrule
+16 & 92.0\% & [89.29\%, 94.07\%] & 2.86133\\
+64 & 94.2\% & [91.79\%, 95.93\%] & 1.49586\\
+256 & 94.2\% & [91.79\%, 95.93\%] & 0.75596\\
+\bottomrule
+\end{tabular}
+\caption{Conditional coverage of nominal 95\% paired episode-bootstrap intervals for the fixed VQ-decision minus continuous-decision expected-value difference, $-5.56$, at cost $0.2$. Each sample size uses 500 independent sets and 999 bootstrap samples per set. Monte Carlo intervals are Wilson intervals for coverage frequency. Sample sizes use nested episodes; duplicated contrasts and zero-width comparisons do not provide independent calibration evidence. Width is in cumulative task-utility units.}
+\label{tab:minimal_mechanism_evaluation}
+\end{table}

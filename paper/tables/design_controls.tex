@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{0.98\textwidth}{@{}L{2.5cm}L{5.0cm}Y@{}}
+\toprule
+Design choice & Comparison enabled & Scope \\
+\midrule
+Common 90-day period & Compares models over the same chronological splits and market dates. & One period; the six panels share the test dates. \\
+BTC/ETH on Binance/OKX & Includes four asset--venue streams in each view, with daily segment boundaries. & Two assets and two venues. \\
+60/15/15-day split & Separates model fitting, validation selection, and testing. & Fifteen test days for uncertainty estimates. \\
+Two views, three horizons & Compares $h\in\{5,20,50\}$ in one-second and book-depletion bars. & One-second results are primary; the book-depletion threshold is unavailable. \\
+3 bps primary fee; 0--10 bps sensitivity & Compares predictive and active post-cost leaders at a common fee, with additional fee settings. & Actions can change with the fee; sensitivity is joint with the mapping. \\
+Four fixed-forecast mappings & Compares signs, thresholding, smoothing, and their combination with validation-selected parameters. & Split-concatenated scores; the combined family also changes the selection criterion. \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation design and scope of the resulting comparisons.}
+\label{tab:design_controls}
+\end{table*}

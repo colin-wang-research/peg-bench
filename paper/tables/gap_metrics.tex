@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcC{1.05cm}C{1.20cm}C{0.85cm}C{0.70cm}@{}}
+\toprule
+\thead{Panel} & \thead{$h$} & \multicolumn{1}{c}{\thead{Metric\\Gap}} & \multicolumn{1}{c}{\thead{Kendall\\$\tau_b$}} & \multicolumn{1}{c}{\thead{RR@1}} & \thead{$n$} \\
+\midrule
+Time & 5 & 0.228 & -0.316 & 1.000 & 5 \\
+Time & 20 & 0.200 & -0.105 & 1.000 & 5 \\
+Time & 50 & -0.044 & -0.200 & 1.000 & 5 \\
+Volume & 5 & -0.978 & -0.913 & 1.000 & 4 \\
+Volume & 20 & 0.161 & -0.548 & 1.000 & 4 \\
+Volume & 50 & -0.994 & -1.000 & 1.000 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Supplementary rank agreement including zero-turnover outcomes; $n$ is the number of common methods. Metric Gap is the Pearson correlation between RankIC and 3 bps proxy scores; Kendall $\tau_b$ preserves ties. RR@1 indicates top-method disagreement, with method identifier breaking exact ties. Including inactivity distinguishes this comparison from Table~\ref{tab:clean_active}.}
+\label{tab:gap_audit}
+\end{table}

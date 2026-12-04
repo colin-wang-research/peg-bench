@@ -2,7 +2,25 @@
 
 > Research site: [computational-decision-lab.github.io/peg-bench](https://computational-decision-lab.github.io/peg-bench/)
 
-PEG-Bench audits predictive rankings against post-cost proxy-score rankings in cryptocurrency limit-order-book data. The evaluator applies mapped exposures to historical forward-return labels and subtracts fee/impact proxies. The [research site](https://computational-decision-lab.github.io/peg-bench/) presents the released summaries, protocol, uncertainty notes, and public release boundary; the arXiv revision uses the proxy interpretation described below.
+## December 2026 update: matched evaluation and completed extensions
+
+PEG-Bench separates observed rankings, paired uncertainty, and frozen model-selection value. The updated research release adds candidate-specific state accounting, matched finance and public-trace simulation code, finite-task evaluation, and the three experiments completed on November 3, 2026.
+
+- [Updated paper (PDF)](paper/main.pdf) and [buildable LaTeX source](paper/README.md).
+- [Research code and reproduction commands](research/kdd2027/README.md).
+- [Dependent-path calibration, earlier-year retail, and pipeline profiling](research/kdd2027/prospective_20261103/README.md).
+- [Frozen extension evidence and provenance](evidence/completed_20261103/README.md).
+- [Release validation and remaining limitations](release_validation/README.md).
+
+The dependent-path study retains the observed undercoverage: at persistence 0.98 over 256 days, nominal 95% null intervals cover in 47.6% / 77.0% of repetitions with one- / four-day blocks. The 2010 same-merchant retail assessment finds a 3.90% simulated cost reduction for selected LightGBM versus selected Ridge, but both selection rules choose LightGBM and incremental selection gain is zero. These results do not replace the exploratory 2011 retail comparison (2.57%). The 42-run profile comprises 14 configurations with three repetitions each, using two small eight-feature Ridge predictors; it is not a market-throughput or general parallel-speedup claim.
+
+Synthetic checks can run without market data. The retail reproduction uses a separately downloaded UCI Online Retail II workbook. Historical financial replay remains limited by unavailable matched source data and forecasts; publishing its code does not remove that limitation. The existing research website and historical archive below describe the earlier proxy study.
+
+**Executable scope:** the new research suite passes 74 tests; use `make test-research` after installing its [pinned requirements](research/kdd2027/requirements.txt). The legacy root suite still has two import failures because the historical `peg_bench.data.window_index` and `peg_bench.data.panel_builder` sources were absent from the published archive and could not be recovered. Other archived preprocessing commands also reference that missing package. They are not certified runnable by this release; see [the validation record](release_validation/README.md). Historical modules were not reconstructed from tests or substituted with new implementations.
+
+## Historical proxy release
+
+The historical evaluator applies mapped exposures to forward-return labels and subtracts fee/impact proxies. The [research site](https://computational-decision-lab.github.io/peg-bench/) presents those released summaries, protocol, uncertainty notes, and public release boundary. They remain distinct from the cash-ledger and inventory-cost estimands in the updated paper.
 
 This public research release provides the benchmark protocol, evaluator-facing artifacts, normalized evidence, and table/figure reproduction assets while excluding the underlying commercial market-data payloads and benchmark-ready processed arrays derived from them.
 

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "tests": 7,
+  "seconds": 0.155,
+  "command": "python -m unittest discover -s research/kdd2027/prospective_20261103 -p test_retail_replication.py -v",
+  "test_source_sha256": "54bb7f76d5fe87578d56ab87beb3d5e4c4d03c29d61027cf8f4dd654d2506392",
+  "recorded_utc": "2026-11-03T14:31:01.880956+00:00",
+  "checks": [
+    "one-day lead and once-only receiving",
+    "terminal pending order charge",
+    "integer unit rounding and normalization",
+    "fixed-action fee reweighting",
+    "future sales excluded from current features",
+    "two-day labels do not cross splits",
+    "shared bootstrap indices and degenerate zero contrast"
+  ]
+}

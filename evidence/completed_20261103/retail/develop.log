@@ -1,0 +1,1 @@
+{"status": "selection_frozen_before_test", "selected_safeties": {"Seasonal": 1.0, "Ridge": 2.0, "LightGBM": 1.5}, "mse_selected_model": "LightGBM", "utility_selected_model": "LightGBM", "development_seconds": 75.52759595902171}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-10-19T11:31:32+08:00",
+  "status": "frozen_before_reading_fit_actions_or_results",
+  "experiment": "minimal_mechanism_20261019",
+  "scope": "One fully observed finite-horizon environment; conditional evaluation of one frozen fitted policy library, not population-level neural training or cross-domain calibration.",
+  "environment": {
+    "horizon": 12,
+    "signal_values": [
+      -1,
+      -0.3333333333333333,
+      0.3333333333333333,
+      1
+    ],
+    "transition_diagonal": 0.85,
+    "transition_off_diagonal": 0.05,
+    "nuisance_states": 4,
+    "nuisance_transition": "independent_uniform_each_step",
+    "initial_signal": "uniform",
+    "initial_nuisance": "uniform",
+    "initial_inventory": 0,
+    "actions": [
+      -1,
+      0,
+      1
+    ],
+    "reward": "a_t*z_(t+1)-cost*abs(a_t-q_t); at t=11 additionally subtract cost*abs(a_t)",
+    "inventory_transition": "q_(t+1)=a_t, terminal closure to zero after last reward",
+    "information": "All methods observe the same current signal/nuisance history of length one plus inventory,time,cost; no next-state access."
+  },
+  "methods": [
+    "continuous_recon",
+    "vq_recon",
+    "continuous_pred",
+    "vq_pred",
+    "continuous_decision",
+    "vq_decision",
+    "continuous_headonly",
+    "vq_headonly"
+  ],
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "costs": [
+    0,
+    0.1,
+    0.2,
+    0.4,
+    0.6,
+    0.9
+  ],
+  "training_costs": [
+    0,
+    0.2,
+    0.6
+  ],
+  "primary_cost": 0.2,
+  "cost_roles": {
+    "0": "training_cost_sensitivity",
+    "0.1": "held_out_interpolation",
+    "0.2": "primary_training_cost",
+    "0.4": "held_out_interpolation",
+    "0.6": "training_cost_sensitivity",
+    "0.9": "held_out_extrapolation"
+  },
+  "policy_input": "action_tables.csv with method,model_seed,cost,t,z,nuisance,q,prediction,action,prob_minus,prob_zero,prob_plus; deterministic action field defines evaluation policy; all states including counterfactual inventories required.",
+  "prediction_target": "realized next-step signal z_(t+1); MSE is unweighted mean over complete independent episodes and their 12 steps.",
+  "mapping_selection": {
+    "owner": "training implementation",
+    "episodes": 4096,
+    "split": "dedicated mapping-validation, independent of selection-validation and all test sets",
+    "candidate_alpha": [
+      0,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "costs": [
+      0,
+      0.2,
+      0.6
+    ],
+    "objective": "mean actual episode utility averaged equally over training costs; one alpha per fitted predictor frozen across all evaluation costs",
+    "action": "argmax_a(a*prediction-alpha*cost*abs(a-q)-I_last*alpha*cost*abs(a))",
+    "action_tie_order": [
+      0,
+      -1,
+      1
+    ],
+    "alpha_tie_order": "listed_grid_order"
+  },
+  "primary_contrasts": [
+    {
+      "id": "vq_decision_minus_continuous_decision",
+      "candidate": "vq_decision",
+      "reference": "continuous_decision"
+    },
+    {
+      "id": "vq_pred_minus_continuous_pred",
+      "candidate": "vq_pred",
+      "reference": "continuous_pred"
+    },
+    {
+      "id": "continuous_decision_minus_continuous_headonly",
+      "candidate": "continuous_decision",
+      "reference": "continuous_headonly"
+    },
+    {
+      "id": "vq_decision_minus_vq_headonly",
+      "candidate": "vq_decision",
+      "reference": "vq_headonly"
+    }
+  ],
+  "exact_truth": {
+    "method": "finite-state backward dynamic programming, averaging over fresh nuisance and Markov signal transitions including final liquidation",
+    "arithmetic": "double precision finite-state summation; not Monte Carlo truth; verify against independent environment dynamic program and analytic test policies",
+    "initial_distribution": "uniform signal and nuisance, q=0",
+    "aggregate": "equal average expected utility across the three fixed fitted seeds; not average action ensemble"
+  },
+  "test": {
+    "episodes": 4096,
+    "episode_rng_seed": 911019,
+    "bootstrap_rng_seed": 912019,
+    "bootstrap_repetitions": 1999,
+    "confidence_level": 0.95,
+    "resampling": "IID complete-episode pairs; all methods, costs and seed outputs share the same resampled episode IDs",
+    "seed_handling": "For each episode, average utility across the three fixed fitted policies per method, then form contrasts and bootstrap complete episodes. Report per-seed exact utility and sample utility with seed standard deviation separately; no pooling of seeds as independent episodes.",
+    "multiplicity": "Pointwise 95% intervals for all planned contrasts/costs; additionally Bonferroni four-contrast familywise 95% intervals only at primary cost 0.2. Other costs are sensitivity analyses; no universal significance declaration.",
+    "trajectory_storage": "Every test episode and step retained for every fitted policy and cost in compressed NumPy arrays, with exogenous states, prior inventory, actions, gross/switching/terminal components and rewards; all returns also CSV.gz."
+  },
+  "coverage": {
+    "sample_sizes": [
+      16,
+      64,
+      256
+    ],
+    "replications": 500,
+    "bootstrap_repetitions": 999,
+    "confidence_level": 0.95,
+    "episode_rng_seed": 913019,
+    "bootstrap_rng_seed": 914019,
+    "design": "500 independent sets each containing 256 complete episodes; n16/64/256 are prespecified nested prefixes within each replicate. All costs/contrasts use common exogenous episodes and common resampling indices within a replicate.",
+    "truth": "exact seed-averaged policy value contrast for the frozen fitted library at each cost",
+    "outputs": [
+      "observed_pointwise_coverage",
+      "Wilson_95_percent_Monte_Carlo_interval",
+      "interval_width",
+      "empirical_bias",
+      "coverage_failure_count",
+      "zero_exclusion_rate"
+    ],
+    "interpretation": "Conditional coverage for this task and fixed policies. Cost/sample-size/contrast estimates share randomness and are not independent replications. No guarantee of 95% coverage; undercoverage reported unchanged.",
+    "null": "A cloned identical policy contrast must be identically zero, producing [0,0]. This checks deterministic algebra only and is not evidence of general empirical null calibration."
+  },
+  "selection": {
+    "candidate_methods": [
+      "continuous_recon",
+      "vq_recon",
+      "continuous_pred",
+      "vq_pred"
+    ],
+    "library": "Four fitted predictors per model_seed; never 12 candidate optimization seeds. Report each seed separately and label any across-seed average descriptive.",
+    "mapping_status": "Each predictor has one mapping frozen by the independent dedicated mapping-validation split before selection. No mapping retuning in selection-validation or test.",
+    "validation_episodes": 64,
+    "replications": 500,
+    "validation_rng_seed": 915019,
+    "rules": [
+      "minimum_validation_MSE",
+      "maximum_validation_actual_episode_utility"
+    ],
+    "tie_order": [
+      "continuous_recon",
+      "vq_recon",
+      "continuous_pred",
+      "vq_pred"
+    ],
+    "cost_handling": "Apply selection separately at each prespecified cost with the same candidate predictors and independently frozen cost-aware actions. Prediction-selected candidate is common across costs because MSE target ignores cost.",
+    "expected_regret": "max exact expected utility within the four-candidate library minus exact expected utility of selected candidate; no look-ahead realized trajectory oracle. Exact values used only after frozen selection for evaluation, not choosing models.",
+    "held_out_test": "The same independent 4096-episode bank, drawn with test.episode_rng_seed, evaluates every frozen selection. It is independent of all 500 selection-validation windows and mapping-validation. Reusing the test bank across selections is explicit; the 500 test outcomes are not treated as independent test sets.",
+    "outputs": [
+      "selection_frequency",
+      "exact_expected_regret_each_rule",
+      "exact_selected_utility_difference",
+      "independent_test_selected_utility_difference",
+      "validation_MSE_and_utility_of_candidates"
+    ],
+    "sampling_uncertainty": "Selection replications estimate variation of the two fixed rules over independent validation sets, conditional on fixed fitted candidates. Test-bank uncertainty is separately episode-based and cannot use selection repetitions as independent test data.",
+    "no_presumed_improvement": true
+  },
+  "resources": {
+    "evaluation_threads": 2,
+    "coverage_chunk_size": 10,
+    "no_retraining": true
+  },
+  "prohibited_claims": [
+    "training-seed population inference from three seeds",
+    "cross-task calibration",
+    "new independent financial validation",
+    "causal superiority from codebook alone",
+    "general superiority from a single environment",
+    "coverage assumed nominal without measurement"
+  ]
+}

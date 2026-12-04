@@ -1,0 +1,99 @@
+{
+  "aggregate_peak_rss_bytes_sampled": 558104576,
+  "candidate_event_updates": 2000000,
+  "cpu_seconds": 1.1445539999999998,
+  "entities": 16,
+  "environment_sha256": "40c3f366ba91f827627ff718b0a3bd791ef62edaeb3165c7800c3a1d5993753b",
+  "events_per_second": 691245.3804598617,
+  "io_tree": {
+    "read_bytes": 4096,
+    "read_chars": 71992445,
+    "write_bytes": 16384,
+    "write_chars": 21221
+  },
+  "max_observed_processes": 5,
+  "measurement": {
+    "cache_state": "uncontrolled",
+    "cpu": "wait4 aggregate user/system usage of child and its reaped descendants",
+    "io": "per-PID maxima including worker final snapshots; OS physical and logical counters; late exit I/O may be missed",
+    "rss": "20 ms sampled sum of process RSS; shared pages counted per process; lower bound on peak",
+    "scope": "synthetic execution benchmark, not financial throughput",
+    "temporary_disk": "20 ms sampled tmp directory bytes; short-lived files may be missed",
+    "wall": "before Popen through process exit after final paired report"
+  },
+  "n": 1000000,
+  "paired": {
+    "bootstrap_replicates": 1999,
+    "bootstrap_seed": 2026110304,
+    "contrast": "ridge_1 minus ridge_1000",
+    "percentile_95": [
+      -0.013085589687625207,
+      -0.011135472020803283
+    ],
+    "point": -0.012125554969444067,
+    "scope": "95% paired percentile interval over aligned synthetic pseudo-date means; no coverage claim"
+  },
+  "repeat": 0,
+  "sample_count": 35,
+  "source_sha256": "8b317a9a9874c4f79888ebb8b645b4d5884a6f24a72d56361b8ddd68cf95bcda",
+  "stages": {
+    "bootstrap": {
+      "self_cpu_seconds": 0.004216345999999982,
+      "self_system_seconds": 0.0018690000000000095,
+      "self_user_seconds": 0.0023230000000000195,
+      "wall_seconds": 0.010129277943633497
+    },
+    "hashing": {
+      "self_cpu_seconds": 0.03443263400000007,
+      "self_system_seconds": 0.018647999999999998,
+      "self_user_seconds": 0.015768000000000004,
+      "wall_seconds": 0.04914918297436088
+    },
+    "inference": {
+      "wall_semantics": "sum over workers, overlaps in parallel; do not add to parent elapsed stages",
+      "worker_cpu_seconds_sum": 0.032755768,
+      "worker_wall_seconds_sum": 0.05369691306259483
+    },
+    "input_decompression": {
+      "self_cpu_seconds": 0.336210662,
+      "self_system_seconds": 0.12893,
+      "self_user_seconds": 0.20726,
+      "wall_seconds": 0.3657392079476267
+    },
+    "model_load": {
+      "self_cpu_seconds": 0.00044860199999996464,
+      "self_system_seconds": 0.00023900000000004473,
+      "self_user_seconds": 0.00020099999999995122,
+      "wall_seconds": 0.0022469189716503024
+    },
+    "outputs": {
+      "self_cpu_seconds": 0.0021737130000000215,
+      "self_system_seconds": 0.0011970000000000036,
+      "self_user_seconds": 0.0009579999999999589,
+      "wall_seconds": 0.03615771105978638
+    },
+    "parallel_inference_and_ledger": {
+      "self_cpu_seconds": 0.048378754999999996,
+      "self_system_seconds": 0.03621099999999999,
+      "self_user_seconds": 0.012150999999999967,
+      "wall_seconds": 0.206738151027821
+    },
+    "preprocessing": {
+      "self_cpu_seconds": 0.22890977,
+      "self_system_seconds": 0.221805,
+      "self_user_seconds": 0.007083000000000006,
+      "wall_seconds": 0.27722340903710574
+    },
+    "state_ledger": {
+      "wall_semantics": "sum over workers, overlaps in parallel; do not add to parent elapsed stages",
+      "worker_cpu_seconds_sum": 0.11066379500000001,
+      "worker_wall_seconds_sum": 0.2030780188506469
+    }
+  },
+  "startup_shutdown_and_unattributed_wall_seconds": 0.4992804201319814,
+  "system_cpu_seconds": 0.578731,
+  "temporary_disk_peak_bytes_sampled": 0,
+  "user_cpu_seconds": 0.565823,
+  "wall_seconds": 1.4466642790939659,
+  "workers": 4
+}

@@ -1,0 +1,20 @@
+% Source: research/kdd2027/experiments/evidence_extensions_20261016/retail_paired_intervals.csv
+% All intervals below use the 20261016 three-contrast reanalysis.
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contrast / block days & Mean difference & 95\% interval\\
+\midrule
+LGBM $-$ Ridge / 7 & $-0.02643$ & $[-0.04660,-0.00838]$\\
+LGBM $-$ Ridge / 14 & $-0.02643$ & $[-0.05028,-0.00545]$\\
+LGBM $-$ seasonal / 7 & $-0.27693$ & $[-0.38457,-0.17412]$\\
+LGBM $-$ seasonal / 14 & $-0.27693$ & $[-0.40296,-0.17363]$\\
+K64 $-$ LGBM / 7 & $+0.07498$ & $[+0.03956,+0.11241]$\\
+K64 $-$ LGBM / 14 & $+0.07498$ & $[+0.03252,+0.12105]$\\
+\bottomrule
+\end{tabular}
+\caption{Paired inventory costs on the same 61 dates and 256 products, at order coefficient 0.1. Negative differences favor the first model. Intervals are pointwise, using 19,999 shared circular date-block resamples. LGBM denotes LightGBM; K64 denotes KMeans64.}
+\label{tab:new_public_paired}
+\end{table}

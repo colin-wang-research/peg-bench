@@ -1,0 +1,70 @@
+test_alpha_updates_and_pair_filtering (test_aci.ACITest) ... ok
+test_benchmark_baselines (unittest.loader._FailedTest) ... ERROR
+test_evaluator_aggregates_method_panel (test_benchmark_evaluator.BenchmarkEvaluatorTest) ... ok
+test_evaluator_tracks_missing_dates_and_loads_split_plan (test_benchmark_evaluator.BenchmarkEvaluatorTest) ... ok
+test_cost_increases_with_trade_size (test_cost_model.CostModelTest) ... ok
+test_synthetic_pipeline_builds_bars (test_data_pipeline.DataPipelineTest) ... ok
+test_forward_shapes (test_deeplob.DeepLOBTests) ... [W1204 10:30:26.885761274 NNPACK.cpp:61] Could not initialize NNPACK! Reason: Unsupported hardware.
+ok
+test_policy_outputs_valid_shapes (test_dpo.PolicyTest) ... /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/lib/python3.10/site-packages/torch/nn/modules/transformer.py:379: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+ok
+test_gap_report_marks_single_method_as_protocol_target (test_gap_metrics.GapMetricsTest) ... ok
+test_gap_report_with_multi_method_panel (test_gap_metrics.GapMetricsTest) ... ok
+test_realism_ladder_outputs_expected_sections (test_peg_bench.PEGBenchLadderTest) ... ok
+test_peg_bench_dataset (unittest.loader._FailedTest) ... ERROR
+test_peg_bench_panel_builder (unittest.loader._FailedTest) ... ERROR
+test_balanced_prefers_higher_sharpe (test_preference.PreferenceComparatorTest) ... ok
+test_auto_template_tracks_risk_mode (test_preference.PreferenceTemplateResolutionTest) ... ok
+test_explicit_template_is_preserved (test_preference.PreferenceTemplateResolutionTest) ... ok
+test_report_coverage_detects_missing_and_extra_days (test_report_coverage.ReportCoverageTest) ... ok
+test_token_dataset_does_not_cross_segment_boundaries (test_segmented_datasets.SegmentedDatasetTest) ... ok
+
+======================================================================
+ERROR: test_benchmark_baselines (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_benchmark_baselines
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/opt/projects/research/peg-bench-public-20261204/tests/test_benchmark_baselines.py", line 10, in <module>
+    from peg_bench.data.window_index import build_panel_window_index
+ModuleNotFoundError: No module named 'peg_bench'
+
+
+======================================================================
+ERROR: test_peg_bench_dataset (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_peg_bench_dataset
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/opt/projects/research/peg-bench-public-20261204/tests/test_peg_bench_dataset.py", line 10, in <module>
+    from src.data.peg_bench_dataset import PEGBenchPreprocessConfig, build_peg_bench_bundle
+  File "/opt/projects/research/peg-bench-public-20261204/src/data/peg_bench_dataset.py", line 7, in <module>
+    from datetime import UTC, date, datetime, timedelta
+ImportError: cannot import name 'UTC' from 'datetime' (/usr/lib/python3.10/datetime.py)
+
+
+======================================================================
+ERROR: test_peg_bench_panel_builder (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_peg_bench_panel_builder
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/opt/projects/research/peg-bench-public-20261204/tests/test_peg_bench_panel_builder.py", line 11, in <module>
+    from peg_bench.data.panel_builder import build_split_panel
+ModuleNotFoundError: No module named 'peg_bench'
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 19.303s
+
+FAILED (errors=3)

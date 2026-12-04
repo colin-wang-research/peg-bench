@@ -1,0 +1,107 @@
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python -S -m unittest discover -s research/kdd2027/tests -v
+test_bad_cpu_rate_or_interval_or_field_count_rejected (test_cloud_probe.CloudProbeTests) ... ok
+test_partial_last_row_is_not_promoted_to_observation (test_cloud_probe.CloudProbeTests) ... ok
+test_enumeration_cap_and_nonexact_input_are_rejected (test_finite_mdp.ExactMDPTests) ... ok
+test_random_small_enumerated_envelopes_match_dense_dp_exactly (test_finite_mdp.ExactMDPTests) ... ok
+test_same_endpoint_action_hides_interior_switch (test_finite_mdp.ExactMDPTests) ... ok
+test_stochastic_discounted_fixed_policy_value_is_affine (test_finite_mdp.ExactMDPTests) ... ok
+test_block_bootstrap_keeps_adjacent_observations_in_each_block (test_paired_inference.PairedTests) ... ok
+test_common_shock_cancels_in_paired_difference_but_not_own_ci (test_paired_inference.PairedTests) ... ok
+test_different_market_prices_boundaries_and_changed_policy_are_rejected (test_paired_inference.PairedTests) ... ok
+test_family_adjustment_and_reversed_contrast (test_paired_inference.PairedTests) ... ok
+test_invalid_inference_plan_is_rejected (test_paired_inference.PairedTests) ... ok
+test_missing_day_or_entity_and_duplicate_are_rejected (test_paired_inference.PairedTests) ... ok
+test_events_and_days_conserve_pnl_including_terminal_fees (test_recorded_replay.RecordedReplayTests) ... ok
+test_file_outputs_preserve_existing_experiment_and_path_hashes (test_recorded_replay.RecordedReplayTests) ... ok
+test_full_and_chunked_records_match_for_all_four_mappings (test_recorded_replay.RecordedReplayTests) ... ok
+test_recorder_requires_explicit_close (test_recorded_replay.RecordedReplayTests) ... ok
+test_straddling_midnight_requires_observed_mark_and_does_not_publish (test_recorded_replay.RecordedReplayTests) ... ok
+test_terminal_fee_at_midnight_is_on_last_interval_date (test_recorded_replay.RecordedReplayTests) ... ok
+test_all_mapping_families_preserve_state_at_chunk_boundary (test_reference_replay.LedgerTests) ... ok
+test_closed_sessions_cannot_be_extended (test_reference_replay.LedgerTests) ... ok
+test_empty_input (test_reference_replay.LedgerTests) ... ok
+test_first_action_does_not_depend_on_future_price (test_reference_replay.LedgerTests) ... ok
+test_fixed_action_fee_scan_obeys_affine_cash_identity (test_reference_replay.LedgerTests) ... ok
+test_future_prediction_and_nonfinite_values_are_rejected (test_reference_replay.LedgerTests) ... ok
+test_gaps_overlap_price_discontinuities_and_cross_entity_are_rejected (test_reference_replay.LedgerTests) ... ok
+test_hand_calculated_long_short_and_terminal_close (test_reference_replay.LedgerTests) ... ok
+test_inactivity_has_no_cost_or_activity (test_reference_replay.LedgerTests) ... ok
+test_mapping_or_fees_cannot_change_mid_session (test_reference_replay.LedgerTests) ... ok
+test_zero_price_change_loses_exact_open_and_close_fees (test_reference_replay.LedgerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.581s
+
+OK
+EXIT: 0; SECONDS: 5.112
+
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python -m unittest discover -s research/kdd2027/empirical_tests -v
+test_current_and_future_load_not_in_current_features (test_accounting.CloudTests) ... ok
+test_full_bin_delay (test_accounting.CloudTests) ... ok
+test_cash_costs_and_terminal_half_spread (test_accounting.FinancialTests) ... ok
+test_cost_scan_freezes_actions (test_accounting.FinancialTests) ... ok
+test_smoothing_known_inventory (test_accounting.FinancialTests) ... ok
+test_fixed_action_order_cost_scan (test_accounting.RetailTests) ... ok
+test_forecast_uses_only_completed_days (test_accounting.RetailTests) ... ok
+test_order_cannot_satisfy_same_day_sales (test_accounting.RetailTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.609s
+
+OK
+EXIT: 0; SECONDS: 200.404
+
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python research/kdd2027/minimal_mechanism/test_evaluation.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.881s
+
+OK
+EXIT: 0; SECONDS: 6.299
+
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python research/kdd2027/minimal_mechanism/test_mechanism.py
+test_bellman_and_terminal_accounting (__main__.ScientificTests) ... ok
+test_branch_initialization_is_identical (__main__.ScientificTests) ... ok
+test_fixed_action_ties_prefer_zero (__main__.ScientificTests) ... ok
+test_headonly_freezes_representation_and_prediction (__main__.ScientificTests) ... ok
+test_optimal_policy_exact_and_monte_carlo (__main__.ScientificTests) ... ok
+test_seeds_and_features_do_not_contain_future (__main__.ScientificTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 55.101s
+
+OK
+EXIT: 0; SECONDS: 104.482
+
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python -m unittest discover -s research/kdd2027/prospective_20261103 -p test_*.py -v
+test_chunk_carry_matches_whole_path (test_dependence.DependenceTests) ... ok
+test_constant_policy_analytic_and_symmetric_null (test_dependence.DependenceTests) ... ok
+test_forward_expectation_matches_enumerated_paths (test_dependence.DependenceTests) ... ok
+test_future_signal_does_not_affect_current_action (test_dependence.DependenceTests) ... ok
+test_prefix_settlement_does_not_reset_longer_path (test_dependence.DependenceTests) ... ok
+test_seeded_paths_are_reproducible_and_null_nondegenerate (test_dependence.DependenceTests) ... ok
+test_shared_circular_indices_preserve_pairing (test_dependence.DependenceTests) ... ok
+test_wilson_and_invalid_blocks (test_dependence.DependenceTests) ... ok
+test_42_runs_and_no_impossible_entity_parallelism (test_profile_pipeline.ProfilingTests) ... ok
+test_bootstrap_pairing_and_seed_reproducibility (test_profile_pipeline.ProfilingTests) ... ok
+test_no_forecasts_in_source_input_and_real_model_use (test_profile_pipeline.ProfilingTests) ... ok
+test_scalar_chunk_future_terminal_independence (test_profile_pipeline.ProfilingTests) ... ok
+test_subprocess_end_to_end_and_entity_parallel_equivalence (test_profile_pipeline.ProfilingTests) ... ok
+test_future_sales_cannot_change_current_feature (test_retail_replication.RetailProtocolTests) ... ok
+test_integer_rounding_and_normalized_cost (test_retail_replication.RetailProtocolTests) ... ok
+test_one_day_lead_once_only_and_terminal_order (test_retail_replication.RetailProtocolTests) ... ok
+test_protocol_locks_estimand_and_family (test_retail_replication.RetailProtocolTests) ... ok
+test_shared_bootstrap_indices_and_zero_selection_difference (test_retail_replication.RetailProtocolTests) ... ok
+test_split_labels_exclude_next_period (test_retail_replication.RetailProtocolTests) ... ok
+test_state_and_charges_survive_fee_reweighting (test_retail_replication.RetailProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 26.005s
+
+OK
+EXIT: 0; SECONDS: 40.904
+
+COMMAND: /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python -m pip check
+No broken requirements found.
+EXIT: 0; SECONDS: 39.707
+

@@ -1,0 +1,9 @@
+group,model,entities,test_days,mean_cost
+fit_entities,Persistence,256,2,0.5780713537344445
+fit_entities,Ridge,256,2,0.575022118950208
+fit_entities,LightGBM,256,2,0.5869799114855851
+fit_entities,KMeans64,256,2,0.5843588576735852
+heldout_entities,Persistence,148,2,0.5820677970357451
+heldout_entities,Ridge,148,2,0.590846940302047
+heldout_entities,LightGBM,148,2,0.6236796324170294
+heldout_entities,KMeans64,148,2,0.6221647142563715

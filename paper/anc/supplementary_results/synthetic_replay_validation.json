@@ -1,0 +1,224 @@
+{
+  "checks": [
+    {
+      "total_events": 10000,
+      "entities": 1,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    },
+    {
+      "total_events": 10000,
+      "entities": 16,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    },
+    {
+      "total_events": 100000,
+      "entities": 1,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    },
+    {
+      "total_events": 100000,
+      "entities": 16,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    },
+    {
+      "total_events": 1000000,
+      "entities": 1,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    },
+    {
+      "total_events": 1000000,
+      "entities": 16,
+      "exact_state_equality": true,
+      "state_preserved_across_time_chunks": true,
+      "terminal_close_only_once": true
+    }
+  ],
+  "timing": [
+    {
+      "kind": "synthetic",
+      "total_events": 10000,
+      "entities": 1,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[0.0740924820129294, 0.08380423500784673, 0.080323354981374]",
+      "median_wall_seconds": 0.080323354981374,
+      "median_cpu_seconds": 0.0784812720000001,
+      "events_per_second": 124496.79177767012,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 10000,
+      "entities": 1,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[0.08266367201576941, 0.08066432099440135, 0.08011010498739779]",
+      "median_wall_seconds": 0.08066432099440135,
+      "median_cpu_seconds": 0.079437019,
+      "events_per_second": 123970.5470364533,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 10000,
+      "entities": 16,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[0.07603405299596488, 0.09062442000140436, 0.08170338699710555]",
+      "median_wall_seconds": 0.08170338699710555,
+      "median_cpu_seconds": 0.07818556399999999,
+      "events_per_second": 122393.94678159748,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 10000,
+      "entities": 16,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[0.07759296798030846, 0.07836753700394183, 0.08303065798827447]",
+      "median_wall_seconds": 0.07836753700394183,
+      "median_cpu_seconds": 0.0750744029999999,
+      "events_per_second": 127603.85718766441,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 100000,
+      "entities": 1,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[0.90883241101983, 0.8899727009993512, 0.8760348070063628]",
+      "median_wall_seconds": 0.8899727009993512,
+      "median_cpu_seconds": 0.8465971839999997,
+      "events_per_second": 112362.99707587648,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 100000,
+      "entities": 1,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[0.8305073450028431, 0.8944290929939598, 0.905566125002224]",
+      "median_wall_seconds": 0.8944290929939598,
+      "median_cpu_seconds": 0.8349512389999996,
+      "events_per_second": 111803.16112623957,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 100000,
+      "entities": 16,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[0.8740116510016378, 1.0330070880008861, 0.8957579669950064]",
+      "median_wall_seconds": 0.8957579669950064,
+      "median_cpu_seconds": 0.8575880299999996,
+      "events_per_second": 111637.2990077547,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 100000,
+      "entities": 16,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[1.016157011006726, 0.8615595219889656, 0.7887173119815998]",
+      "median_wall_seconds": 0.8615595219889656,
+      "median_cpu_seconds": 0.8590422330000003,
+      "events_per_second": 116068.59125547539,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 1000000,
+      "entities": 1,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[8.841553985985229, 8.530664273013826, 10.13820276799379]",
+      "median_wall_seconds": 8.841553985985229,
+      "median_cpu_seconds": 8.324461417000002,
+      "events_per_second": 113102.28966368386,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 1000000,
+      "entities": 1,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[10.767917796998518, 10.293006043997593, 10.155603455001255]",
+      "median_wall_seconds": 10.293006043997593,
+      "median_cpu_seconds": 8.269842306000001,
+      "events_per_second": 97153.34817889803,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 1000000,
+      "entities": 16,
+      "time_chunk_size": 0,
+      "repeats": 3,
+      "seconds_json": "[11.06339265499264, 11.955644036992453, 9.977092718007043]",
+      "median_wall_seconds": 11.06339265499264,
+      "median_cpu_seconds": 8.261482413000003,
+      "events_per_second": 90388.1866245364,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    },
+    {
+      "kind": "synthetic",
+      "total_events": 1000000,
+      "entities": 16,
+      "time_chunk_size": 1137,
+      "repeats": 3,
+      "seconds_json": "[10.080698006000603, 10.888076981995255, 10.75312150499667]",
+      "median_wall_seconds": 10.75312150499667,
+      "median_cpu_seconds": 8.214431888000007,
+      "events_per_second": 92996.25225431782,
+      "workers": 1,
+      "peak_process_rss_kib_so_far": 325860,
+      "scope": "generation + mapping + ledger + final close; no I/O, training, event persistence or inference"
+    }
+  ],
+  "separate_10000_event_python_peak_bytes": 20962,
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+    "process_threads": "1; no process pool",
+    "cpu_count": 8
+  },
+  "interpretation": "Synthetic deterministic trajectories only. Serial independent entities; chronological chunks carry state. No parallel speedup, billion-event result, real-market accuracy or independence claim. RSS is whole-process cumulative high water, including NumPy and earlier analysis, not isolated ledger memory. tracemalloc reports Python allocations for a separate 10k-event pass only."
+}

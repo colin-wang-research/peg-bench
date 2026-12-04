@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-11-03T14:28:28.188625+00:00",
+  "pilot": false,
+  "protocol_sha256": "b411f23a61058f866c62cf417af4cc1fe9c10b8627245d95dfa43b62e491e83d",
+  "source_sha256": "958d915ca1d9b75693091565109824af36697cfaf10e2eda6d8d173cbb6d511a",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "numpy": "1.26.4",
+  "argv": [
+    "research/kdd2027/prospective_20261103/dependence.py",
+    "--output",
+    "/data-hk/active/peg_public_datasets/experiments/peg_bench_continuation_20261103/dependence_formal"
+  ],
+  "completed_utc": "2026-11-03T14:29:38.161131+00:00",
+  "elapsed_seconds": 69.9670713939704,
+  "bootstrap_jobs": 9000,
+  "bootstrap_repetitions": 1999,
+  "independent_long_paths": 1500,
+  "transitions": 4608000,
+  "peak_rss_bytes": 71397376,
+  "user_cpu_seconds": 60.222651,
+  "system_cpu_seconds": 1.257259,
+  "files": {
+    "FROZEN_RUN.json": "6106bd25179a305c3bd49c8dedffe4b5c7b9ab796cd732cd4d760a0868890171",
+    "PROTOCOL.json": "6cb76332da6b0a30675b27a84d13dff97f9c4d28d8e62e899a5fbea75f536e21",
+    "exact_values.csv": "da88fed2ead37a216234bb932be994effa2cb231a1d1e560e29a56f19e402a9e",
+    "exogenous_rho_0.0.npz": "f6bc11d88277a544633cb95226f693d33be5741d51e13a28fa53519db1151357",
+    "exogenous_rho_0.8.npz": "6579e3a7713241b4b257ef2477718eff8cc3d36055cc2c3d389cd58c093e97a5",
+    "exogenous_rho_0.98.npz": "554f32b0f2eee6e4cd89ba14c862206530dbdc050a4605be8b91ddea0a1793f3",
+    "path_seeds.csv": "290b450858853048fc4f20a43e4a85249adf690fbc61d5efafdce196370908b5",
+    "replications.csv.gz": "f51052c29b38a07be9169cf8bb673aa719e3bb22031975dc6df491310ee0a413",
+    "summary.csv": "63a4dd215bf3224f09180fb250d0092b41d1840921430c990aaa8fef6545e874",
+    "summary.json": "225cd88e5427f4f6f359803f7c34e1b28265b958e289ba9efe6116ca1782ec54",
+    "trace_rho_0.0_rep_0.npz": "4128c7bcdb2e0248570eec4b42e5c3280ec8dbd841e1e272f7e732b70c0d4f51",
+    "trace_rho_0.0_rep_1.npz": "42d8f2ef117cdd786b6603471971c2deea9026f35ceb1f39b3c8ce1b476888ba",
+    "trace_rho_0.0_rep_2.npz": "ae8a69cb7a2d23ae6aa6cc893c25382d4bf2e73c1f4eb1676e7aa02186ff26a7",
+    "trace_rho_0.8_rep_0.npz": "08b8e11dde6f240be3f9fd77fc2eed31f3f2c5738b1a5072a5692ff8102a5904",
+    "trace_rho_0.8_rep_1.npz": "e967d296a26186fba51687cb8d075da1314517792565f869e14f0b5d27f1dd74",
+    "trace_rho_0.8_rep_2.npz": "a90fa5a2a91c051554419d359b0df93b8c76dc48e511c9f32c484755c7dbcb26",
+    "trace_rho_0.98_rep_0.npz": "65adafa6588e9bad7a5ef9f100404b07a900b6476cab06d5068f1e629470764a",
+    "trace_rho_0.98_rep_1.npz": "292f90fe0872e7edce89887f7cc3245bf8323fb6829d1aa617c251345dc520fb",
+    "trace_rho_0.98_rep_2.npz": "8464ae7bcc607ffed58ae72a454a4de6d32c87b9eff60f64aa17272fc8d5b9f4"
+  }
+}

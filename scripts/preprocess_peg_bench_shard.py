@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 import argparse
 import json
 import traceback
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 import yaml
 
@@ -84,7 +84,7 @@ def _write_checkpoint(checkpoint_path: Path, shard_id: int, total: int, done_ite
     failed = sum(1 for item in values if item.get("status") == "failed")
     incomplete = sum(1 for item in values if item.get("status") == "incomplete")
     payload = {
-        "updated_at": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "shard_id": shard_id,
         "total_asset_days": total,
         "completed_asset_days": len(values),

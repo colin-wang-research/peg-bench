@@ -1,0 +1,19 @@
+model_seed,cost,validation_episodes,validation_replications,prediction_selection_mean_expected_regret,utility_selection_mean_expected_regret,mean_exact_selected_utility_difference,mc_standard_error_over_validation_windows,mean_independent_test_selected_utility_difference,fraction_utility_selection_strictly_better,fraction_utility_selection_strictly_worse,test_note
+11,0,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+11,0.1,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+11,0.2,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+11,0.4,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+11,0.6,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+11,0.9,64,500,0.0,0.0022099999999999993,-0.0022099999999999993,0.002209999999999999,-0.002134277343750055,0.0,0.002,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0.1,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0.2,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0.4,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0.6,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+22,0.9,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0.1,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0.2,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0.4,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0.6,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.
+33,0.9,64,500,0.0,0.0,0.0,0.0,0.0,0.0,0.0,One independent 4096-episode test bank reused; validation repetitions are not independent test banks.

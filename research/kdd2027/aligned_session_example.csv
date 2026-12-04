@@ -1,0 +1,3 @@
+entity_id,timestamp_ns,prediction_available_ns,mid,prediction,next_timestamp_ns,next_mid
+synthetic_example,0,0,100,0.001,1000000000,101
+synthetic_example,1000000000,1000000000,101,-0.001,2000000000,100

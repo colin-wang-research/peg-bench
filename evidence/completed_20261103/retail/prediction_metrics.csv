@@ -1,0 +1,4 @@
+model,mse,label_dates,label_windows,decision_dates
+Seasonal,729.097719047634,60,15360,61
+Ridge,249.28423256459362,60,15360,61
+LightGBM,246.7526094719856,60,15360,61

@@ -1,0 +1,5 @@
+{
+  "started_utc": "2026-11-03T14:32:34.662178+00:00",
+  "selection_lock_sha256": "67c4c5ac4f80d62536d3b03f0f3d4099358cc337e42eb75276455e847d73078f",
+  "statement": "Selection lock verified before first test aggregation"
+}

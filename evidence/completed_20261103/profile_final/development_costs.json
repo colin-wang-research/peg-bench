@@ -1,0 +1,27 @@
+{
+  "memory_note": "ru_maxrss is a process-lifetime high-water mark, not isolated development-stage peak",
+  "model_sha256": "02d4d5f77de1519cfb7e3ac27bc951cc13584fea159bb25fd9288a6117eed6a8",
+  "process_lifetime_high_water_rss_bytes_not_stage_peak": 39342080,
+  "scope": "Once-per-task synthetic training/mapping/selection, excluded from 42 timed runs",
+  "selected_id": "ridge_1000",
+  "timing": {
+    "mapping": {
+      "self_cpu_seconds": 0.0020495830000000215,
+      "self_system_seconds": 0.0,
+      "self_user_seconds": 0.0020409999999999873,
+      "wall_seconds": 0.002048487076535821
+    },
+    "selection": {
+      "self_cpu_seconds": 0.0006897430000000204,
+      "self_system_seconds": 0.0,
+      "self_user_seconds": 0.0006820000000000159,
+      "wall_seconds": 0.0006889260839670897
+    },
+    "training": {
+      "self_cpu_seconds": 0.0019782789999999995,
+      "self_system_seconds": 0.0,
+      "self_user_seconds": 0.0019630000000000064,
+      "wall_seconds": 0.0022833560360595584
+    }
+  }
+}

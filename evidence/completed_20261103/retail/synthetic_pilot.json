@@ -1,0 +1,13 @@
+{
+  "status": "synthetic_pilot_pass",
+  "products": 4,
+  "training_labels": 980,
+  "test_dates": 61,
+  "fitted_models": [
+    "Ridge",
+    "LightGBM"
+  ],
+  "bootstrap_rows": 6,
+  "source_sha256": "430c2d4984aa405e9ba973f69db70e283613ccaed9e74be3eda01aa1088bc6e8",
+  "utc": "2026-11-03T14:29:24.042541+00:00"
+}

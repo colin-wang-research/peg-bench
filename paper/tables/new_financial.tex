@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & $h=5$ & $h=20$ & $h=50$\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Predictive RankIC}}\\
+Ridge & 0.1083 & 0.0533 & 0.0168\\
+LightGBM & 0.1379 & 0.0431 & 0.0043\\
+VQ64 & 0.0025 & 0.0098 & -0.0001\\
+Continuous & 0.0290 & 0.0242 & 0.0103\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Mean daily cash P\&L (USDT)}}\\
+Ridge & -597.0 & -212.6 & -497.4\\
+LightGBM & -521.0 & -149.3 & -95.8\\
+VQ64 & -454.3 & -265.3 & -460.7\\
+Continuous & -538.2 & -207.1 & -131.9\\
+\bottomrule
+\end{tabular}
+\caption{Matched snapshot experiment: pooled test Spearman RankIC and mean daily cash P\&L under validation-selected combined mappings, 3 bps per side plus lagged half-spread, at most one BTC. Four common test dates; zero is the no-trade reference. These are inventory-ledger values, not historical proxy scores or capital-normalized returns.}
+\label{tab:new_inventory}
+\end{table}

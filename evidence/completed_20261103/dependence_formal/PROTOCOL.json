@@ -1,0 +1,85 @@
+{
+  "study": "PEG-Bench dependent-path calibration",
+  "specification": "arxiv_submission/research_design.tex, Controlled Dependence Experiment",
+  "role": "formal synthetic evaluator calibration; no model fitting",
+  "signal_values": [
+    -1.0,
+    -0.3333333333333333,
+    0.3333333333333333,
+    1.0
+  ],
+  "rhos": [
+    0.0,
+    0.8,
+    0.98
+  ],
+  "initial_signal_distribution": "uniform",
+  "initial_inventory": 0,
+  "cost": 0.2,
+  "steps_per_day": 12,
+  "sample_days": [
+    16,
+    64,
+    256
+  ],
+  "policies": [
+    "L",
+    "S",
+    "F"
+  ],
+  "policy_definitions": {
+    "L": "always +1",
+    "S": "always -1",
+    "F": "sign(current signal)"
+  },
+  "contrasts": [
+    {
+      "id": "null_L_minus_S",
+      "candidate": "L",
+      "reference": "S"
+    },
+    {
+      "id": "alt_F_minus_L",
+      "candidate": "F",
+      "reference": "L"
+    }
+  ],
+  "independent_long_paths_per_rho": 500,
+  "block_lengths_days": [
+    1,
+    4
+  ],
+  "bootstrap_repetitions": 1999,
+  "intervals": {
+    "pointwise_95": [
+      0.025,
+      0.975
+    ],
+    "bonferroni_two_97_5": [
+      0.0125,
+      0.9875
+    ]
+  },
+  "path_seed_root": 2026110311,
+  "bootstrap_seed_root": 2026110312,
+  "pilot_path_seed_root": 2026110391,
+  "pilot_bootstrap_seed_root": 2026110392,
+  "pilot_paths_per_rho": 8,
+  "pilot_bootstrap_repetitions": 199,
+  "saved_full_trace_replicates_per_rho": [
+    0,
+    1,
+    2
+  ],
+  "terminal_rule": "deduct cost*abs(last action) exactly once for each evaluated prefix; do not modify continuing path inventory",
+  "resampling_unit": "paired daily realized net increments; common circular block starts for both contrasts; no state re-simulation",
+  "estimand": "expected cumulative utility difference divided by number of days",
+  "mc_uncertainty": "95% Wilson interval across independent long paths within each rho/n/block/contrast/interval cell",
+  "scope": "prefix lengths, contrasts, and block lengths share paths and are not independent studies; exact finite-horizon truth is computed by forward state propagation",
+  "limits": {
+    "memory_gib": 12,
+    "output_gib": 1,
+    "minimum_data_disk_free_gib": 12,
+    "wall_seconds": 14400
+  }
+}

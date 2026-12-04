@@ -1,0 +1,19 @@
+\section{Future Research}
+\label{sec:future_research}
+
+The completed studies reveal severe undercoverage for fixed short blocks under strong persistence, no incremental selection gain in the tested finite-task and 2010 retail libraries, and limited same-merchant temporal replication. Remaining work should test transportability and inference methods on genuinely new settings.
+
+\paragraph{Test reliability beyond one fixed policy library.}
+The finite-task and dependent-path experiments measured coverage under independent episodes and three controlled dependence levels. The latter includes a nondegenerate null contrast between distinct equal-value always-long and always-short policies. At the strongest persistence, the tested one- and four-day blocks undercover. These results do not identify a calibrated procedure for empirical financial or retail series, other dependence structures, or different policy libraries. Future work should freeze and compare dependence-aware intervals on new seeds and path lengths, reporting both coverage and width without tuning on the completed paths. Recent work connects benchmark noise to development decisions~\cite{signalnoise2025} and forecasting evaluation to operational conditions~\cite{time2026}; testing these connections under additional sequential processes remains open.
+
+\paragraph{Evaluate frozen selection rules on new public-task windows.}
+In both the finite-task study and the frozen 2010 same-merchant retail replication, prediction-based and utility-based selection chose the same candidate at the primary cost. The next test should preserve this possibility of no gain while using a genuinely uninspected merchant or assessment period. Both rules should use the same candidate set, information, and mapping-search budget, with all choices frozen before examining the new window. For selected models $m_{\rm pred}$ and $m_{\rm dec}$, the test quantity is
+\begin{equation}
+\Delta U_{\rm select}=U_{\rm test}(m_{\rm dec})-U_{\rm test}(m_{\rm pred}),
+\end{equation}
+with utility defined as negative cost. The 2011 comparison remains development evidence for this follow-up; the 2010 window is a completed same-merchant assessment, not cross-business replication. New comparisons should retain Ridge, LightGBM, and simple inventory baselines, report component costs, and use common dates for paired inference. Date-block intervals condition on fixed products and fitted policies, and their real-data coverage is not established by the controlled calibration study. A gain over a weak baseline would not establish improvement over these stronger alternatives.
+
+\paragraph{Separate representation quality from activity reduction.}
+The companion Kairos experiment~\cite{kairos2026} found that the tested VQ models retained nuisance categories despite decision supervision, while joint-trained and head-only policies coincided. PEG-Bench reuses these trajectories to study inference and selection without treating them as independent representation experiments. In subsequent comparisons, independently trained continuous controls, explicit inactivity baselines, and simple hysteresis remain necessary to separate learned signal improvement from reduced trading activity.
+
+Appendix~\ref{app:future_design} records the frozen protocols and execution status for the completed extensions. The optional ten-million-event profile tier was not run. Broader coverage claims require new dependence processes and independent seeds; retail transfer requires a new merchant or uninspected period. The synthetic performance profile does not establish market-scale throughput or parallel scalability.

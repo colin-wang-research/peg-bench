@@ -1,0 +1,61 @@
+{
+  "scope": "Derived results for 2026-10-16 supplemental analysis; no raw data",
+  "files": {
+    "README.md": {
+      "bytes": 4220,
+      "sha256": "ba3e167a6ed98a0d3a615ccdbb83e8456693bd790c37d0d972b72a55b09ccf86"
+    },
+    "cloud_aggregate.csv": {
+      "bytes": 440,
+      "sha256": "c0a61ef48fc005f915f848b16f8c20d902b5189f79723fc5b876d11e4d3ef946"
+    },
+    "cloud_daily_contrasts.csv": {
+      "bytes": 5452,
+      "sha256": "3ca315db9994b153217ee5f1d63aec1f3768eab9b1c1b0222eb823bee15128de"
+    },
+    "cloud_daily_models.csv": {
+      "bytes": 1289,
+      "sha256": "a851bdf3f5624b546e5c5b72f268ed90edb7d50c48f8ddb482392dcd4d3dfd68"
+    },
+    "cloud_entity_day_contrasts.csv": {
+      "bytes": 296796,
+      "sha256": "739c3a63935335ab15609d8cc1fdf28990a63f54c006cf99adbea13be05382e3"
+    },
+    "retail_bootstrap_block_14.npz": {
+      "bytes": 696964,
+      "sha256": "98a505c6a7433f37723418db80725662ea8ecd46713c0d559aca4b566db85a1d"
+    },
+    "retail_bootstrap_block_7.npz": {
+      "bytes": 841372,
+      "sha256": "cfef56e1dfcd8d9a61025ffff40e405226d5f724aaab2d9b9e3ecd47dc8899b5"
+    },
+    "retail_daily_components.csv": {
+      "bytes": 26306,
+      "sha256": "3a4788b7e491b8d5edd3d3b692eb20cdf13a52b7dea4fc7444c7e859fa356970"
+    },
+    "retail_paired_daily.csv": {
+      "bytes": 16814,
+      "sha256": "85db98f6792ca4f32183513ed939a4f76598fedfdd3ec020477c5e3b71b4d6c4"
+    },
+    "retail_paired_intervals.csv": {
+      "bytes": 1643,
+      "sha256": "3ef26e29c1ea68f122a9f9dcb710f4dec450959789d838a98f57614728d6d5b3"
+    },
+    "retail_summary.json": {
+      "bytes": 4485,
+      "sha256": "6e6acf49fe08b6feea5a7d87a7ed51dc5a7cc7152dec43ff3dcda819cfe5f489"
+    },
+    "synthetic_replay_scaling.csv": {
+      "bytes": 3158,
+      "sha256": "b945ee4866f269e3085dedb23164a9f999e0167b549deb4cdeab3d137cf642a2"
+    },
+    "synthetic_replay_validation.json": {
+      "bytes": 8349,
+      "sha256": "ca866f0b250b8291469c73f221a321190364cdef53fc5cba237cfe8b7688ef2e"
+    },
+    "verify_results.py": {
+      "bytes": 11083,
+      "sha256": "c4a7dc2d04d5ea6d5f1a51b0041037217eada51f93431c2ac06dc61b160b1c54"
+    }
+  }
+}

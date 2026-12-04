@@ -1,0 +1,8 @@
+{
+  "staged_files_scanned": 458,
+  "credential_pattern_matches": [],
+  "excluded_payload_path_matches": [],
+  "files_over_50_MiB": [],
+  "passed": true,
+  "scope": "Common credential-pattern and publication-path scan, including members of newly added ZIP archives; not a universal secret detector."
+}

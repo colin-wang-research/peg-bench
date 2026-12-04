@@ -1,0 +1,168 @@
+{
+  "experiment": "PEG-Bench earlier-year same-merchant retail replication",
+  "status": "frozen before data preparation and test inspection",
+  "source": {
+    "doi": "10.24432/C5CG6D",
+    "dataset": "UCI Online Retail II",
+    "license": "CC BY 4.0",
+    "official_page": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "download": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "worksheet": "Year 2009-2010"
+  },
+  "dates": {
+    "first": "2009-12-01",
+    "training_last": "2010-08-31",
+    "mapping": [
+      "2010-09-01",
+      "2010-09-15"
+    ],
+    "selection": [
+      "2010-09-16",
+      "2010-09-30"
+    ],
+    "test": [
+      "2010-10-01",
+      "2010-11-30"
+    ]
+  },
+  "filters": {
+    "country": "United Kingdom",
+    "cancel_invoice_prefix": "C",
+    "positive_quantity": true,
+    "positive_price": true,
+    "product_regex": "^[0-9]{5}[A-Z]?$",
+    "minimum_training_positive_sales_days": 30,
+    "max_products": 256,
+    "selection": "lexicographically first eligible product codes",
+    "deduplicate": false,
+    "later_overlapping_year_excluded": true
+  },
+  "model_order": [
+    "Seasonal",
+    "Ridge",
+    "LightGBM"
+  ],
+  "seed": 20261103,
+  "models": {
+    "Seasonal": "same weekdays: observed sales t-7 plus t-6",
+    "Ridge": {
+      "alpha": 100,
+      "feature_standardization": "training-only StandardScaler"
+    },
+    "LightGBM": {
+      "n_estimators": 200,
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "min_child_samples": 100,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_col_wise": true,
+      "random_state": 20261103
+    }
+  },
+  "features": "28 completed days of product sales normalized by training mean plus weekday sine/cosine",
+  "target": "normalized current-plus-next-day observed sales; no training target crosses Aug 31",
+  "predictions": "negative predictions clipped to zero for both MSE and inventory decision evaluation",
+  "scaling": "per-product mean daily training units over all calendar training days, including zero-sale days",
+  "mapping": {
+    "grid": [
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "criterion": "mean normalized simulated product-day cost",
+    "primary_fee": 0.1,
+    "tie_break": "first safety in ascending grid",
+    "fixed_safety": 1
+  },
+  "selection": {
+    "candidates": "3 models with frozen selected safety mappings",
+    "mse": "common dates Sep 16-29; Sep 30 lacks next-day label inside selection split",
+    "utility": "negative mean cost on all 15 selection decision dates",
+    "tie_break": [
+      "Seasonal",
+      "Ridge",
+      "LightGBM"
+    ],
+    "no_test_refit": true
+  },
+  "ledger": {
+    "lead_days": 1,
+    "start_onhand": "ceil(2*training_scale) physical units",
+    "start_pending": 0,
+    "order": "ceil(max(safety*normalized_forecast - available_units/scale,0)*scale)",
+    "sequence": [
+      "receive prior pending once and clear",
+      "forecast and place order",
+      "reveal observed sales and sell min(available,sales)",
+      "update and charge costs"
+    ],
+    "cost": "0.05*normalized_ending_inventory + normalized_shortage + fee*I(order_units>0)",
+    "resets": "independent launch at mapping, selection, and test",
+    "terminal": "retain final onhand and pending; no salvage/demand credit; charge final order",
+    "implementation": "integer physical inventory and demand; normalize costs per product training mean"
+  },
+  "primary_contrasts": [
+    {
+      "id": "A",
+      "left": "LightGBM:selected",
+      "right": "Ridge:selected",
+      "sign": "cost(left)-cost(right)"
+    },
+    {
+      "id": "B",
+      "left": "utility-selected",
+      "right": "MSE-selected",
+      "sign": "cost(left)-cost(right); selection utility gain is its negative"
+    },
+    {
+      "id": "C",
+      "left": "LightGBM:selected",
+      "right": "LightGBM:fixed",
+      "sign": "cost(left)-cost(right)"
+    }
+  ],
+  "statistics": {
+    "primary_fee": 0.1,
+    "bootstrap_samples": 19999,
+    "date_blocks": [
+      7,
+      14
+    ],
+    "resampling": "circular common date blocks; paired across all products and contrasts",
+    "aggregation": "equal product average each date, then equal date average",
+    "pointwise_confidence": 0.95,
+    "bonferroni_family_size": 3,
+    "bonferroni_two_sided_quantiles": [
+      0.008333333333333333,
+      0.9916666666666667
+    ],
+    "resimulate_after_resampling": false,
+    "confidence_scope": "fixed products and fitted policies"
+  },
+  "sensitivities": {
+    "fees": [
+      0.0,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "actions": "fixed paths; fee reweights ordering component only"
+  },
+  "clarifications": [
+    "Retain transaction rows: official dataset documentation inspected before freezing does not identify exact duplicates as data errors.",
+    "Calendar weekday is encoded as sine/cosine, equivalent to a phase-shifted weekly feature; no product IDs added.",
+    "Missing daily sales are zero in the observed-sales scenario, not inferred latent demand.",
+    "Development XLSX scan discards rows outside development before quantity aggregation; test panel is built only after selection lock.",
+    "MSE selection uses nonnegative clipped forecasts consistent with the existing task implementation.",
+    "Two-day MSE excludes each evaluated split final day; decision accounting retains all days.",
+    "Selection contrast is reported on cost scale and separately negated as utility gain.",
+    "Identical selected candidate paths produce zero differences and degenerate intervals; this is no selection gain, not a coverage test.",
+    "Earlier-year same merchant is an uninspected assessment path for this implementation, not a new merchant or general causal deployment evidence."
+  ],
+  "frozen_utc": "2026-11-03T14:29:13.778948+00:00",
+  "script_sha256": "430c2d4984aa405e9ba973f69db70e283613ccaed9e74be3eda01aa1088bc6e8",
+  "manuscript": "arxiv_submission/research_design.tex",
+  "manuscript_sha256": "048211b659c0dc4d443c6240e7e60668a46c80d3439a5a1a38ea0b9c71fd55ac"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "UNRUN TEMPLATE; set and freeze before generating new test results",
+  "horizon_id": "h20",
+  "fee_bps": 3.0,
+  "start_date": "2025-12-12",
+  "end_date": "2025-12-26",
+  "numeraire": "quote currency; fill actual fixed quantity/budget weights before use",
+  "entity_weights": {
+    "REPLACE_WITH_REAL_ENTITY_AND_FIXED_WEIGHT": 1.0
+  },
+  "comparisons": [
+    {
+      "id": "Kairos_minus_LightGBM_sign",
+      "reference": "LightGBM_sign",
+      "candidate": "Kairos64_sign",
+      "status": "exploratory"
+    }
+  ],
+  "hypothesis_family_size": 3,
+  "alpha": 0.05,
+  "block_lengths": [1, 3],
+  "bootstrap_repeats": 10000,
+  "seed": 20261015,
+  "selection_note": "Existing historical test results were already inspected; these are exploratory unless a genuinely new test protocol/window was frozen prospectively. Include all tested horizons/contrasts in the family."
+}

@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-03T14:25:38.924412+00:00",
+  "environment": "/data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103",
+  "python": "3.10.12",
+  "status": "complete",
+  "primary_dependencies": [
+    "numpy==1.26.4",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "pandas==2.2.3",
+    "lightgbm==4.5.0",
+    "matplotlib==3.9.2",
+    "torch==2.5.1+cpu"
+  ],
+  "planned_extras": [
+    "openpyxl",
+    "psutil"
+  ],
+  "notes": [
+    "Separate isolated environment; existing environments are untouched",
+    "Scientific dependency versions match research/kdd2027/requirements.txt",
+    "CPU-only torch needed because empirical test imports the full financial module",
+    "New files are stored on /data-hk; root filesystem has only 2.5G free"
+  ],
+  "completed_utc": "2026-11-03T14:31:03.259499+00:00",
+  "quick_checks": "29 standard + 8 empirical + 11 finite-evaluation tests passed; pip check passed"
+}

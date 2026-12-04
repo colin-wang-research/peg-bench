@@ -1,0 +1,170 @@
+{
+  "dependence": {
+    "independent_paths": 1500,
+    "transitions": 4608000,
+    "bootstrap_jobs": 9000,
+    "resamples_per_job": 1999,
+    "elapsed_seconds": 69.9670713939704,
+    "output_bytes": 1505949
+  },
+  "retail": {
+    "products": 256,
+    "dates": 61,
+    "lightgbm_selected_cost": 0.8813479069208368,
+    "ridge_selected_cost": 0.9170678391812214,
+    "relative_cost_reduction_pct": 3.8950152577890114,
+    "status": "completed",
+    "completed_utc": "2026-11-03T14:33:08.672900+00:00",
+    "test_dates": 61,
+    "model_selection": {
+      "mse": "LightGBM",
+      "utility": "LightGBM",
+      "same_model": true
+    },
+    "selected_safeties": {
+      "Seasonal": 1.0,
+      "Ridge": 2.0,
+      "LightGBM": 1.5
+    },
+    "mean_cost_differences": {
+      "A": -0.035719932260384564,
+      "B": 0.0,
+      "C": -0.0771696858728455
+    },
+    "utility_selection_gain": -0.0,
+    "primary_fee": 0.1,
+    "bootstrap_samples": 19999,
+    "bootstrap_blocks": [
+      7,
+      14
+    ],
+    "test_evaluation_seconds": 34.00227729300968,
+    "process_peak_rss_kib": 203556,
+    "scope": "fixed fitted policies/products; earlier year at same merchant; observed-sales inventory simulation",
+    "no_real_world_cost_savings_claim": true,
+    "no_test_tuning": true
+  },
+  "profile": {
+    "runs": 42,
+    "million_event_wall_seconds_range": [
+      1.1798088089562953,
+      3.770234853029251
+    ],
+    "max_sampled_process_tree_rss_mib": 532.25,
+    "groups": [
+      {
+        "n": 100000,
+        "entities": 1,
+        "workers": 1,
+        "mean_wall": 0.9530933716644844,
+        "sd_wall": 0.07803686789405685,
+        "max_sampled_rss_mib": 47.7421875
+      },
+      {
+        "n": 100000,
+        "entities": 16,
+        "workers": 1,
+        "mean_wall": 0.922283797718895,
+        "sd_wall": 0.15006593262282947,
+        "max_sampled_rss_mib": 47.55859375
+      },
+      {
+        "n": 100000,
+        "entities": 16,
+        "workers": 2,
+        "mean_wall": 1.1064177072839811,
+        "sd_wall": 0.45090205435318964,
+        "max_sampled_rss_mib": 114.65625
+      },
+      {
+        "n": 100000,
+        "entities": 16,
+        "workers": 4,
+        "mean_wall": 1.0584301512766008,
+        "sd_wall": 0.27025395461605883,
+        "max_sampled_rss_mib": 184.296875
+      },
+      {
+        "n": 100000,
+        "entities": 256,
+        "workers": 1,
+        "mean_wall": 0.7498830559973916,
+        "sd_wall": 0.08615796576234779,
+        "max_sampled_rss_mib": 47.21484375
+      },
+      {
+        "n": 100000,
+        "entities": 256,
+        "workers": 2,
+        "mean_wall": 0.5867640596892064,
+        "sd_wall": 0.05507194516482082,
+        "max_sampled_rss_mib": 114.72265625
+      },
+      {
+        "n": 100000,
+        "entities": 256,
+        "workers": 4,
+        "mean_wall": 0.7902270619524643,
+        "sd_wall": 0.16246324782850174,
+        "max_sampled_rss_mib": 184.00390625
+      },
+      {
+        "n": 1000000,
+        "entities": 1,
+        "workers": 1,
+        "mean_wall": 2.624663229022796,
+        "sd_wall": 1.0041149881653282,
+        "max_sampled_rss_mib": 137.234375
+      },
+      {
+        "n": 1000000,
+        "entities": 16,
+        "workers": 1,
+        "mean_wall": 1.552163482682469,
+        "sd_wall": 0.13457774559156185,
+        "max_sampled_rss_mib": 134.68359375
+      },
+      {
+        "n": 1000000,
+        "entities": 16,
+        "workers": 2,
+        "mean_wall": 1.4588095853105187,
+        "sd_wall": 0.04942631427019648,
+        "max_sampled_rss_mib": 321.95703125
+      },
+      {
+        "n": 1000000,
+        "entities": 16,
+        "workers": 4,
+        "mean_wall": 1.3084609817015007,
+        "sd_wall": 0.13368387513877628,
+        "max_sampled_rss_mib": 532.25
+      },
+      {
+        "n": 1000000,
+        "entities": 256,
+        "workers": 1,
+        "mean_wall": 1.5857401250007872,
+        "sd_wall": 0.1304448143478535,
+        "max_sampled_rss_mib": 129.1328125
+      },
+      {
+        "n": 1000000,
+        "entities": 256,
+        "workers": 2,
+        "mean_wall": 1.6056738106611494,
+        "sd_wall": 0.27838724743027454,
+        "max_sampled_rss_mib": 319.05078125
+      },
+      {
+        "n": 1000000,
+        "entities": 256,
+        "workers": 4,
+        "mean_wall": 1.8503520213222753,
+        "sd_wall": 0.19595460664097858,
+        "max_sampled_rss_mib": 525.75
+      }
+    ],
+    "cache_and_background_host_load": "uncontrolled"
+  }
+}

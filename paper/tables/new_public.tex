@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Model & Cloud cost & Inventory cost\\
+\midrule
+Persistence / seasonal & 0.578 & 1.279\\
+Ridge & 0.575 & 1.028\\
+LightGBM & 0.587 & 1.002\\
+KMeans64 & 0.584 & 1.077\\
+\bottomrule
+\end{tabular}
+\caption{Public-trace decision tasks; lower is better. Each column uses its own normalized cost units. Cloud: 256 machines, two test days, switching coefficient 0.1; the baseline persists the latest observed load. Inventory: 256 products, 61 test days, order coefficient 0.1; the baseline uses same-weekday sales. KMeans64 is a simple discrete baseline.}
+\label{tab:new_public}
+\end{table}

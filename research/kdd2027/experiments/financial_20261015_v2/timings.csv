@@ -1,0 +1,11 @@
+component,seconds,samples,parameters
+tokenizer_training,6.997380499000428,43200,
+all_snapshot_encoding,3.0852604749961756,950387,
+Ridge_training,0.0496053259994369,43145,
+LightGBM_training_3_heads,5.278350259002764,43145,
+VQ64_training,118.86320298000646,43145,29667
+VQ64_val_sequence_inference,4.048107181006344,34514,
+VQ64_test_sequence_inference,8.748580198996933,69028,
+Continuous-AE_training,114.78770213200187,43145,28675
+Continuous-AE_val_sequence_inference,3.8489850469923113,34514,
+Continuous-AE_test_sequence_inference,7.750590324008954,69028,

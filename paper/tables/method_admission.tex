@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{0.98\textwidth}{@{}L{2.00cm}Y C{1.60cm}L{3.30cm}@{}}
+\toprule
+Model & Input and predictor & Context (bars) & Sampling views \\
+\midrule
+Ridge & Token-window linear regressor & 64 & Time and book-depletion \\
+\addlinespace[1.5pt]
+HistGBM & Token-window histogram boosting & 64 & Time and book-depletion \\
+\addlinespace[1.5pt]
+LightGBM & LOB-feature gradient boosting & 64 & Time and book-depletion \\
+\addlinespace[1.5pt]
+DeepLOB~\cite{deeplob} & LOB-native convolutional--recurrent predictor & 50 & Time \\
+\addlinespace[1.5pt]
+Kairos-64 & Single-level 64-code VQ-VAE representation\newline with Transformer regressor & 64 & Time and book-depletion \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluated predictors, input context, and sampling views. Book-depletion results are exploratory; context lengths count bars in the corresponding view.}
+\label{tab:method_admission}
+\end{table*}

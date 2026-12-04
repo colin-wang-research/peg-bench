@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-03T14:28:28.188625+00:00",
+  "pilot": false,
+  "protocol_sha256": "b411f23a61058f866c62cf417af4cc1fe9c10b8627245d95dfa43b62e491e83d",
+  "source_sha256": "958d915ca1d9b75693091565109824af36697cfaf10e2eda6d8d173cbb6d511a",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "numpy": "1.26.4",
+  "argv": [
+    "research/kdd2027/prospective_20261103/dependence.py",
+    "--output",
+    "/data-hk/active/peg_public_datasets/experiments/peg_bench_continuation_20261103/dependence_formal"
+  ]
+}

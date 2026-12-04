@@ -1,0 +1,11 @@
+{
+  "source_worksheet_rows": 525461,
+  "retained_rows_in_requested_period": 325907,
+  "requested_last_date": "2010-09-30",
+  "eligible_products": 1783,
+  "selected_products": 256,
+  "calendar_days": 304,
+  "training_days": 274,
+  "training_positive_days_min": 30,
+  "no_deduplication": true
+}

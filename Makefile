@@ -1,4 +1,4 @@
-.PHONY: demo preprocess train-vqvae train-baseline build-preferences train-dpo evaluate test
+.PHONY: demo preprocess train-vqvae train-baseline build-preferences train-dpo evaluate test test-research check-evidence paper
 
 demo:
 	python scripts/run_demo.py
@@ -23,3 +23,16 @@ evaluate:
 
 test:
 	python -m unittest discover -s tests -v
+
+test-research:
+	python -m unittest discover -s research/kdd2027/tests -v
+	python -m unittest discover -s research/kdd2027/empirical_tests -v
+	python -m unittest discover -s research/kdd2027/minimal_mechanism -p 'test_evaluation.py' -v
+	python -m unittest discover -s research/kdd2027/minimal_mechanism -p 'test_mechanism.py' -v
+	python -m unittest discover -s research/kdd2027/prospective_20261103 -p 'test_*.py' -v
+
+check-evidence:
+	python scripts/verify_completed_evidence.py
+
+paper:
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex

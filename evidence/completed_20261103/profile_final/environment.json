@@ -1,0 +1,10 @@
+{
+  "cpu_count": 8,
+  "executable": "/data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python",
+  "native_threads_per_process": 1,
+  "numpy": "1.26.4",
+  "platform": "linux",
+  "psutil": "6.1.1",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "source_sha256_at_preparation": "8b317a9a9874c4f79888ebb8b645b4d5884a6f24a72d56361b8ddd68cf95bcda"
+}

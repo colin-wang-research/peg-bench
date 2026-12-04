@@ -1,0 +1,5 @@
+model_b,model_a,trace_day,mean_machine_cost_difference,machine_q25,machine_q75,machines,inference
+LightGBM,Persistence,6,-0.02288313710623628,-0.04436417198429507,-0.0038089860106507722,256,descriptive paired daily difference; no IID-machine significance
+LightGBM,Persistence,7,0.04070025260851763,-0.03890907555818561,0.016901502559582282,256,descriptive paired daily difference; no IID-machine significance
+KMeans64,LightGBM,6,-0.004049575241802026,-0.02585433204968768,0.013559347608437133,256,descriptive paired daily difference; no IID-machine significance
+KMeans64,LightGBM,7,-0.0011925323821980578,-0.019464604246119704,0.02072650068749983,256,descriptive paired daily difference; no IID-machine significance

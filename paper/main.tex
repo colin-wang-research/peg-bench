@@ -1,0 +1,365 @@
+% PEG-Bench arXiv preprint source.
+% This source is self-contained and uses standard LaTeX packages available on arXiv.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[letterpaper,margin=0.72in,columnsep=0.24in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\setcounter{totalnumber}{6}
+
+\newcommand{\RR}{\mathrm{RR}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+% Accessibility descriptions are retained in the source but hidden in the PDF.
+\newcommand{\Description}[1]{}
+\newcommand{\keywords}[1]{\par\smallskip\noindent\textbf{Keywords: }#1\par}
+
+\hypersetup{
+  pdftitle={PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance},
+  pdfauthor={Ke Wang and Yangyang Liang},
+  pdfsubject={PEG-Bench arXiv preprint}
+}
+
+\title{PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance}
+
+\author{%
+  Ke Wang\textsuperscript{1,2}\thanks{Corresponding author. Code and results: \url{https://github.com/computational-decision-lab/peg-bench}.}
+  \qquad Yangyang Liang\textsuperscript{3}\\[0.5em]
+  \small\textsuperscript{1}Georgia Institute of Technology, Atlanta, Georgia, United States\\
+  \small\textsuperscript{2}University of Cambridge, Cambridge, United Kingdom\\
+  \small\textsuperscript{3}University of California, Irvine, United States\\[0.3em]
+  \small\texttt{colinwang@gatech.edu}\quad
+  \texttt{yangyangliang285@gmail.com}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Forecasting leaderboards guide model selection, but the value of a prediction also depends on the actions and costs it induces. PEG-Bench connects predictive comparisons to explicit action mappings, state accounting, and paired statistical inference. Three levels of evidence address distinct questions: which candidate attains the highest observed utility, whether a difference is statistically distinguished, and whether a selection rule reduces expected loss within a fixed candidate library.
+A matched financial experiment uses a common nonoverlapping cash ledger and separates turnover from exposure. Validation-selected mappings reduce both, yet mean cash estimates remain negative at 3~bps plus lagged spread and paired differences remain unresolved over four test dates. This comparison is conditional on saved snapshots with unverified raw-event availability. In the 2011 public-retail window, LightGBM reduces simulated cost by 2.57\% relative to Ridge; exploratory paired date intervals exclude zero. A frozen 2010 earlier-year assessment at the same merchant finds a 3.90\% reduction, but MSE and utility select the same LightGBM candidate, yielding zero incremental selection gain. These are distinct windows and do not establish cross-merchant or causal savings.
+A finite-state experiment evaluates intervals against exact expected utilities: nominal 95\% coverage is 92.0\% at 16 independent episodes and 94.2\% at 64 or 256. A separate controlled dependent-path calibration finds only 47.6\% and 77.0\% null coverage for one- and four-day blocks at persistence $\rho=0.98$ over 256 days. Correct accounting therefore does not ensure interval calibration under dependence. A 42-run full-pipeline profile measures actual inference for a small synthetic workload; it does not establish real-market throughput or general parallel speedup. Together, the studies separate observed ordering, uncertainty, and selection value while bounding each conclusion to its tested setting.
+\end{abstract}
+
+\keywords{model evaluation, financial machine learning, limit order books, forecast-to-action mappings, time series, market microstructure}
+
+\section{Introduction}
+\label{sec:introduction}
+
+When predictions must become costly actions, which forecasting model should be selected? A leaderboard identifies the strongest predictor, but the action mapping determines whether to trade, how much exposure to take, and when to adjust position. These choices govern both the return captured from a forecast and the friction incurred. A predictive advantage therefore raises a second question: does the preferred predictor also deliver the highest post-cost utility under the specified decision rule?
+
+The distinction between prediction quality and decision quality is established~\cite{elmachtoub2022spo,wilder2019decision}. The corresponding benchmarking problem requires specifying which outcomes depend on the predictor, which are sensitive to the action mapping, and which remain uncertain even with correct accounting. Observing a different leading method, distinguishing a reliable pairwise difference, and demonstrating positive expected utility answer separate questions. A benchmark should expose these distinctions rather than conflate them into a single predictive ranking.
+
+We introduce PEG-Bench, a protocol linking forecasts to action mappings, state transitions, costs, and paired outcomes. It keeps three evaluation questions separate: which candidate attains the highest observed utility, whether a difference can be distinguished from sampling variation, and whether a frozen selection rule actually reduces expected regret. Common accounting and activity decomposition make these questions testable without presuming that decision-oriented selection improves on prediction-based selection.
+
+The matched financial study holds forecast indices and accounting fixed. Combined validation-selected mappings reduce turnover and exposure, but mean cash estimates remain negative at 3~bps plus lagged spread; paired differences remain unresolved over four dates. Its scope is conditional on saved snapshots, because the exact constructor and raw-event availability are not verified. Public-trace simulations add distinct comparisons. Cloud-capacity differences reverse between two test dates. In the 2011 retail window, LightGBM reduces cost by 2.57\% relative to Ridge, with exploratory paired intervals excluding zero; lower shortage costs offset higher inventory holding costs. The separate frozen 2010 same-merchant assessment finds a 3.90\% simulated reduction, but no incremental selection benefit.
+
+We also test the evaluator in one fully observed finite task with known expected policy values. Twenty-four frozen fitted policies supply shared trajectories for interval calibration, while four predictors within each training seed form the model-selection library. Nominal 95\% intervals cover the primary difference in 92.0\% of 500 repetitions with 16 independent episodes, revealing small-sample undercoverage. Coverage is 94.2\% at 64 and 256 episodes, compatible with 95\% within Monte Carlo uncertainty. At the primary cost, prediction and utility selection always choose the same best candidate, producing no incremental selection benefit. These results evaluate statistical behavior conditional on this fitted library and task; they do not certify dependent financial dates or guarantee coverage under all policies.
+
+We then calibrate the same paired-inference logic on controlled persistent paths with exact finite-horizon truths. At $\rho=0.98$ and 256 days, pointwise null coverage is 47.6\% with one-day blocks and 77.0\% with four-day blocks. A frozen earlier-year retail assessment uses the 2010 window from the same merchant as the 2011 study: LightGBM lowers simulated cost by 3.90\% versus Ridge, while prediction-MSE and utility selection choose the same candidate, so incremental selection gain is zero. A complete-pipeline profile adds 42 timed runs on a small synthetic model workload. The dependent calibration, same-merchant replication, and profile provide bounded evidence; none establishes general real-data coverage, cross-business validity, or market-scale throughput.
+
+A historical 90-day cryptocurrency study provides context through forward-label proxy scores and fixed-forecast mapping sensitivity. Missing paired paths and different aggregation conventions leave its ranking differences descriptive; Section~\ref{sec:accounting} defines that separate estimand, and Figure~\ref{fig:peg_bench_contract} summarizes its protocol. The representation-learning results for the shared finite task belong to the companion Kairos study~\cite{kairos2026}; here the scientific question is what conclusions the evaluator and selection rules support.
+
+Our contributions are an evaluation protocol that distinguishes prediction, action, state accounting, and statistical evidence; matched financial and public-trace comparisons that connect outcomes to cost and activity components; controlled independent-episode and dependent-path tests of interval coverage; and frozen model-selection assessments against known values and an earlier-year same-merchant retail window. A full-pipeline synthetic profile tests implementation cost under a declared workload. The reference implementation also checks state continuity under temporal partitioning. Each result is scoped to its evaluated task rather than treated as a general guarantee.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/peg_bench_contract.pdf}
+  \caption{Historical PEG-Bench evaluation overview. Common data and forecast-to-action rules connect predictive comparisons to post-cost proxy scores, trading activity, and uncertainty. The $R0$--$R4$ labels organize reporting quantities; they do not imply progressively complete execution models (Appendix~\ref{app:protocol}).}
+  \Description{An evaluation overview showing data, action rules, prediction and cost metrics, evaluation summaries, and descriptive findings.}
+  \label{fig:peg_bench_contract}
+\end{figure*}
+
+\section{Evaluation Protocol}
+\label{sec:contract}
+
+\paragraph{Research questions.}
+The historical comparison addresses three questions. \textbf{RQ1}: does the predictive leader retain the highest active post-cost proxy score at 3~bps? \textbf{RQ2}: how does the observed leader vary across fees, and do individual intervals support positive mean performance? \textbf{RQ3}: how do fixed-forecast outcomes vary across validation-selected mappings? The matched extension examines which differences persist under common state accounting, stronger baselines, and paired date comparisons. Each study reports outcomes defined by its own ledger; proxy scores, cash contributions, and simulation costs remain distinct estimands.
+
+\subsection{Data and Split}
+
+The dataset spans 2025-09-28 to 2025-12-26 UTC and contains BTCUSDT and ETHUSDT on Binance and OKX. The four asset--venue combinations cover 360 asset--venue days in each sampling view. Forecast windows are constructed within daily asset--venue segments, combined into view-level panels within each chronological split. Crossing two views with three horizons yields six panels over the same market period.
+
+Training covers 2025-09-28--2025-11-26, validation 2025-11-27--2025-12-11, and testing 2025-12-12--2025-12-26. The 60 training days fit models and preprocessing; the 15 validation days select models and mapping parameters; the final 15 days supply test comparisons.
+
+High-frequency observations are serially dependent, so the day is the uncertainty unit. The six panels share 15 test days and provide no independent temporal replications. The one-second view is primary; book-depletion results are exploratory. Appendix Table~\ref{tab:design_controls} summarizes the comparisons this design supports.
+
+\subsection{Targets and Accounting}
+\label{sec:accounting}
+
+Let $m_t$ be the reconstructed mid-price at bar $t$. The benchmark target is the forward log return
+\begin{equation}
+\label{eq:target}
+y_t^{(h)}=\log m_{t+h}-\log m_t, \qquad h\in\{5,20,50\}.
+\end{equation}
+Here $h$ counts bars. The one-second view defines each bar as one second, so $h=20$ spans 20~seconds. The book-depletion view, labeled \emph{Volume} in tables, accumulates decreases in resting size and measures horizons in its own bar units. Its final construction threshold is unavailable, preventing elapsed-time comparability and exact reconstruction. Appendix~\ref{app:sampling} distinguishes the reference constructor from the evaluated data configuration.
+
+\paragraph{Per-window score.}
+At prediction window $i$, exposure $q_i\in[-1,1]$ and implemented position change $d_i$ yield the proxy contribution
+\begin{equation}
+\label{eq:proxy}
+p_i=q_i y_i^{(h)}-\frac{f+I_i}{10^4}|d_i|,
+\end{equation}
+where $f$ denotes the fee and $I_i$ the depth/volatility impact proxy, both in basis points. We report fees of 0, 1, 3, 5, and 10~bps, with 3~bps as the primary setting. The contribution applies the $h$-bar forward label at each window without reconciling overlapping labels into portfolio holding or mark-to-market accounting. The impact term includes the current forward label, using information unavailable at decision time. Equation~\ref{eq:proxy} therefore defines an ex-post score contribution, not a realized portfolio return. Appendix~\ref{app:accounting} specifies impact and position-reset conventions.
+
+\paragraph{Score and aggregation.}
+For a segment containing $N$ finite contributions, the post-cost proxy score is
+\begin{equation}
+\label{eq:score}
+S=\sqrt{\min(P,N)}\,\frac{\bar p}{s_0(p)},
+\end{equation}
+where $s_0$ is the population standard deviation and $P=365\times24\times60\times60$ is the reference scaling cap. Empty or effectively constant series receive zero. The multiplier depends on sample count, not portfolio-return annualization. Positions reset for each date and asset--venue segment in the main comparison. Segment scores are averaged within each date, then across the 15 test dates. RankIC pools predictions within each date before averaging dates. A pooled-path score would differ.
+
+Individual 95\% intervals resample the 15 daily scalar scores 1,000 times with replacement, using percentile limits for their mean. This resamples daily aggregates, not return paths. Paired differences require matched daily outcomes on common dates, which are unavailable for all historical models. Ranking differences therefore remain descriptive; inference about a test-selected leader would additionally account for selection.
+
+\subsection{Forecast-to-Action Mappings}
+
+For forecast $\hat y_i$, the sign mapping uses $b_i=\operatorname{sign}(\hat y_i)$; thresholding uses $b_i=\operatorname{sign}(\hat y_i)\mathbf1\{|\hat y_i|>f/10^4+\delta\}$. Smoothing produces target $a_i=\rho a_{i-1}+(1-\rho)b_i$, initialized at $a_0=0$; the requested position change is $u_i=a_i-a_{i-1}$. Positions follow these targets unless interrupted by risk resets (Appendix~\ref{app:accounting}). Reference defaults are $\delta=0$ and $\rho=0.9$; summaries do not establish these values for every historical run.
+
+The fixed-forecast analysis compares four families: raw signs, cost thresholding, smoothing of signs, and combined thresholding plus smoothing. Parameters are selected within each family on validation; all four test outcomes are reported. The combined family maximizes $S_{\rm val}-\lambda T_{\rm val}/N_{\rm val}$, where $T$ is turnover; other families maximize $S_{\rm val}$. Because the combined family changes the selection criterion, this comparison is not a factorial ablation of thresholding and smoothing.
+
+The mapping analysis evaluates each concatenated split without resets between dates or asset--venue segments. Its scores measure mapping sensitivity under that aggregation and cannot replace the daily-averaged main scores. Fee scans rebuild thresholded actions at each fee level, with risk controls potentially changing positions further. They measure joint mapping and cost sensitivity; isolating costs would require fixed positions.
+
+\subsection{Rankings and Evaluation Metrics}
+
+Predictive comparisons use RankIC, the Spearman correlation between predictions and forward targets, with directional accuracy as supplementary. The main post-cost comparison includes methods with both predictive and post-cost results, ranks their 3~bps proxy scores, and excludes zero-turnover outcomes. We report the leading active method, its score and individual interval, alongside activity, drawdown, and stress summaries. Inactivity is distinguished from active market exposure.
+
+Supplementary rank-agreement metrics retain zero-turnover outcomes and use all common methods: five per time panel, four per volume panel. Metric Gap is the Pearson correlation between RankIC and proxy scores; Kendall $\tau_b$ preserves ties. The top-method disagreement indicator is $\RR@1=\mathbf 1[\operatorname{Top}_1(R0)\ne\operatorname{Top}_1(\text{post-cost})]$, with method identifier breaking exact ties deterministically. Here $R0$ denotes the predictive comparison. These metrics answer a different question from the active-only ranking (Appendix Table~\ref{tab:gap_audit}).
+
+\subsection{Predictors}
+\label{sec:method_panel}
+
+We compare Ridge, histogram and gradient-boosted trees (HistGBM and LightGBM), a LOB-native convolutional--recurrent model (DeepLOB~\cite{deeplob}), and a tokenized predictor (Kairos-64). Kairos-64 combines a single-level, 64-code VQ-VAE representation with a Transformer regressor, described in the companion Kairos study~\cite{kairos2026}. That study examines representation learning in a four-session BTCUSDT setting; its results are separate from the 90-day benchmark comparisons here. Shared architecture does not establish identical trained weights or preprocessing. All five models have time-view results; DeepLOB has no book-depletion result. Table~\ref{tab:method_admission} gives inputs and context lengths. This compact pool compares predictor families without varying forecasts across mapping conditions.
+
+\input{tables/method_admission}
+
+\input{new_experiments}
+
+\input{minimal_experiment}
+
+\input{manuscript_extension}
+
+\FloatBarrier
+\section{Historical Proxy Results}
+\label{sec:results}
+
+\subsection{A Consistent Predictive Leader}
+
+LightGBM attains the highest RankIC among evaluated candidates in all six panels (Figure~\ref{fig:winner_shift}; Table~\ref{tab:clean_active}). Across the three primary time horizons, its RankIC declines from 0.145 to 0.047, with directional accuracy from 54.7\% to 52.2\%. The exploratory book-depletion panels extend the observed range to RankIC 0.274 and accuracy 60.8\%. The predictive leader remains consistent within this common period.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/results/winner_shift.pdf}
+  \caption{Predictive and active post-cost leaders at 3 bps. LightGBM leads the predictive comparison in every panel. The active leader changes in two of the three primary time panels and two of the three exploratory book-depletion panels; the two unchanged panels have negative scores. Every positive leading estimate has a day-level interval spanning zero. These individual intervals do not test differences between methods.}
+  \Description{A slopegraph comparing the predictive leader, LightGBM, with the leading active method at 3 bps across six settings. Four settings have a different active leader, and the two unchanged settings have negative scores.}
+  \label{fig:winner_shift}
+\end{figure*}
+
+\input{tables/clean_active_3bps_comparison}
+
+\subsection{Post-Cost Ordering and Its Uncertainty}
+
+At 3~bps, Kairos-64 attains the highest active score in Time $h=20$ and $h=50$, exceeding LightGBM by 0.578 and 0.658, respectively. LightGBM retains the lead at $h=5$ with score $-0.432$. The exploratory book-depletion panels show two additional changes in the leading method and one unchanged negative estimate. These point differences describe the observed ordering; paired confidence intervals are unavailable.
+
+The leading method and the sign of its score answer different questions. Time $h=20$ has a positive leading estimate, yet its day-level interval spans zero, as do intervals for both positive exploratory leaders. Available intervals therefore leave a positive mean daily score unresolved in all three cases. Volume $h=20$ has no comparable interval for its main score of $-0.072$: the available interval [$-0.331,0.012$] belongs to a separate estimate of $-0.149$ (Appendix Table~\ref{tab:day_block_ci}).
+
+Including zero-turnover outcomes changes the comparison: supplementary analysis reports $\RR@1=1$ in every panel (Appendix Table~\ref{tab:gap_audit}). Across fee settings, the aggregate summary reports 5, 4, 4, and 4 changes in the leading method at 1, 3, 5, and 10~bps, respectively (Appendix Table~\ref{tab:cost_ladder}). Thresholds and risk paths can vary with fees, so these counts measure joint mapping and cost sensitivity.
+
+Together, these comparisons show that a consistent predictive leader can coexist with a different active leader (RQ1). Leader identities vary across fees, while individual intervals at 3~bps leave positive leading scores unresolved (RQ2). The evidence establishes observed disagreement without establishing a statistically reliable difference between models.
+
+\subsection{Fixed-Forecast Mapping Sensitivity}
+
+We compare four mapping families for all five models at Time $h\in\{5,20,50\}$. Table~\ref{tab:time_mapping_audit} presents LightGBM and Kairos-64, the predictive and active-score leaders; Appendix Tables~\ref{tab:time_mapping_h5}--\ref{tab:time_mapping_h50} give complete model comparisons. Parameters are selected within each family on validation; all families are reported on test. This analysis uses the split-concatenated aggregation defined in Section~\ref{sec:accounting}, so its scores measure mapping sensitivity separately from the daily-averaged ranking in Table~\ref{tab:clean_active}.
+
+\input{tables/time_mapping_audit}
+
+LightGBM's combined mapping reduces turnover from 1022 to 10.425 at $h=5$, from 1018 to 34.078 at $h=20$, and from 994 to 197.457 at $h=50$. Scores improve from $-19.337$, $-16.357$, and $-11.646$ to $-3.148$, $-3.664$, and $-5.638$, respectively, yet remain negative. Validation selects $\rho=0$ for smoothing alone at every horizon, reproducing raw signs. Turnover reductions therefore arise from the combined mapping, which also uses a turnover-penalized selection criterion.
+
+Kairos-64 responds differently. At $h=20$, smoothing changes its score from $-1.331$ to $0.927$ and turnover from 1136 to 122.002; the combined family reaches $0.871$. At $h=5$, every family remains negative. At $h=50$, smoothing changes the score only from $-1.142$ to $-1.135$, with turnover unchanged at 2. The mapping analysis has no corresponding uncertainty estimates for these positive scores. Appendix~\ref{app:wrapper_audit} reports supplementary Volume $h=20$ comparisons and a separate post-hoc sensitivity envelope.
+
+Fixed-forecast outcomes thus vary with mapping family, model, and horizon (RQ3). Lower turnover can accompany a higher but negative score, a positive point estimate, or little change. This comparison demonstrates mapping sensitivity under its own accounting convention. Its different aggregation and missing paired uncertainty leave the causes of main ranking differences unresolved.
+
+\section{Discussion}
+\label{sec:implications}
+
+\paragraph{An action mapping changes the comparison being made.}
+A predictive leaderboard identifies one component of downstream model selection. The historical case study finds different active leaders in two primary settings; fixed forecasts respond heterogeneously to thresholding and smoothing. The matched financial experiment sharpens this relationship: strong smoothing reduces both turnover and exposure, while all combined-mapping mean cash estimates remain negative at 3~bps plus lagged spread. Reporting costs and exposure alongside net outcomes distinguishes signal improvement from reduced risk-taking.
+
+\paragraph{Strong baselines and cost components sharpen the claim.}
+The 2011 retail simulation clarifies how comparator choice affects improvement magnitude. LightGBM reduces cost by 21.66\% against a seasonal forecast but 2.57\% against Ridge. In a frozen 2010 earlier-year window at the same merchant, the LightGBM--Ridge reduction is 3.90\%. In that window, both prediction-MSE and utility selection choose LightGBM, so the added assessment yields no selection benefit and is not a new ranking reversal. Both windows are observed-sales simulations, not identified business savings; the 2010 result does not establish transfer to another merchant.
+
+\paragraph{Temporal coverage limits generalization.}
+The cloud experiment favors learned predictors on the first test date and persistence on the second; pooling the two dates obscures this reversal. Financial differences remain unresolved over four test dates. The two retail windows span different years at the same merchant, but neither provides cross-merchant evidence. The 2011 Ridge comparison remains exploratory; the 2010 frozen replication is a separate same-merchant assessment and does not identify real inventory savings. A different leading method, a reliable pairwise difference, and positive utility remain separate findings. Paired resampling preserves common shocks; independent periods and businesses are needed to examine persistence and transportability~\cite{agarwal2021precipice}.
+
+\paragraph{Inference and selection require their own tests.}
+The finite-task study finds 92.0\% coverage at 16 independent episodes and 94.2\% at 64 and 256, the latter compatible with 95\% within Monte Carlo uncertainty. In the controlled dependent-path study, the distinct equal-value always-long and always-short policies yield null pointwise coverage of only 47.6\% with one-day blocks and 77.0\% with four-day blocks at $\rho=0.98$ and 256 days. These results show that coverage depends on the sampling process and interval construction; the tested fixed short blocks do not handle this strong-persistence condition. They do not establish that the same rates apply to empirical financial or retail series, or that another block rule will be calibrated. The independent-task selection result remains conditional on its fitted library. Identical-action comparisons yield degenerate zero intervals; the always-long versus always-short contrast supplies a separate nondegenerate null test.
+
+\paragraph{State continuity is a prerequisite for scaling evaluation.}
+Synthetic replay retains identical terminal states when each entity's trajectory is processed in one pass or in ordered chunks. A separate complete-pipeline profile runs two frozen eight-feature Ridge predictors through inference, state accounting, paired bootstrap, and output for 14 synthetic configurations repeated three times (42 runs), with one, two, or four workers. Million-event runs take 1.180--3.770 seconds individually, with maximum sampled process-tree RSS of 532.2 MiB. Cache state and host background load were uncontrolled; the task is synthetic and small. These observations establish executable end-to-end measurement for this workload, not real-market throughput or general parallel speedup.
+
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{Prediction and decision objectives.}
+Smart Predict-then-Optimize~\cite{elmachtoub2022spo} and decision-focused learning~\cite{wilder2019decision} incorporate downstream objectives into learning, establishing that prediction quality and decision quality need not coincide. PEG-Bench addresses the corresponding benchmarking question: given trained candidates, how should they be compared when predictions induce actions, state transitions, and costs? It separates predictive rankings from explicitly defined post-cost outcomes, varies action mappings under fixed forecasts, and tests whether model-selection rules reduce expected regret in a controlled setting where the true ranking is computable.
+
+\paragraph{Financial models and evaluation environments.}
+Time-series benchmarks such as TFB~\cite{tfb} compare predictive performance across tasks. DeepLOB and TABL~\cite{deeplob,tabl} model LOB prediction; iTransformer, TimesFM, and Kronos~\cite{itransformer,timesfm,kronos} study general or financial forecasting. LOB-Bench~\cite{lobbench2025} evaluates generative LOB fidelity. Financial-RL frameworks such as FinRL-Meta and TradeMaster~\cite{finrlmeta,trademaster} provide policy-learning environments; HftBacktest~\cite{hftbacktest_docs} provides exchange-replay infrastructure. PEG-Bench focuses on comparing trained predictors under explicit state accounting, cost components, and paired statistical inference. It tests controlled interval coverage and model-selection procedures in a finite task with known expected utilities, conditions not established by historical proxy rankings alone. Richer replay environments would permit these comparisons under more complete execution accounting.
+
+TIME~\cite{time2026} aligns forecasting tasks with operational requirements and examines data integrity and temporal patterns. PEG-Bench adds a distinct evaluation layer: a forecast induces an action that changes inventory or capacity and incurs costs. Task-aligned forecasting and stateful decision evaluation are complementary; results on one do not establish performance on the other.
+
+\paragraph{Reliable benchmark comparison.}
+Agarwal et al.~\cite{agarwal2021precipice} demonstrate how uncertainty affects conclusions from aggregate reinforcement-learning scores. Our setting shares the need to distinguish point estimates from reliable comparisons, but financial time series require resampling that accounts for temporal dependence and common market shocks. Individual model intervals and a test-selected leader are insufficient to establish a reliable ranking change.
+
+Signal and Noise~\cite{signalnoise2025} studies how a benchmark's ability to separate models and its sensitivity to variability affect development decisions, motivating evaluation of a benchmark through the choices it supports. Its language-model experiments do not supply a resampling rule for financial returns; our completed finite-task calibration uses known expected utilities, while paired date comparisons assess separate empirical outcomes.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Statistical evidence.}
+The six historical panels share 15 test dates. Resampling daily scalar scores retains within-day aggregation but does not model inter-date dependence. Matched daily outcomes for all methods are unavailable, preventing paired difference intervals and ranking frequencies; their mapping analysis has no corresponding intervals. Selecting a leading method on test adds a selection effect. Historical ranking differences remain descriptive. Section~\ref{sec:new_experiments} adds paired financial differences over only four dates and cloud comparisons over two. The 2011 inventory task has 61 dates in one sales-scenario holdout; its Ridge comparison was motivated by observed results and remains exploratory. The frozen 2010 same-merchant assessment is an additional year, not an independent business or causal evaluation. Its date-block intervals condition on fixed products and fitted policies, and their coverage on real data is not established by the controlled calibration experiment. That experiment reveals severe undercoverage for fixed one- and four-day blocks at the strongest tested dependence, but does not determine coverage for the empirical series. The independent-episode calibration remains conditional on one finite task and fitted library. More unseen periods, merchants, and training seeds are needed.
+
+\paragraph{Empirical scope.}
+The original study covers BTC/ETH on Binance/OKX over one 90-day period with five predictors. It does not test persistence across periods, liquidity tiers, or asset classes. The missing book-depletion threshold makes that view exploratory. Its mapping analysis carries state across dates and asset--venue boundaries, and its combined family changes the validation objective. The new experiment uses separate daily sessions and common accounting, but its BTCUSDT-only scope and incomplete event-arrival provenance do not repair original paths. Public-trace tasks test evaluation under stated simulation assumptions; they do not identify real allocation or replenishment counterfactuals. Both financial studies remain conditional on saved records. Raw-event availability has not been verified for the matched snapshots, and the historical book-depletion threshold remains unavailable.
+
+\paragraph{Score interpretation.}
+The historical score applies exposure to forward labels without portfolio holding or overlap accounting; its scale depends on sample count. The impact proxy includes the current forward target, using information unavailable at decision time. Risk resets and liquidation lack complete closing charges; terminal closing costs are absent. Queue priority, latency, order-dependent fills, and endogenous impact are unmodeled. Positive proxy scores therefore do not establish executable profitability; complete portfolio or venue-specific accounting may change the ordering.
+
+\paragraph{Reproducibility.}
+The reference evaluator and result summaries support reconstruction of reported tables. Matched forecast and market arrays, complete window indices, and per-run configurations for historical main comparisons are unavailable, preventing score-path replay. Market-data access alone would not recover missing predictions. Appendix~\ref{app:availability} specifies historical reconstruction targets. The new experiment retains preprocessing, weights, aligned forecasts, action paths, and daily outcomes in its experiment package; it does not reconstruct missing historical arrays.
+
+\paragraph{Learning objectives and computational evidence.}
+The new VQ64 tokenizer is frozen after reconstruction training; its continuous control uses the same VQ-trained encoder. Tabular models additionally receive lagged price returns absent from neural input representation. The experiment therefore does not isolate a discretization advantage over trees or establish decision-aware learning. One seed and four forecasting epochs further limit inference. The completed single-task synthetic experiment documents no selection improvement in a nuisance-heavy MDP; it does not establish general VQ failure or insufficient capacity, since four codes could encode the four signal values. Computational evidence includes small-model training and independent-evaluation timings, a prior single-thread replay that excludes disk I/O and model inference, and the new 42-run synthetic full-pipeline profile. The new profile performs actual inference but uses two small eight-feature Ridge predictors; background load and cache were uncontrolled. None of these measurements establishes throughput for the paper's Transformer, real market data, or general parallel scaling.
+
+\input{future_research}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+PEG-Bench links predictive comparisons to explicit actions, state accounting, costs, and paired outcomes. The matched studies show why these details matter: smoothing reduces financial exposure as well as turnover, cloud comparisons reverse across dates, and the two same-merchant retail windows show conditional cost differences. The frozen 2010 assessment finds no incremental selection gain. The finite-task experiment tests the evaluator against known expected values, while dependent-path calibration shows that correct paired accounting can coexist with severe interval undercoverage under strong persistence. The full-pipeline profile measures a declared synthetic workload rather than market-scale performance.
+
+These findings establish separate requirements for interpreting an observed ordering, assessing a pairwise difference, and validating a selection rule. Historical proxy rankings remain descriptive, and financial comparisons remain conditional on saved snapshots with unverified event availability. The controlled dependent-path result rejects any blanket assumption that fixed short-block paired intervals are calibrated under serial dependence. The retail windows are same-merchant observed-sales simulations, and the profile is a small synthetic workload. A useful benchmark must make these limits visible alongside favorable differences, while distinguishing accounting correctness from inferential reliability.
+
+\begingroup\small\raggedright
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\appendix
+
+\section{Additional Evaluation Details}
+\label{app:protocol}
+
+\input{tables/design_controls}
+
+\subsection{Sampling and Reporting Quantities}
+\label{app:sampling}
+
+The reference book-depletion constructor accumulates positive decreases in resting bid and ask volume across book updates, multiplies them by the current mid-price, and closes a bar when the accumulated notional reaches a threshold. These decreases can include executions and cancellations; the view is not a measure of executed trade volume. The reference default is 1,000,000 USDT, but the final data-construction threshold is unavailable. The default cannot be assumed to describe the evaluated data.
+
+The $R0$--$R4$ labels organize reporting quantities. $R0$ denotes predictive metrics, $R1$ explicit fees, $R2$ aggregate friction and turnover, $R3$ drawdown and other path-risk summaries, and $R4$ regime-conditioned stress summaries. The 3 bps ranking uses only the proxy score among active methods; risk and stress summaries are not additional ranking objectives. No stage-wise ablation establishes how much each cost or risk component contributes to the ordering.
+
+\subsection{Reference Accounting}
+\label{app:accounting}
+
+The following definitions describe the reference evaluator associated with the reported time-view summaries. They specify the score and its aggregation but do not recover all historical per-run configurations or missing forecast arrays. The code version and reconstruction scope are given in Appendix~\ref{app:availability}.
+
+\paragraph{Window clock and positions.}
+Each prediction window has a target index, forward return, timestamp, and asset--venue identifier. The time-view horizon counts seconds, whereas simulation steps count retained prediction windows; exact strides and indices for every historical result are unavailable. Forecasts map to smoothed targets $a_i$, with requested changes $u_i=a_i-a_{i-1}$. From internal position $v_{i-1}$, the simulator sets $q_i=\operatorname{clip}(v_{i-1}+u_i,-1,1)$ and charges $d_i=q_i-v_{i-1}$ before scoring $q_i y_i^{(h)}$. Consecutive labels are not converted to a one-step return stream, and the forecast horizon does not specify an $h$-step holding schedule.
+
+\paragraph{Fees and simplified impact.}
+Visible depth is $D_i=\sum\exp(\ell_i)$ over the LOB log-volume channel. Under the default square-root impact mode,
+\begin{align}
+\sigma_i&=s_0\bigl(y_{\max(1,i-19):i}^{(h)}\bigr),\\
+I_i&=\operatorname{clip}\!\left(10^4\gamma
+\sqrt{\frac{|d_i|}{\max(D_i,10^{-6})}}
+\max(\sigma_i,10^{-6}),0,25\right),
+\end{align}
+with default $\gamma=0.1$. Equation~\ref{eq:proxy} charges $(f+I_i)|d_i|/10^4$. This is a normalized exposure/depth proxy without monetary order sizing or a calibrated capacity model. Because $\sigma_i$ includes the current forward target, the friction calculation uses information unavailable at action time. It is an ex-post proxy convention. Each fee setting rebuilds thresholded actions; realized positions may also change through risk controls.
+
+\paragraph{Risk and summary statistics.}
+The R3/R4 defaults set an internal position reset at drawdown 0.10 and liquidation at 0.20. The triggering loss remains in the series; liquidation stops evaluation and pads the remaining contributions and positions with zeros. Internal resets and liquidation do not generate complete charged closing fills, and there is no terminal close. Drawdown is computed from running peaks of the cumulative proxy contributions, without prepending an initial zero. Reported turnover is $\sum_i|q_i-q_{i-1}|$, with initial recorded position zero, so reset-related changes need not match fee-charged trade sizes.
+
+Net proxy is $\sum_i p_i$. The metric function drops nonfinite contributions and uses population standard deviation in Equation~\ref{eq:score}; it returns zero if the series is empty, its mean or scale is nonfinite, or its standard deviation is at most $10^{-12}$. Simulator inputs replace nonfinite values with zero. The simulator passes $P=365\times24\times60\times60$, while the standalone metric default is $252\times24\times60\times60$; both cap the multiplier at the finite sample count. Timestamps do not determine this multiplier. The score therefore cannot be interpreted as an annualized Sharpe ratio at either sampling clock. Historical code and CSV fields retain names such as \texttt{sharpe}, \texttt{DeltaSharpe}, and \texttt{BestWrappedSharpe}; these denote the proxy score or its differences. Public figure and table labels use \emph{post-cost proxy score}.
+
+\paragraph{Aggregation and uncertainty.}
+The main generator sorts each date/asset--venue segment by timestamp, initializes its mapping and simulator from zero, and computes segment metrics. It averages those scalar metrics across asset--venue segments, then the benchmark evaluator averages daily values across test dates. Turnover, net proxy, and drawdown use the same scalar-averaging scheme. RankIC uses pooled daily predictions before averaging dates. The bootstrap samples these daily scalar values and averages them; it does not resimulate market paths. The historical mapping script instead passes an entire split's concatenated arrays to one evaluator call, carrying state across segment boundaries. These two aggregations must remain distinct.
+
+\paragraph{Active and all-method rankings.}
+The main comparison includes methods with both predictive and post-cost results and excludes zero-turnover outcomes. The supplementary comparison retains these outcomes and asks whether the predictive leader remains top under post-cost sorting (Table~\ref{tab:gap_audit}). Pearson and Kendall statistics use raw scores, with $\tau_b$ preserving ties; method identifier breaks ties only for RR@1. There are five common candidates per time panel and four per volume panel. The inclusion of inactivity changes the question being answered, so the two comparisons remain separate.
+
+\input{tables/gap_metrics}
+
+\section{Supplementary Results}
+\label{app:wrapper_audit}
+
+\subsection{Complete Time-View Mapping Comparison}
+
+Tables~\ref{tab:time_mapping_h5}--\ref{tab:time_mapping_h50} report all four families for every time-view model. Additive threshold candidates use validation $|\hat y|$ at quantiles 0, 0.5, and 0.9, together with 0.1 times its 0.9 quantile, deduplicated after rounding. Smoothing searches $\rho\in\{0,0.5,0.75,0.9\}$; the combined family uses $\rho\in\{0.5,0.75,0.9\}$ and $\lambda\in\{0.1,0.25\}$. The first maximum validation criterion is retained on a tie. The turnover penalty affects parameter selection and is not an additional test-time cost. Full-precision parameters, validation criteria, and scores accompany the tables; the underlying historical prediction and action arrays are unavailable.
+
+\input{tables/time_mapping_h5}
+\input{tables/time_mapping_h20}
+\input{tables/time_mapping_h50}
+
+\subsection{Exploratory Book-Depletion Comparison}
+
+Table~\ref{tab:wrapper_attribution} gives the validation-selected Volume $h=20$ comparison. LightGBM changes from $-16.470$ to $0.629$, with turnover falling from 1178 to 3.760; Kairos-64 changes little and remains negative; Ridge reaches zero through inactivity. These exploratory scores use a separate evaluation path. In particular, LightGBM's score of $0.629$ is not an alternative estimate of its $-0.072$ main score.
+
+\input{tables/wrapper_attribution}
+
+\subsection{Post-Hoc Sensitivity Envelope}
+
+A separate analysis takes the maximum observed test score across available mapping variants for 26 model--panel pairs. It describes the range of observed mapping sensitivity. Because the maxima are selected after observing test results, they are not used for model or family selection.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/results/wrapper_raw_vs_best_summary.pdf}
+  \caption{Largest changes in the post-hoc mapping sensitivity envelope. The left panel reports the difference between the highest observed and raw proxy scores; the right panel gives the corresponding maximum. These test-selected maxima describe observed sensitivity and are not validation-selected results.}
+  \Description{A two-panel sensitivity plot showing the largest differences between the highest observed mapping scores and raw scores, alongside the corresponding maxima.}
+  \label{fig:wrapper_sensitivity}
+\end{figure}
+
+Figure~\ref{fig:wrapper_sensitivity} displays the largest changes. Of the 26 maxima, 3 are positive, 2 move from a negative raw score to a positive maximum, 15 remain negative, and 8 select zero turnover. These outcomes distinguish improved point estimates from inactivity, but test selection prevents an unbiased estimate of improvement.
+
+\subsection{Fee Sensitivity and Individual Intervals}
+
+Table~\ref{tab:cost_ladder} summarizes leader changes and score signs across fee settings. Table~\ref{tab:day_block_ci} gives the available individual day-level intervals, including the separate Volume $h=20$ estimate. Neither table supplies paired inference for the model ranking.
+
+\input{tables/cost_ladder_summary}
+
+\input{tables/day_block_winner_ci}
+
+\clearpage
+\input{research_design}
+
+\section{Code and Data Availability}
+\label{app:availability}
+
+Code and result summaries are available at \url{https://github.com/computational-decision-lab/peg-bench}. The historical reference accounting version is commit \texttt{02c119b}. The source package includes historical method summaries, full-precision mapping results, and reconstruction scripts for checking tables without access to market feeds. An accompanying extension archive contains frozen protocols, source, result summaries, validation records, and vector figures for the dependent-path, earlier-year retail, and full-pipeline studies. The licensed UCI workbook is not redistributed; its DOI, download source, and checksum are recorded in the archive. The matched financial experiment retains model weights, forecasts, state paths, and daily outcomes in its experiment package.
+
+Raw licensed updates and historical prediction or action paths are not included in the arXiv source package. The accompanying summaries permit reconstruction of historical rankings and mapping tables. Replaying historical score paths additionally requires matched forecasts, market targets, window indices, and per-run configurations; market-data access alone is insufficient.
+
+\end{document}

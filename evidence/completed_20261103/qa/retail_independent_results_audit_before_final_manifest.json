@@ -1,0 +1,6601 @@
+{
+  "completed_utc": "2026-11-03T14:36:01.217283+00:00",
+  "scope": "independent scalar recomputation from saved forecasts and sales, saved results and provenance; no refit; no import of experiment implementation",
+  "audit_source_sha256": "f504f0130b4d91e8a4873a62517cf10e651baf56c81fb6f097d903672540005f",
+  "all_checks_passed": false,
+  "check_count": 1641,
+  "failures": [
+    {
+      "name": "all_manifest_file_hashes",
+      "passed": false,
+      "detail": [
+        "evaluate.log"
+      ]
+    }
+  ],
+  "paths_verified": 6,
+  "product_day_updates_recomputed": 93696,
+  "bootstrap_arrays_reconstructed": 2,
+  "bootstrap_repetitions_per_array": 19999,
+  "selection_models": {
+    "mse_selected_model": "LightGBM",
+    "utility_selected_model": "LightGBM"
+  },
+  "test_contrasts_cost_units": {
+    "A": -0.035719932260384564,
+    "B": 0.0,
+    "C": -0.0771696858728455
+  },
+  "manifest_drift": [
+    "evaluate.log"
+  ],
+  "checks": [
+    {
+      "name": "script_matches_frozen_protocol",
+      "passed": true
+    },
+    {
+      "name": "source_matches_provenance",
+      "passed": true
+    },
+    {
+      "name": "source_matches_completion_manifest",
+      "passed": true
+    },
+    {
+      "name": "protocol_hash_matches_provenance",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:FROZEN_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:INPUT_PROVENANCE.json",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:development_panel.npz",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:development_predictions.npz",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:development_data_audit.json",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:mapping_grid.csv",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:selection_metrics.csv",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:models/ridge.npz",
+      "passed": true
+    },
+    {
+      "name": "locked_artifact:models/lightgbm.txt",
+      "passed": true
+    },
+    {
+      "name": "test_access_verified_lock",
+      "passed": true
+    },
+    {
+      "name": "selection_locked_before_test_access",
+      "passed": true
+    },
+    {
+      "name": "all_manifest_file_hashes",
+      "passed": false,
+      "detail": [
+        "evaluate.log"
+      ]
+    },
+    {
+      "name": "development_history_preserved",
+      "passed": true
+    },
+    {
+      "name": "development_scale_preserved",
+      "passed": true
+    },
+    {
+      "name": "product_order_preserved",
+      "passed": true
+    },
+    {
+      "name": "training_only_scale",
+      "passed": true
+    },
+    {
+      "name": "test_dimensions",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:available_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:received_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:order_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:sold_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:ending_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:initial",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:total_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:conservation",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:fixed:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:available_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:received_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:order_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:sold_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:ending_units",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:initial",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:total_cost",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:conservation",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "Seasonal:selected:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:available_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:received_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:order_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:sold_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:ending_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:initial",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:total_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:conservation",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "Ridge:fixed:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:available_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:received_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:order_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:sold_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:ending_units",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:initial",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:total_cost",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:conservation",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "Ridge:selected:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:available_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:received_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:order_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:sold_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:ending_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:initial",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:total_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:conservation",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:fixed:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:available_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:received_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:order_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:sold_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:shortage_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:ending_units",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:initial",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:terminal_onhand",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:terminal_pending",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:holding_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:shortage_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:order_indicator",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:total_cost",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:conservation",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:once_only_arrival",
+      "passed": true
+    },
+    {
+      "name": "LightGBM:selected:initial_no_arrival",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:fixed:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:fixed:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:fixed:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:fixed:1.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:selected:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:selected:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:selected:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Seasonal:selected:1.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:fixed:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:fixed:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:fixed:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:fixed:1.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:selected:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:selected:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:selected:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:Ridge:selected:1.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:fixed:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:fixed:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:fixed:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:fixed:1.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:selected:0.0",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:selected:0.1",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:selected:0.5",
+      "passed": true
+    },
+    {
+      "name": "aggregate:LightGBM:selected:1.0",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:fixed:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Seasonal:selected:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:fixed:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:Ridge:selected:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:fixed:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.1:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:0.5:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-30",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-10-31",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-01",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-02",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-03",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-04",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-05",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-06",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-07",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-08",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-09",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-10",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-11",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-12",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-13",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-14",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-15",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-16",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-17",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-18",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-19",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-20",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-21",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-22",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-23",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-24",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-25",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-26",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-27",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-28",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-29",
+      "passed": true
+    },
+    {
+      "name": "daily:LightGBM:selected:1.0:2010-11-30",
+      "passed": true
+    },
+    {
+      "name": "paired_dates",
+      "passed": true
+    },
+    {
+      "name": "contrast_daily:A",
+      "passed": true
+    },
+    {
+      "name": "contrast_summary:A",
+      "passed": true
+    },
+    {
+      "name": "contrast_daily:B",
+      "passed": true
+    },
+    {
+      "name": "contrast_summary:B",
+      "passed": true
+    },
+    {
+      "name": "contrast_daily:C",
+      "passed": true
+    },
+    {
+      "name": "contrast_summary:C",
+      "passed": true
+    },
+    {
+      "name": "selection_gain_sign",
+      "passed": true
+    },
+    {
+      "name": "bootstrap_labels_7",
+      "passed": true
+    },
+    {
+      "name": "bootstrap_reconstructed_7",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_7_0",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_7_0",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_7_0",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_7_1",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_7_1",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_7_1",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_7_2",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_7_2",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_7_2",
+      "passed": true
+    },
+    {
+      "name": "bootstrap_labels_14",
+      "passed": true
+    },
+    {
+      "name": "bootstrap_reconstructed_14",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_14_0",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_14_0",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_14_0",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_14_1",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_14_1",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_14_1",
+      "passed": true
+    },
+    {
+      "name": "interval_mean_14_2",
+      "passed": true
+    },
+    {
+      "name": "interval_quantiles_14_2",
+      "passed": true
+    },
+    {
+      "name": "interval_orientation_14_2",
+      "passed": true
+    },
+    {
+      "name": "mse:Seasonal",
+      "passed": true
+    },
+    {
+      "name": "mse_dates:Seasonal",
+      "passed": true
+    },
+    {
+      "name": "mse:Ridge",
+      "passed": true
+    },
+    {
+      "name": "mse_dates:Ridge",
+      "passed": true
+    },
+    {
+      "name": "mse:LightGBM",
+      "passed": true
+    },
+    {
+      "name": "mse_dates:LightGBM",
+      "passed": true
+    }
+  ]
+}

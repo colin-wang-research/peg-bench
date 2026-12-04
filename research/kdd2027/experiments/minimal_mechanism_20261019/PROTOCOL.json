@@ -1,0 +1,191 @@
+{
+  "protocol_version": "1.0",
+  "frozen_before_training": true,
+  "scope": "one nuisance-heavy finite fully observed MDP; 24 final fits; no new financial or public-task training",
+  "environment": {
+    "z_values": [
+      -1,
+      -0.3333333333333333,
+      0.3333333333333333,
+      1
+    ],
+    "transition": ".8*I+.2*Uniform(4)",
+    "nuisance_categories": 4,
+    "observation": "concat(.25*onehot(z,4),2*onehot(nuisance,4))",
+    "actions": [
+      -1,
+      0,
+      1
+    ],
+    "initial_q": 0,
+    "initial_z": "uniform",
+    "nuisance": "iid uniform independent of z",
+    "horizon": 12,
+    "context": 1,
+    "reward": "a*z_next-cost*abs(a-q); terminal additionally -cost*abs(a)",
+    "q_next": "a"
+  },
+  "information": {
+    "teacher": "exact finite-horizon expected action values using transition law; no future realization",
+    "policy_inputs": [
+      "encoded current observation",
+      "own previous q",
+      "t/(T-1)",
+      "announced cost"
+    ],
+    "mask": "all three actions always feasible",
+    "mu_train": "uniform over t,z,nuisance,q and training costs; no future realization in policy input"
+  },
+  "costs": {
+    "training": [
+      0,
+      0.2,
+      0.6
+    ],
+    "evaluation": [
+      0,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.9
+    ],
+    "heldout_interpolation": [
+      0.1,
+      0.4
+    ],
+    "heldout_shift": [
+      0.9
+    ]
+  },
+  "seeds": {
+    "model": [
+      11,
+      22,
+      33
+    ],
+    "training_data": 104729,
+    "validation_data": 130363,
+    "mapping_validation": 155921,
+    "test_prediction": 196613,
+    "test_rollout": 217001
+  },
+  "data": {
+    "train_transitions": 32768,
+    "validation_transitions": 8192,
+    "test_transitions": 8192,
+    "prediction_target": "realized z_next; true conditional mean .8*z",
+    "mapping_validation_episodes": 4096
+  },
+  "methods": [
+    "continuous_recon",
+    "vq_recon",
+    "continuous_pred",
+    "vq_pred",
+    "continuous_decision",
+    "vq_decision",
+    "continuous_headonly",
+    "vq_headonly"
+  ],
+  "architecture": {
+    "encoder": [
+      8,
+      32,
+      4
+    ],
+    "activation": "GELU",
+    "decoder": [
+      4,
+      32,
+      8
+    ],
+    "prediction_head": [
+      4,
+      32,
+      1
+    ],
+    "policy_head": [
+      7,
+      32,
+      3
+    ],
+    "vq_codes": 4,
+    "vq": "nearest code, straight-through; codebook gradient loss+0.25 encoder commitment",
+    "no_continuous_bypass": true
+  },
+  "optimization": {
+    "cpu_threads": 2,
+    "batch_size": 256,
+    "optimizer": "Adam",
+    "learning_rate": 0.002,
+    "gradient_clip": 1,
+    "reconstruction_pretraining_steps": 400,
+    "ae_steps_before_code_initialization": 100,
+    "prediction_stage_steps": 400,
+    "final_stage_steps": 400,
+    "checkpoint_every": 100,
+    "validation_selection": "minimum independent realized-label MSE for prediction; minimum exact-Q decision distortion over training-cost state support for decision",
+    "ties": "earliest checkpoint",
+    "prediction_joint_loss": "MSE + .01 reconstruction + VQ losses when applicable",
+    "decision_joint_loss": "expected exact-Q advantage gap + .1 prediction MSE + .01 reconstruction + VQ losses when applicable",
+    "headonly_loss": "expected exact-Q advantage gap; all representation and prediction parameters frozen",
+    "policy_eval": "deterministic argmax; zero action first on exact tie"
+  },
+  "branches": {
+    "recon": "common pretraining; freeze encoder/dictionary; 400+400 prediction-head updates",
+    "pred": "common pretraining; 400+400 joint prediction updates",
+    "decision": "from 400-step joint-prediction selected checkpoint; 400 joint-decision updates",
+    "headonly": "same checkpoint as decision; 400 decision-head updates with representation frozen",
+    "fit_count": "6 primary conditions*3 model seeds +2 head-only controls*3 =24",
+    "shared_work": "pretraining and first prediction stages reused; actual cache compute and branch compute reported separately"
+  },
+  "mapping": {
+    "family": "argmax_a a*prediction-alpha*cost*abs(a-q)-terminal*alpha*cost*abs(a)",
+    "alpha_grid": [
+      0,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "selection": "mean cumulative utility over independent mapping-validation episodes and all three training costs; global alpha per fit",
+    "ties": "first alpha in grid; action ties zero, then minus, then plus",
+    "heldout_costs": "never used for checkpoints or mapping selection"
+  },
+  "evaluation": {
+    "full_action_table": [
+      "method",
+      "model_seed",
+      "cost",
+      "t",
+      "z",
+      "nuisance",
+      "q",
+      "prediction",
+      "action",
+      "prob_minus",
+      "prob_zero",
+      "prob_plus"
+    ],
+    "primary_contrast": "vq_decision minus continuous_decision at cost .2; exact expected value and independent rollout evidence",
+    "secondary": "decision vs prediction and head-only; heldout cost interpolation/shift; no configuration changes after tests",
+    "diagnostics": [
+      "prediction MSE and true conditional mean error",
+      "training-distribution decision distortion",
+      "exact rollout regret",
+      "activity/exposure/turnover and terminal costs",
+      "code occupancy",
+      "parameter counts and measured CPU time"
+    ],
+    "independent_evaluation": "evidence_extensions agent supplies separately frozen exact/MC/paired protocol"
+  },
+  "limitations": [
+    "one favorable nuisance-heavy synthetic environment only",
+    "fully observed context-one Markov observations",
+    "exact dynamics teacher only synthetic",
+    "continuous latent information budget is not four discrete codes",
+    "no real-task performance claim",
+    "three optimization seeds do not provide temporal replication",
+    "fixed compute steps not equal wallclock cost"
+  ]
+}

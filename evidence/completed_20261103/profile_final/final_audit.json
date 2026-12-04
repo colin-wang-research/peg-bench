@@ -1,0 +1,24 @@
+{
+  "completed_runs": 42,
+  "source_sha256": "8b317a9a9874c4f79888ebb8b645b4d5884a6f24a72d56361b8ddd68cf95bcda",
+  "environment_sha256": "40c3f366ba91f827627ff718b0a3bd791ef62edaeb3165c7800c3a1d5993753b",
+  "all_run_hashes_verified": true,
+  "terminal_count_checked_all_runs": true,
+  "same_source_and_environment_all_runs": true,
+  "host_background_load": "uncontrolled",
+  "automated_tests": 5,
+  "system": {
+    "system": "Linux",
+    "node": "hermes-agent-hk-01",
+    "release": "5.15.0-198-generic",
+    "version": "#208-Ubuntu SMP Fri Sep 4 10:22:38 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "max_rss_bytes": 558104576,
+  "max_temp_disk_sampled_bytes": 1152,
+  "wall_range_seconds": [
+    0.5483888830058277,
+    3.770234853029251
+  ]
+}

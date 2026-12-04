@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{0.98\textwidth}{@{}L{1.50cm}C{1.00cm}C{1.00cm}C{1.05cm}C{1.15cm}C{1.15cm}L{2.60cm}Y@{}}
+\toprule
+Method & Raw test $S$ & Val. $S$ & Mapped test $S$ & Raw turn-\newline over & Mapped turn-\newline over & Action mapping & Interpretation \\
+\midrule
+LightGBM & -16.470 & -0.470 & 0.629 & 1178.000 & 3.760 & Threshold + smoothing + turnover-aware selection & Large score change; turnover falls sharply. \\
+Kairos-64 & -1.632 & 0.422 & -1.627 & 2.000 & 2.000 & Threshold + smoothing + turnover-aware selection & Remains negative with a small score change. \\
+Ridge & -3.754 & 0.000 & 0.000 & 888.000 & 0.000 & Cost threshold & Zero score through inactivity. \\
+\bottomrule
+\end{tabularx}
+\caption{Exploratory Volume h20 fixed-forecast comparison at 3 bps. $S$ denotes a proxy-score point estimate; mapping parameters are selected on validation. This analysis uses a separate evaluation path: LightGBM's score of 0.629 is distinct from its $-0.072$ main score in Table~\ref{tab:clean_active}.}
+\label{tab:wrapper_attribution}
+\end{table*}

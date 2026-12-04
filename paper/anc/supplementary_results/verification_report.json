@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-17T03:17:52.040997+00:00",
+  "numpy_version": "1.26.4",
+  "fingerprints_checked": 14,
+  "retail": {
+    "dates": 61,
+    "products": 256,
+    "means": {
+      "LightGBM": 1.0015740470759076,
+      "Ridge": 1.0280055212643526,
+      "Seasonal": 1.2785015391845351,
+      "KMeans64": 1.0765557954074543
+    },
+    "six_intervals": [
+      {
+        "model_b": "LightGBM",
+        "model_a": "Ridge",
+        "block_days": 7,
+        "mean_difference": -0.02643147418844471,
+        "pointwise_95": [
+          -0.04659556428164341,
+          -0.008384614289507224
+        ],
+        "nominal_family_95": [
+          -0.051171703778277254,
+          -0.005132678787918191
+        ]
+      },
+      {
+        "model_b": "LightGBM",
+        "model_a": "Seasonal",
+        "block_days": 7,
+        "mean_difference": -0.276927492108627,
+        "pointwise_95": [
+          -0.3845659756389098,
+          -0.17412456023687045
+        ],
+        "nominal_family_95": [
+          -0.4079369779679767,
+          -0.15505895398983824
+        ]
+      },
+      {
+        "model_b": "KMeans64",
+        "model_a": "LightGBM",
+        "block_days": 7,
+        "mean_difference": 0.07498174833154661,
+        "pointwise_95": [
+          0.03956467394683832,
+          0.11240783131052691
+        ],
+        "nominal_family_95": [
+          0.0329266106601025,
+          0.12088346531792832
+        ]
+      },
+      {
+        "model_b": "LightGBM",
+        "model_a": "Ridge",
+        "block_days": 14,
+        "mean_difference": -0.02643147418844471,
+        "pointwise_95": [
+          -0.050275520552995695,
+          -0.005446323891298843
+        ],
+        "nominal_family_95": [
+          -0.055164907213630134,
+          -0.0019134800892514783
+        ]
+      },
+      {
+        "model_b": "LightGBM",
+        "model_a": "Seasonal",
+        "block_days": 14,
+        "mean_difference": -0.276927492108627,
+        "pointwise_95": [
+          -0.40296034685208465,
+          -0.1736270666834048
+        ],
+        "nominal_family_95": [
+          -0.42811658052143603,
+          -0.1600267969209018
+        ]
+      },
+      {
+        "model_b": "KMeans64",
+        "model_a": "LightGBM",
+        "block_days": 14,
+        "mean_difference": 0.07498174833154661,
+        "pointwise_95": [
+          0.032518711865773035,
+          0.12104925324226984
+        ],
+        "nominal_family_95": [
+          0.025962160530586878,
+          0.13044064142151293
+        ]
+      }
+    ],
+    "relative_reduction_vs_ridge": 0.02571141267406496,
+    "relative_reduction_vs_seasonal": 0.2166031745923903,
+    "lgbm_minus_ridge_cost_components": {
+      "mean_shortage": -0.04983390904140568,
+      "mean_inventory": 0.026783582393944582,
+      "order_fraction": -0.0033811475409836066
+    },
+    "status": "exploratory post-hoc comparisons; three-contrast nominal adjustment is not full selection correction"
+  },
+  "cloud": {
+    "reconstructed_daily_contrasts": 24,
+    "headline_contrasts": [
+      {
+        "group": "fit_entities",
+        "trace_day": 6,
+        "lgbm_minus_persistence": -0.02288313710623624
+      },
+      {
+        "group": "fit_entities",
+        "trace_day": 7,
+        "lgbm_minus_persistence": 0.04070025260851762
+      },
+      {
+        "group": "heldout_entities",
+        "trace_day": 6,
+        "lgbm_minus_persistence": -0.01813247621421943
+      },
+      {
+        "group": "heldout_entities",
+        "trace_day": 7,
+        "lgbm_minus_persistence": 0.10135614697678808
+      }
+    ],
+    "status": "descriptive two-day comparisons; entity quantiles are not confidence intervals"
+  },
+  "synthetic": {
+    "timing_records": 12,
+    "original_recorded_equivalence_cases": 6,
+    "million_event_seconds": [
+      {
+        "entities": 1,
+        "chunk_size": 0,
+        "median_seconds": 8.841553985985229
+      },
+      {
+        "entities": 1,
+        "chunk_size": 1137,
+        "median_seconds": 10.293006043997593
+      },
+      {
+        "entities": 16,
+        "chunk_size": 0,
+        "median_seconds": 11.06339265499264
+      },
+      {
+        "entities": 16,
+        "chunk_size": 1137,
+        "median_seconds": 10.75312150499667
+      }
+    ],
+    "scope": "Reconstructs recorded timings and checks six original equivalence records. Does not rerun or independently remeasure the replay engine."
+  }
+}

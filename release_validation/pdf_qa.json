@@ -1,0 +1,22 @@
+{
+  "pages": 23,
+  "page_size_points": [
+    612,
+    792
+  ],
+  "text_outside_page": [],
+  "undefined_references_or_citations": false,
+  "overfull_boxes": 0,
+  "underfull_boxes": 4,
+  "required_result_strings": {
+    "47.6%": true,
+    "77.0%": true,
+    "3.90%": true,
+    "2.57%": true,
+    "532.2": true,
+    "14 configurations": true,
+    "42": true
+  },
+  "font_embedding_report": "pdffonts.txt",
+  "bbox_extraction_note": "1 control characters from math-font text extraction removed only to parse XML; PDF unchanged."
+}

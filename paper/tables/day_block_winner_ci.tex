@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}L{1.50cm}C{1.05cm}C{1.05cm}Y@{}}
+\toprule
+Panel & \shortstack{Main\\score} & \shortstack{CI\\estimate} & 95\% interval \\
+\midrule
+Time h5 & -0.432 & -0.432 & [$-0.630$, $-0.239$] \\
+Time h20 & 0.205 & 0.205 & [$-0.137$, $0.613$] \\
+Time h50 & -0.207 & -0.207 & [$-0.529$, $0.096$] \\
+Volume h5 & 0.069 & 0.069 & [$-0.174$, $0.325$] \\
+Volume h20 & -0.072 & -0.149 & [$-0.331$, $0.012$] \\
+Volume h50 & 0.056 & 0.056 & [$-0.256$, $0.378$] \\
+\bottomrule
+\end{tabularx}
+\caption{Individual score intervals from 1,000 resamples of 15 daily scalar scores. Five interval estimates match the main values to rounding. Volume h20 uses a separate estimator; its interval does not apply to the $-0.072$ main score. Resampling daily scores does not resimulate return paths or compute paired differences.}
+\label{tab:day_block_ci}
+\end{table}

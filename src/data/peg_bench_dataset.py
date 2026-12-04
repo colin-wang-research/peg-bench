@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import json
 import math
 import os
@@ -493,7 +493,7 @@ def _write_checkpoint(
     latest_ids = [_record_id(item) for item in processed_records[-min(5, len(processed_records)) :]]
     checkpoint = {
         "status": status,
-        "updated_at": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "config": {
             "raw_root": cfg.raw_root,
             "output_root": cfg.output_root,

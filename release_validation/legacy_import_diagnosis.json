@@ -1,0 +1,125 @@
+{
+  "status": "missing historical source remains unresolved; no replacement implementation added",
+  "python_compatibility_fix": {
+    "files": [
+      "src/data/peg_bench_dataset.py",
+      "scripts/preprocess_peg_bench_shard.py"
+    ],
+    "change": "datetime.UTC replaced by equivalent datetime.timezone.utc for Python 3.10"
+  },
+  "missing_modules": [
+    "peg_bench.data.build_manifest",
+    "peg_bench.data.diagnose_time",
+    "peg_bench.data.panel_builder",
+    "peg_bench.data.quality_check",
+    "peg_bench.data.scan_files",
+    "peg_bench.data.window_index"
+  ],
+  "direct_importers": {
+    "scripts/build_data_manifest.py": [
+      "peg_bench.data.build_manifest"
+    ],
+    "scripts/build_peg_bench_panels.py": [
+      "peg_bench.data.panel_builder"
+    ],
+    "scripts/build_peg_bench_window_index.py": [
+      "peg_bench.data.window_index"
+    ],
+    "scripts/check_time_continuity.py": [
+      "peg_bench.data.diagnose_time"
+    ],
+    "scripts/diagnose_raw_data.py": [
+      "peg_bench.data.build_manifest",
+      "peg_bench.data.diagnose_time",
+      "peg_bench.data.quality_check",
+      "peg_bench.data.scan_files"
+    ],
+    "scripts/run_peg_bench_baseline.py": [
+      "peg_bench.data.panel_builder"
+    ],
+    "scripts/scan_raw_tensor_files.py": [
+      "peg_bench.data.scan_files"
+    ],
+    "src/eval/benchmark_baselines.py": [
+      "peg_bench.data.window_index"
+    ],
+    "tests/test_benchmark_baselines.py": [
+      "peg_bench.data.window_index"
+    ],
+    "tests/test_peg_bench_panel_builder.py": [
+      "peg_bench.data.panel_builder"
+    ]
+  },
+  "indirect_importers_via_benchmark_baselines": {
+    "scripts/finalize_official_lite_v8.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/hft_execution_audit.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/overnight_deeplob_v9.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/overnight_time_official_lite_v9.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/rerun_motivating_slice_official_lite_v8.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/reviewer_completion.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/run_peg_bench_comparison_baselines.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/run_peg_bench_wrapper_audit.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/run_reviewer_target_baselines.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "scripts/slice_and_bootstrap_tables.py": [
+      "src.eval.benchmark_baselines"
+    ],
+    "tests/test_benchmark_baselines.py": [
+      "src.eval.benchmark_baselines"
+    ]
+  },
+  "source_search": {
+    "locations": [
+      "/opt/projects/research/peg",
+      "/opt/projects/research/peg/kdd-mlf-2026/04_research_workspace",
+      "/opt/projects/research/peg/kdd-mlf-2026/artifact_snapshot",
+      "/opt/projects/research/peg/kdd-mlf-2026/data/provenance/public_release_20261013",
+      "/opt/projects",
+      "/data-hk/active/peg_public_datasets"
+    ],
+    "targeted_names": [
+      "window_index.py",
+      "panel_builder.py",
+      "*peg_bench*.whl",
+      "*peg_bench*.zip"
+    ],
+    "archives_inspected": 11,
+    "public_history_commits": 43,
+    "public_history_result": "No peg_bench/ package, panel_builder.py, or window_index.py in reachable Git objects.",
+    "scope_note": "Targeted filesystem searches found no missing source; an unrelated permission-denied path was reported under /opt/projects/research/pow."
+  },
+  "validation": {
+    "historical_suite_log": "release_validation/historical_tests_final.log",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /data-hk/active/peg_public_datasets/envs/peg_bench_cpu_20261103/bin/python -m unittest discover -s tests -v",
+    "dataset_test_after_fix": "passed: 1 test in 23.112 seconds",
+    "shard_help_smoke": "blocked by PyYAML absent from this experiment environment; pyyaml>=5.4.0 is already declared in root requirements.txt",
+    "historical_suite_result": {
+      "exit_code": 1,
+      "reported_tests": 18,
+      "passed": 16,
+      "import_errors": 2,
+      "test_seconds": 22.305,
+      "failed_modules": [
+        "test_benchmark_baselines",
+        "test_peg_bench_panel_builder"
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "actual_inference": true,
+  "cache_state": "uncontrolled",
+  "entities": 1,
+  "n": 100000,
+  "paired": {
+    "bootstrap_replicates": 1999,
+    "bootstrap_seed": 2026110304,
+    "contrast": "ridge_1 minus ridge_1000",
+    "percentile_95": [
+      -0.015360886358319056,
+      -0.008128605452597252
+    ],
+    "point": -0.011803592476595137,
+    "scope": "95% paired percentile interval over aligned synthetic pseudo-date means; no coverage claim"
+  },
+  "process_io_final": [
+    {
+      "pid": 1413979,
+      "read_bytes": 0,
+      "read_chars": 8217793,
+      "write_bytes": 0,
+      "write_chars": 0
+    },
+    {
+      "pid": 1413979,
+      "read_bytes": 4096,
+      "read_chars": 11932642,
+      "write_bytes": 12288,
+      "write_chars": 4516
+    }
+  ],
+  "sha256": {
+    "environment.json": "40c3f366ba91f827627ff718b0a3bd791ef62edaeb3165c7800c3a1d5993753b",
+    "frozen_models.json": "02d4d5f77de1519cfb7e3ac27bc951cc13584fea159bb25fd9288a6117eed6a8",
+    "inputs/synthetic_n100000_e1.npz": "7f05ff5515a561729614f141736f83c8f6aa6961dc77ce432a54cadc12c7f25f",
+    "protocol.json": "efc34c60adb7db67bb4c3fdbcc9434242eb232063093993b2073bc38ed50fa5f",
+    "runs/run_n100000_e1_w1_r1/ledger_totals.json": "9764917dd18c5942848c218f418e448178ccba662221c3fbfb96b3d94f94b3e8",
+    "runs/run_n100000_e1_w1_r1/paired_pseudo_date_means.npy": "b09511a90cbaebcbe8288b84b5ff8d322e75adba9213a5b936f9dd7e89318457"
+  },
+  "stages": {
+    "bootstrap": {
+      "self_cpu_seconds": 0.002393858999999998,
+      "self_system_seconds": 0.002244999999999997,
+      "self_user_seconds": 0.00014000000000000123,
+      "wall_seconds": 0.0023924639681354165
+    },
+    "hashing": {
+      "self_cpu_seconds": 0.004163426999999997,
+      "self_system_seconds": 0.0010209999999999941,
+      "self_user_seconds": 0.0031290000000000207,
+      "wall_seconds": 0.01876091700978577
+    },
+    "inference": {
+      "wall_semantics": "sum over workers, overlaps in parallel; do not add to parent elapsed stages",
+      "worker_cpu_seconds_sum": 0.0023367799999999828,
+      "worker_wall_seconds_sum": 0.002512443927116692
+    },
+    "input_decompression": {
+      "self_cpu_seconds": 0.02866231999999999,
+      "self_system_seconds": 0.0005129999999999996,
+      "self_user_seconds": 0.02813299999999999,
+      "wall_seconds": 0.03294388798531145
+    },
+    "model_load": {
+      "self_cpu_seconds": 0.0004520289999999927,
+      "self_system_seconds": 0.00044399999999999995,
+      "self_user_seconds": 0.0,
+      "wall_seconds": 0.0005900680553168058
+    },
+    "outputs": {
+      "self_cpu_seconds": 0.0020348689999999947,
+      "self_system_seconds": 0.002019,
+      "self_user_seconds": 0.0,
+      "wall_seconds": 0.026215771096758544
+    },
+    "parallel_inference_and_ledger": {
+      "self_cpu_seconds": 0.025668583000000023,
+      "self_system_seconds": 0.008461999999999997,
+      "self_user_seconds": 0.017191999999999985,
+      "wall_seconds": 0.04239974997472018
+    },
+    "preprocessing": {
+      "self_cpu_seconds": 0.011428709000000009,
+      "self_system_seconds": 0.011410000000000003,
+      "self_user_seconds": 0.0,
+      "wall_seconds": 0.017016198951750994
+    },
+    "state_ledger": {
+      "wall_semantics": "sum over workers, overlaps in parallel; do not add to parent elapsed stages",
+      "worker_cpu_seconds_sum": 0.011628579,
+      "worker_wall_seconds_sum": 0.012408949085511267
+    }
+  },
+  "workers": 1
+}

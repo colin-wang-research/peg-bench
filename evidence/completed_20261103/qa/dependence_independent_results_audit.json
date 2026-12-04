@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "files_hashed": 19,
+  "records_checked": 36000,
+  "summary_cells_checked": 72,
+  "independent_seeds": 1500,
+  "max_cash_identity_error": 7.105427357601002e-15,
+  "truth_check": "stationary analytic values, independent of forward DP code",
+  "accounting_check": "all saved paths; gross less variation from flat start to flat finish",
+  "output_bytes": 1505949
+}

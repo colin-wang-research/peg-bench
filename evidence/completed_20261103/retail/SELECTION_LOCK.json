@@ -1,0 +1,42 @@
+{
+  "locked_utc": "2026-11-03T14:31:44.893015+00:00",
+  "status": "test data not yet aggregated or evaluated",
+  "selected_safeties": {
+    "Seasonal": 1.0,
+    "Ridge": 2.0,
+    "LightGBM": 1.5
+  },
+  "mse_selected_model": "LightGBM",
+  "utility_selected_model": "LightGBM",
+  "tie_break": [
+    "Seasonal",
+    "Ridge",
+    "LightGBM"
+  ],
+  "artifacts": {
+    "FROZEN_PROTOCOL.json": "1fc6b505b1ec292263d9337ac092126661ae646c47384fa4c743f345a072ebb7",
+    "INPUT_PROVENANCE.json": "34c0e434cd0bb41e2f552cc1cc861654cc7501aeaf6c442e2ee25a51f12d8543",
+    "development_panel.npz": "9d9c7880a04da608c86cd8b9aa05c24abca27194140a68c0bb6f57d4f5a36026",
+    "development_predictions.npz": "22b5e4bc87cbcf97c7400ec28792468d8b530b95f05462e54018e5bc48574a51",
+    "development_data_audit.json": "f7566698e94443c149417708a1d20a9d262beb5dc8582fff3f1a39a4f02e4698",
+    "mapping_grid.csv": "940b45a417ac77b17723f18aa4d8fffa3c60275a2f835c4745bc0ea8362d9581",
+    "selection_metrics.csv": "270721d2719ba9fb2a428fe0ed13a35113585494371e1d3c67ab3e3b16306ef3",
+    "models/ridge.npz": "722aeba85e336d870bbbd336a18033f77f8704578a124bfd7b87fb61050ae330",
+    "models/lightgbm.txt": "fb37d10832cbef41839c3667a0dfb861ceb02ffb9b699ed54d2546b34ec1eab9"
+  },
+  "n_training_labels": 62720,
+  "training_feature_first": "2009-12-29",
+  "training_label_last": "2010-08-31",
+  "model_source_sha256": "430c2d4984aa405e9ba973f69db70e283613ccaed9e74be3eda01aa1088bc6e8",
+  "development_seconds": 75.52759595902171,
+  "model_timings": [
+    {
+      "stage": "Ridge_fit",
+      "seconds": 0.23538829502649605
+    },
+    {
+      "stage": "LightGBM_fit",
+      "seconds": 26.379705112078227
+    }
+  ]
+}

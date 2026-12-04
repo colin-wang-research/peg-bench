@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-03T14:29:44.930290+00:00",
+  "role": "independent read-only implementation review",
+  "findings_priority_0_or_1": [],
+  "matches": [
+    "Forward distribution propagation over signal and own inventory yields finite-horizon cumulative utility; terminal settlement is charged once per prefix",
+    "Actions depend only on current signal; subsequent signal enters reward after action",
+    "No reset at calendar-day boundaries; daily aggregation sums realized pre-close rewards and adds final close once",
+    "Each evaluated prefix has independent settlement without modifying the continuing state or trace array",
+    "500 independent longest paths per rho; three nested prefix lengths and two block lengths are sensitivities sharing paths",
+    "Circular paired daily block bootstrap with common indices for two contrasts and no state resimulation",
+    "1999 bootstrap repetitions; 95% percentile and 97.5% two-contrast Bonferroni intervals",
+    "Wilson Monte Carlo uncertainty is taken over independent longest-path repetitions within each cell",
+    "Analytical constant-policy and follower expectations plus short-horizon enumeration cross-check forward truth"
+  ],
+  "nonblocking_findings": [
+    "output_gib is recorded but not directly enforced; actual output must be checked in final QA",
+    "A source hash seals implementation identity; any later fixes should be logged and require rerun if they alter numerical behavior"
+  ],
+  "not_done": [
+    "No inspection of pilot numerical result",
+    "No new full run performed by this reviewer"
+  ],
+  "files_sha256": {
+    "research/kdd2027/prospective_20261103/dependence.py": "958d915ca1d9b75693091565109824af36697cfaf10e2eda6d8d173cbb6d511a",
+    "research/kdd2027/prospective_20261103/dependence_protocol.json": "b411f23a61058f866c62cf417af4cc1fe9c10b8627245d95dfa43b62e491e83d",
+    "research/kdd2027/prospective_20261103/test_dependence.py": "9ab0483e97e7d14be905b0d4421a945219d52c072e953a8479b4bcfe44834632",
+    "arxiv_submission/research_design.tex": "048211b659c0dc4d443c6240e7e60668a46c80d3439a5a1a38ea0b9c71fd55ac"
+  }
+}

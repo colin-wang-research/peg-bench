@@ -1,0 +1,167 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Elmachtoub and Grigas(2022)]{elmachtoub2022spo}
+Adam~N. Elmachtoub and Paul Grigas.
+\newblock Smart ``predict, then optimize''.
+\newblock \emph{Management Science}, 68\penalty0 (1):\penalty0 9--26, 2022.
+\newblock \doi{10.1287/mnsc.2020.3922}.
+
+\bibitem[Wilder et~al.(2019)Wilder, Dilkina, and Tambe]{wilder2019decision}
+Bryan Wilder, Bistra Dilkina, and Milind Tambe.
+\newblock Melding the data-decisions pipeline: Decision-focused learning for
+  combinatorial optimization.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  33\penalty0 (1):\penalty0 1658--1665, 2019.
+\newblock \doi{10.1609/aaai.v33i01.33011658}.
+
+\bibitem[kai(2026)]{kairos2026}
+{Kairos}: Discrete latent representations for limit order book forecasting,
+  2026.
+\newblock Companion manuscript.
+
+\bibitem[Zhang et~al.(2019)Zhang, Zohren, and Roberts]{deeplob}
+Zihao Zhang, Stefan Zohren, and Stephen Roberts.
+\newblock Deeplob: Deep convolutional neural networks for limit order books.
+\newblock \emph{IEEE Transactions on Signal Processing}, 67\penalty0
+  (11):\penalty0 3001--3012, 2019.
+
+\bibitem[{Alibaba Group}(2018)]{alibaba2018trace}
+{Alibaba Group}.
+\newblock Alibaba cluster trace program: Cluster trace v2018.
+\newblock Public production-cluster trace, 2018.
+\newblock URL
+  \url{https://github.com/alibaba/clusterdata/tree/master/cluster-trace-v2018}.
+
+\bibitem[Chen(2015)]{chen2015retail}
+Daqing Chen.
+\newblock Online retail, 2015.
+\newblock URL \url{https://archive.ics.uci.edu/dataset/352/online+retail}.
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and
+  Bellemare]{agarwal2021precipice}
+Rishabh Agarwal, Max Schwarzer, Pablo~Samuel Castro, Aaron Courville, and
+  Marc~G. Bellemare.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, pages 29304--29320. Curran Associates, Inc., 2021.
+
+\bibitem[Qiu et~al.(2024)Qiu, Hu, Zhou, Wu, Du, Zhang, Guo, Zhou, Jensen,
+  Sheng, and Yang]{tfb}
+Xiangfei Qiu, Jilin Hu, Lekui Zhou, Xingjian Wu, Junyang Du, Buang Zhang,
+  Chenjuan Guo, Aoying Zhou, Christian~S. Jensen, Zhenli Sheng, and Bin Yang.
+\newblock {TFB}: Towards comprehensive and fair benchmarking of time series
+  forecasting methods.
+\newblock \emph{Proceedings of the VLDB Endowment}, 17\penalty0 (9):\penalty0
+  2363--2377, 2024.
+\newblock \doi{10.14778/3665844.3665863}.
+
+\bibitem[Tran et~al.(2019)Tran, Iosifidis, Kanniainen, and Gabbouj]{tabl}
+Duy{-}Thanh Tran, Alexandros Iosifidis, Jussi Kanniainen, and Moncef Gabbouj.
+\newblock Temporal attention-augmented bilinear network for financial
+  time-series data analysis.
+\newblock \emph{IEEE Transactions on Neural Networks and Learning Systems},
+  30\penalty0 (5):\penalty0 1407--1418, 2019.
+
+\bibitem[Liu et~al.(2024)Liu, Hu, Zhang, Wu, Wang, Ma, and Long]{itransformer}
+Yong Liu, Tengge Hu, Haoran Zhang, Haixu Wu, Shiyu Wang, Lintao Ma, and
+  Mingsheng Long.
+\newblock itransformer: Inverted transformers are effective for time series
+  forecasting.
+\newblock In \emph{International Conference on Learning Representations},
+  Vienna, Austria, 2024. OpenReview.net.
+\newblock URL \url{https://openreview.net/forum?id=JePfAI8fah}.
+
+\bibitem[Das et~al.(2024)Das, Kong, Sen, and Zhou]{timesfm}
+Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou.
+\newblock A decoder-only foundation model for time-series forecasting.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pages 10148--10167, Vienna, Austria, 2024. PMLR.
+\newblock URL \url{https://proceedings.mlr.press/v235/das24c.html}.
+
+\bibitem[Shi et~al.(2026)Shi, Fu, Chen, Zhao, Xu, Zhang, and Li]{kronos}
+Yu~Shi, Zongliang Fu, Shuo Chen, Bohan Zhao, Wei Xu, Changshui Zhang, and Jian
+  Li.
+\newblock Kronos: A foundation model for the language of financial markets.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  40\penalty0 (30):\penalty0 25366--25373, 2026.
+\newblock \doi{10.1609/aaai.v40i30.39730}.
+\newblock URL \url{https://ojs.aaai.org/index.php/AAAI/article/view/39730}.
+
+\bibitem[Nagy et~al.(2025)Nagy, Frey, Li, Sarkar, Vyetrenko, Zohren, Calinescu,
+  and Foerster]{lobbench2025}
+Peer Nagy, Sascha~Yves Frey, Kang Li, Bidipta Sarkar, Svitlana Vyetrenko,
+  Stefan Zohren, Ani Calinescu, and Jakob~Nicolaus Foerster.
+\newblock {LOB}-bench: Benchmarking generative {AI} for finance - an
+  application to limit order book data.
+\newblock In Aarti Singh, Maryam Fazel, Daniel Hsu, Simon Lacoste-Julien, Felix
+  Berkenkamp, Tegan Maharaj, Kiri Wagstaff, and Jerry Zhu, editors,
+  \emph{Proceedings of the 42nd International Conference on Machine Learning},
+  volume 267 of \emph{Proceedings of Machine Learning Research}, pages
+  45437--45460. PMLR, 13--19 Jul 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/nagy25a.html}.
+
+\bibitem[Liu et~al.(2022)Liu, Xia, Rui, Gao, Yang, Zhu, Wang, Wang, and
+  Guo]{finrlmeta}
+Xiao-Yang Liu, Ziyi Xia, Jingyang Rui, Jiechao Gao, Hongyang Yang, Ming Zhu,
+  Christina Wang, Zhaoran Wang, and Jian Guo.
+\newblock Finrl-meta: Market environments and benchmarks for data-driven
+  financial reinforcement learning.
+\newblock In S.~Koyejo, S.~Mohamed, A.~Agarwal, D.~Belgrave, K.~Cho, and A.~Oh,
+  editors, \emph{Advances in Neural Information Processing Systems}, volume~35,
+  pages 1835--1849. Curran Associates, Inc., 2022.
+\newblock \doi{10.52202/068431-0134}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/file/0bf54b80686d2c4dc0808c2e98d430f7-Paper-Datasets_and_Benchmarks.pdf}.
+
+\bibitem[Sun et~al.(2023)Sun, Qin, Zhang, Xia, Zong, Ying, Xie, Zhao, Wang, and
+  An]{trademaster}
+Shuo Sun, Molei Qin, Wentao Zhang, Haochong Xia, Chuqiao Zong, Jie Ying,
+  Yonggang Xie, Lingxuan Zhao, Xinrun Wang, and Bo~An.
+\newblock Trademaster: A holistic quantitative trading platform empowered by
+  reinforcement learning.
+\newblock In A.~Oh, T.~Naumann, A.~Globerson, K.~Saenko, M.~Hardt, and
+  S.~Levine, editors, \emph{Advances in Neural Information Processing Systems},
+  volume~36, pages 59047--59061. Curran Associates, Inc., 2023.
+\newblock \doi{10.52202/075280-2576}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/file/b8f6f7f2ba4137124ac976286eacb611-Paper-Datasets_and_Benchmarks.pdf}.
+
+\bibitem[{HftBacktest Developers}(2025)]{hftbacktest_docs}
+{HftBacktest Developers}.
+\newblock Hftbacktest: High-frequency trading backtesting tool.
+\newblock \url{https://hftbacktest.readthedocs.io/}, 2025.
+
+\bibitem[Qiao et~al.(2026)Qiao, Pan, Wang, Zhukova, Liu, Jiang, Wen, Long, Jin,
+  and Liu]{time2026}
+Zhongzheng Qiao, Sheng Pan, Anni Wang, Viktoriya Zhukova, Yong Liu, Xudong
+  Jiang, Qingsong Wen, Mingsheng Long, Ming Jin, and Chenghao Liu.
+\newblock It's {TIME}: Towards the next generation of time series forecasting
+  benchmarks.
+\newblock In Tong Zhang, Miroslav Dudik, Martin Jaggi, Alekh Agarwal, Sharon
+  Li, Dale Schuurmans, Jerry Zhu, Felix Berkenkamp, Hanze Dong, and Alberto
+  Bietti, editors, \emph{Proceedings of the 43rd International Conference on
+  Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning
+  Research}, pages 101344--101377. PMLR, 06--11 Jul 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/qiao26g.html}.
+
+\bibitem[Heineman et~al.(2025)Heineman, Hofmann, Magnusson, Gu, Smith,
+  Hajishirzi, Lo, and Dodge]{signalnoise2025}
+David Heineman, Valentin Hofmann, Ian Magnusson, Yuling Gu, Noah Smith, Hanna
+  Hajishirzi, Kyle Lo, and Jesse Dodge.
+\newblock Signal and noise: A framework for reducing uncertainty in language
+  model evaluation.
+\newblock In D.~Belgrave, C.~Zhang, H.~Lin, R.~Pascanu, P.~Koniusz,
+  M.~Ghassemi, and N.~Chen, editors, \emph{Advances in Neural Information
+  Processing Systems}, volume~38, pages 17073--17114. Curran Associates, Inc.,
+  2025.
+\newblock \doi{10.52202/085713-0576}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2025/file/18b3b2947174ae9b1a8fc91ff89f4eb6-Paper-Conference.pdf}.
+
+\end{thebibliography}

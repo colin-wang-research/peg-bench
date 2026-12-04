@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{0.98\textwidth}{@{}L{1.65cm}C{1.17cm}C{0.72cm}C{1.45cm}L{1.70cm}C{1.02cm}C{1.06cm}Y@{}}
+\toprule
+\thead{Panel} & \thead{RankIC} & \thead{DA\\(\%)} & \thead{LightGBM\\3 bps score} & \thead{Active\\3 bps top} & \thead{Top\\score} & \thead{$\Delta$\\score} & \thead{Top-method day-block\\95\% CI} \\
+\midrule
+Time h5 & 0.145 & 54.7 & -0.432 & LightGBM & -0.432 & 0.000 & [$-0.630$, $-0.239$] \\
+Time h20 & 0.079 & 54.0 & -0.373 & Kairos-64 & 0.205 & 0.578 & [$-0.137$, $0.613$] \\
+Time h50 & 0.047 & 52.2 & -0.865 & Kairos-64 & -0.207 & 0.658 & [$-0.529$, $0.096$] \\
+Volume h5\textsuperscript{$\dagger$} & 0.274 & 60.8 & -0.252 & Kairos-64 & 0.069 & 0.322 & [$-0.174$, $0.325$] \\
+Volume h20\textsuperscript{$\dagger$} & 0.220 & 58.8 & -0.072 & LightGBM & -0.072 & 0.000 & N/A\textsuperscript{*} \\
+Volume h50\textsuperscript{$\dagger$} & 0.171 & 57.2 & -1.429 & Kairos-64 & 0.056 & 1.485 & [$-0.256$, $0.378$] \\
+\bottomrule
+\end{tabularx}
+\caption{Predictive and active post-cost leaders at 3 bps. RankIC and directional accuracy (DA) refer to LightGBM, the predictive leader in every panel. Proxy scores average segment scores within dates, then across dates. $\Delta$ is the leading active score minus LightGBM's score, computed before rounding. Paired intervals for $\Delta$ are unavailable; the displayed individual intervals do not test ranking differences. \textsuperscript{$\dagger$}Book-depletion panels are exploratory. \textsuperscript{*}Volume h20 has no interval corresponding to its main score (Appendix Table~\ref{tab:day_block_ci}).}
+\label{tab:clean_active}
+\end{table*}
