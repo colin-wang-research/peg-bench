@@ -1,100 +1,144 @@
 # PEG-Bench
 
-**Auditing Predictive Rankings Against Post-Cost Performance**
+**Auditing predictive rankings against post-cost decision outcomes**
 
-[中文说明](README.zh-CN.md) · [Paper PDF](paper/main.pdf) · [Research code](research/kdd2027/README.md) · [Frozen evidence](evidence/completed_20261103/README.md) · [Validation](release_validation/README.md)
+[中文说明](README.zh-CN.md) · [Working paper](paper/main.pdf) · [Research release](research/kdd2027/README.md) · [Frozen evidence](evidence/completed_20261103/README.md) · [Release validation](release_validation/README.md)
 
-PEG-Bench is an offline evaluation research project. It follows predictions through actions, candidate-specific state and costs, then asks what the resulting comparisons actually support. This README uses **START: Situation, Task, Action, Result, Takeaways** to explain the motivation, implemented architecture and development status.
+PEG-Bench is a research benchmark and software artifact for testing whether a model that ranks well on prediction metrics also performs well after decisions, state transitions, and modeled costs are included. This repository contains two related but separate lines of work: an experimental KAIROS-X/PEG-Bench modeling pipeline in the root `src/` tree, and a newer, bounded research release in `research/kdd2027/`. They do not share a universal task API or one common backtester.
 
-**Release status — 2026-12-04:** the supported research suite passed 74 tests. The legacy root suite passed 16 tests and retains two missing-module import errors. The paper is a working preprint. The sections below distinguish completed experiments, runnable code and incomplete historical artifacts.
+The repository is for offline research and artifact inspection. It is not a trading service, exchange simulator, hosted API, or evidence of deployable live performance.
 
-## S — Situation: why prediction rankings need another check
+## Scope and Delivery Status
 
-Forecasting benchmarks rank models by prediction errors or correlations. A decision system also has to choose an action, carry state forward and pay costs. A smaller forecast error can therefore coexist with worse cash P&L or inventory cost. Conversely, observing a different winner does not establish a statistically reliable improvement or a better model-selection rule.
+| Area | Status | What is actually available |
+| --- | --- | --- |
+| Root modeling pipeline | **Implemented / experimental** | Python modules and Make targets for data preparation, VQ-VAE, forecasting, preference construction, DPO, simulation, and evaluation; the synthetic demo exercises the flow on CPU |
+| Stateful reference evaluator | **Implemented / supported research release** | Single-entity/session replay, candidate-specific ledgers, saved event/day records, paired date-block inference, and synthetic tests in `research/kdd2027/` |
+| Financial, cloud, and retail studies | **Implemented / external-data dependent** | Task-specific code and frozen summaries; authorized source data and experiment-specific artifacts are needed for full reruns |
+| Frozen November extensions | **Completed experiments** | Dependence calibration, a 2010 retail assessment, and pipeline profiling under `research/kdd2027/prospective_20261103/`; the directory name reflects the original plan, not pending work |
+| Historical preprocessing/test path | **Partially implemented** | The repository retains preprocessing and tests, but the historical `peg_bench.data.window_index` and `panel_builder` modules are missing; the root test suite has import errors |
+| Online service, authentication, deployment operations | **Not implemented** | No HTTP API, database, user authentication, RBAC, service health endpoints, or application deployment stack |
+| Future work | **Proposed, not delivered** | Recover missing historical sources, strengthen data/event-time provenance, expand independent test periods, and add automated research CI |
 
-The project began with a historical cryptocurrency limit-order-book comparison. Inspection exposed a deeper evaluation problem: the historical score, a nonoverlapping financial cash ledger and an inventory simulation measure different quantities. Their rankings and uncertainty cannot be substituted for one another.
+No component is marked formally deprecated in repository metadata. “Legacy” below means an older experimental path with incomplete historical reproducibility, not a claim that every command has been removed.
 
-The historical proxy is:
+## Research Motivation
+
+Forecasting benchmarks often rank models by error or correlation. A sequential decision system also maps predictions to actions, carries state forward, and pays costs. Predictive and post-cost rankings can therefore differ. A ranking difference is not, by itself, evidence of statistical superiority, persistent benefit, or a better selection rule.
+
+PEG-Bench grew out of an audit of a historical cryptocurrency limit-order-book comparison. The audit identified distinct estimands that must not be conflated: a forward-target proxy score, cash accounting under a specified non-overlapping ledger, simulated cloud capacity cost, and simulated retail inventory cost. The historical proxy was:
 
 ```text
 position × h-step forward log-return − fee/impact proxy × absolute position change
 ```
 
-Its overlapping forward labels are not reconciled into a portfolio holding schedule, and the historical impact-volatility proxy includes the current forward target. The field named `sharpe` is a sample-count-scaled proxy score, not an annualized portfolio Sharpe ratio. Headline scores average within dates and then across dates; the separate mapping audit concatenates splits. These archived results remain descriptive, with their original interpretation limits.
+Its overlapping forward labels are not reconciled into a portfolio holding schedule, and its historical impact-volatility proxy includes the current forward target. The field named `sharpe` is a sample-count-scaled proxy score, not an annualized portfolio Sharpe ratio. Headline scores average within dates and then across dates; a separate mapping audit concatenates splits. Historical proxy results remain descriptive under these limitations.
 
-## T — Task: separate three questions
+The benchmark separates three questions:
 
-| Evaluation question | Required output | What it does not establish by itself |
+| Question | Evidence | Not established by that evidence alone |
 | --- | --- | --- |
-| Which candidate leads in this evaluation? | Predictive and post-cost rankings with explicit units and rules | A persistent advantage or profitability |
-| Is a candidate difference distinguished from sampling variation? | Paired differences, intervals and a declared resampling/multiplicity scheme | Valid coverage under arbitrary temporal dependence |
-| Does a frozen selection rule improve decisions? | Independent test evaluation after model/rule selection is locked | A gain just because an observed test winner exists |
+| Which candidate leads under a declared evaluation? | Predictive and post-cost rankings with units and fixed rules | Persistent advantage or profitability |
+| Is a paired difference distinguishable from sampling variation? | Paired differences, intervals, resampling units, and multiplicity protocol | Correct coverage under arbitrary temporal dependence |
+| Does a frozen selection rule improve decisions? | Independent test evaluation after selection is locked | A gain simply because a test-set winner was observed |
 
-The engineering task is to make these questions inspectable: preserve each candidate's own state, align external paths for comparison, charge costs once, separate decisions from subsequent outcomes, and retain protocols, results and hashes. The research task is to test where these mechanisms succeed and where their statistical conclusions fail.
+## System Architecture
 
-## A — Action: what was actually built
+The repository has two execution paths. The first is the earlier model-development pipeline; the second is the supported reference ledger and the independent empirical research implementations. The diagram intentionally does not connect them through a shared API.
 
-### Implementation shape
-
-The current implementation is a collection of **Python command-line research programs**, using local files for protocols and artifacts. The callable reference evaluator and experiment-specific implementations coexist. There is no single unified task-adapter API across finance, cloud and retail.
-
-The reference accounting path is implemented as follows. Arrows below show the movement of inputs and recorded results, not a claim that every experiment calls these modules.
+### Experimental Modeling Pipeline
 
 ```mermaid
 flowchart LR
-    I["Aligned session CSV\ncurrent observations + available predictions"] --> L["reference_replay.py\nMapping + candidate ReplayState"]
-    O["Subsequent observed prices"] -->|"accounting only"| L
-    L -->|"LedgerEvent callback"| R["recorded_replay.py\nevents.csv + daily.csv + summary.json"]
-    P["Declared comparison plan\ndates, weights, contrasts, block lengths"] --> B["paired_inference.py\npaired date-block intervals"]
-    R -->|"aligned daily records"| B
-    B --> E["Differences + intervals\nassumptions + provenance"]
+    X["Raw L2 updates + trades<br/>or synthetic fixture"] --> D["src/data<br/>book reconstruction, features, time/volume bars"]
+    D --> N["NPZ panel<br/>LOB tensors, timestamps, returns, metadata"]
+    N --> V["VQ-VAE<br/>codes or continuous latents"]
+    V --> B["Transformer baseline<br/>forward-return prediction"]
+    B --> P["Trajectory rollout +<br/>preference-pair construction"]
+    P --> T["Continuous-action DPO<br/>policy checkpoint"]
+    B --> E["Baseline cost-scan<br/>evaluation"]
+    ACI["Validation predictions<br/>ACI calibration"] --> PE["Artifact-driven policy<br/>backtest entrypoint"]
+    VSET["Prepared validation/test panels<br/>and encoded arrays"] --> PE
+    T --> PE
+    E --> O["JSON / NPZ summaries,<br/>plots, Markdown report"]
+    PE --> O
 ```
 
-`recorded_replay.record_session()` invokes `reference_replay.replay()` and receives its event callbacks. `run_software_demo.py` exercises this complete recording-to-inference path with synthetic fixtures.
+The CPU synthetic integration demo is [`scripts/run_demo.py`](scripts/run_demo.py). It generates toy L2/trade events, builds volume bars, trains a VQ-VAE and baseline, constructs preferences, trains DPO, then runs a **baseline** cost-scan backtest and writes plots/report artifacts. It does not report a DPO improvement. The separate [`scripts/run_peg_bench_dpo_stage.py`](scripts/run_peg_bench_dpo_stage.py) builds ACI calibration and preferences, trains DPO, and invokes policy backtesting from existing prepared panels/checkpoints.
 
-- **Decision time:** `Mapping.target()` receives the current `Decision`, the candidate's previous position and configured fee input. The subsequent price is separate in `MarketStep` and enters realized accounting after the target is chosen. Declared prediction availability, timestamps and price continuity are checked; this does not certify upstream feature construction.
-- **Own state:** each candidate/entity needs its own `ReplayState`, including cash, position, accumulated charges and boundary information. Ordered chunks carry that state forward; the session has one terminal close. Independent entities can be processed separately when no shared portfolio constraint is imposed.
-- **Comparable records:** event and UTC-day summaries retain market fingerprints and coverage information. The inference module checks common dates, entity weights, market paths and terminal treatment. It resamples already realized paired daily outcomes; it does not rerun policies inside bootstrap samples.
-- **Declared scope:** the reference ledger uses current-price accounting and linear fees. It does not model exchange order matching, verified fills, queues, financing or endogenous market impact.
+### Supported Reference Evaluation Path
 
-### Modules and their actual responsibilities
+```mermaid
+flowchart LR
+    I["Aligned session CSV<br/>observations and available predictions"] --> V["reference_replay.py<br/>validate decision and next outcome"]
+    S["Candidate-specific ReplayState<br/>prior position, cash, charges"] --> M["Mapping.target()<br/>uses information available at decision time"]
+    V --> M
+    M --> A["Apply action"]
+    A --> U["Settle and update ledger"]
+    O["Subsequent observed price"] -->|"accounting after the decision"| U
+    S --> U
+    U -->|"LedgerEvent callback"| R["recorded_replay.py<br/>events.csv, daily.csv, summary.json"]
+    R --> B["paired_inference.py<br/>saved daily outputs + frozen plan"]
+    P["Comparison plan<br/>dates, weights, contrasts, blocks"] --> B
+    B --> Q["Paired contrasts, intervals,<br/>assumptions, provenance"]
+```
 
-Paths in this table are under [`research/kdd2027/`](research/kdd2027/).
+`recorded_replay.record_session()` calls `reference_replay.replay()` and receives ledger events. [`run_software_demo.py`](research/kdd2027/run_software_demo.py) exercises recording and paired inference with synthetic fixtures. `paired_inference.py` analyzes already-realized daily outputs; it does not replay policies within bootstrap samples.
 
-| Implementation | What it does | Relationship to the reference path |
+### Component Responsibilities
+
+| Component | Main responsibility | Boundary / relationship |
 | --- | --- | --- |
-| [`reference_replay.py`](research/kdd2027/reference_replay.py), [`recorded_replay.py`](research/kdd2027/recorded_replay.py), [`paired_inference.py`](research/kdd2027/paired_inference.py) | Stateful single-session accounting, comparable saved ledgers and paired date-block analysis | The composable reference path shown above; core logic uses the Python standard library |
-| [`financial_empirical.py`](research/kdd2027/financial_empirical.py) | Trains/evaluates the matched snapshot predictors; implements vectorized cash accounting with lagged spread charges and its own paired analysis | Checks its fee-only vectorized ledger against the scalar reference; the full empirical calculation is separate |
-| [`cloud_empirical.py`](research/kdd2027/cloud_empirical.py), [`cloud_transfer.py`](research/kdd2027/cloud_transfer.py) | Simulates capacity decisions and evaluates frozen models on additional machines | Separate capacity-state simulator; shares file/hash helpers with the financial script |
-| [`retail_empirical.py`](research/kdd2027/retail_empirical.py) | Runs the 2011 observed-sales inventory scenario | Separate inventory-state simulator; shares file/hash helpers, not the financial ledger |
-| [`minimal_mechanism/`](research/kdd2027/minimal_mechanism/README.md), [`finite_mdp.py`](research/kdd2027/finite_mdp.py) | Fits finite-task policies, computes exact values and checks inference/selection; supplies a separate exact MDP reference | Controlled synthetic tasks with their own transition and reward definitions |
-| [`prospective_20261103/dependence.py`](research/kdd2027/prospective_20261103/dependence.py) | Generates persistent paths and measures interval coverage against exact finite-horizon values | Standalone evaluator-calibration experiment |
-| [`prospective_20261103/retail_replication.py`](research/kdd2027/prospective_20261103/retail_replication.py) | Freezes protocol, develops predictors/mappings, locks selection and evaluates the 2010 retail window | Separate integer-inventory implementation with one-day arrivals and terminal rules |
-| [`prospective_20261103/profile_pipeline.py`](research/kdd2027/prospective_20261103/profile_pipeline.py) | Measures actual model inference, accounting, bootstrap, output and process overhead | Standalone synthetic pipeline; process workers handle independent entities |
+| `src/data/` | Parse L2/trade streams, reconstruct book state, derive features and time/volume bars, create sequence datasets | Raw data and derived panels are local files; no database or stream service |
+| `src/models/`, `src/train/` | VQ-VAE representation, Transformer return baseline, continuous Gaussian action policy, and training loops | Root dependencies are broad and unpinned; many configs default to CUDA |
+| `src/preference/` | Roll out candidate trajectories, compare utility/risk metrics, filter and serialize preference pairs | Preference criteria are experiment rules, not human preference labels or market ground truth |
+| `src/simulation/` | Apply position limits, risk stops, fees, and depth/volatility-based impact approximation | No order book matching, queue priority, verified fills, or endogenous market response |
+| `src/eval/`, `src/evaluation/` | Baseline/policy backtests, realism-ladder summaries, metrics, plots, and reports | Offline analysis over prepared panels/checkpoints; not live monitoring |
+| `research/kdd2027/reference_replay.py`, `recorded_replay.py`, `paired_inference.py` | Reference state ledger, event/day recording, and paired date-block inference | Separate composable research path; standard-library core |
+| `research/kdd2027/*_empirical.py`, `finite_mdp.py`, `prospective_20261103/` | Separate finance, cloud, retail, finite-task, dependence, replication, and profiling studies | Task-specific implementations; they do not share a universal simulator |
 
-The reference recorder carries positions across dates; the matched financial experiment closes at the end of each evaluated day. State boundaries are task-specific and should not be hidden behind a claim of one universal backtester.
+## Data and Reproducibility
 
-The name `prospective_20261103` records the planning stage. Its three experiments **were completed on November 3, 2026**; the folder name is not an outstanding-work label.
+### Data Lifecycle
 
-### Stack, artifacts and repository layout
+| Stage | Input/output | Integrity and limitation |
+| --- | --- | --- |
+| Source | Licensed market L2/trade files, public trace/retail datasets, or synthetic fixtures | Raw commercial data and complete reconstructed L2 tensors are not redistributed |
+| Normalize | Order-book reconstruction and feature/bar generation; NPZ panels contain tensors, timestamps, targets, and related features | Multi-day preprocessing supports chronological splits, per-day manifests, checkpointing, and optional process workers; this does not independently verify vendor event-arrival semantics |
+| Train/evaluate | Local checkpoints, encoded arrays, preference pickle files, JSON/CSV/NPZ reports, and figures | Outputs are local filesystem artifacts; run-specific input requirements are documented with each protocol |
+| Freeze/audit | JSON protocols, source/artifact SHA-256 manifests, normalized paper tables | `make check-evidence` validates archive hashes/sizes; it does not numerically rerun every experiment |
 
-The verified research environment uses **Python 3.10, NumPy, pandas, SciPy, scikit-learn, LightGBM and CPU PyTorch**. `openpyxl` reads the retail workbook; `psutil` samples profiling resource use. Matplotlib generates numerical figures as PDF/SVG, and LaTeX builds the paper. Exact direct dependencies are in [research requirements](research/kdd2027/requirements.txt).
+The original multi-day preprocessor defines a four-pair BTC/ETH and Binance/OKX universe, time/volume bars, multiple return horizons, chronological train/validation/test splits, stress-day selection, process-pool workers, and checkpoint files. The public frozen evidence is narrower: a fixed 90-day crypto microstructure setting, with asset/venue/time-period bias. Do not infer broad market generalization from it.
 
-Protocols, selection locks and summaries are JSON; tabular results are CSV; numerical paths are NPZ. Source and artifact hashes support provenance checks. Frozen source bytes are retained so the experiment hash guards remain meaningful. No model API is needed to execute the benchmark or draw its statistical results.
+The newer research release covers different inputs and estimands:
 
-| Location | Role and current status |
-| --- | --- |
-| [`research/kdd2027/`](research/kdd2027/README.md) | Supported research code, tests, frozen protocols and small historical result summaries |
-| [`evidence/completed_20261103/`](evidence/completed_20261103/README.md) | Frozen November results and audits; 310 included files are listed in `PUBLIC_MANIFEST.json` |
-| [`paper/`](paper/README.md) | Current 23-page working preprint, LaTeX, figures, tables and historical ancillary evidence |
-| [`release_validation/`](release_validation/README.md) | Build, test, source-integrity and review records, including known failures |
-| [`src/`](src/), [`configs/`](configs/), [`scripts/`](scripts/), [`tests/`](tests/) | Earlier implementation and utilities; some historical commands depend on an unavailable `peg_bench` package |
-| [`artifact_snapshot/`](artifact_snapshot/), [`paper_tables/`](paper_tables/), [`review_bundle/`](review_bundle/) | Historical proxy evidence and audits, distinct from new cash/inventory ledgers |
-| [`docs/`](docs/) | Existing GitHub Pages presentation of the earlier study; use `paper/main.pdf` for the updated paper |
+- **Finance:** exact authorized snapshots for 11 dates from 2025-09-28 to 2025-10-08, split 5/2/4 days. The original event-arrival timing was not recovered, so this is not a validated causal feed replay.
+- **Cloud:** Alibaba 2018 machine-usage trace transformed into a capacity simulation; not measured production savings.
+- **Retail:** [UCI Online Retail (2011)](https://doi.org/10.24432/C5BW33) and the separate [Online Retail II workbook (2010)](https://doi.org/10.24432/C5CG6D), both attributed under CC BY 4.0. The 2010 experiment is a same-merchant assessment, not cross-merchant validation.
+- **Synthetic studies:** finite MDP and dependent-path coverage experiments use controlled artificial environments; their statistical results do not certify coverage for real series.
 
-### Run the supported code
+The public release excludes raw vendor feeds, full processed tensors, model checkpoints, and per-observation predictions. See the [research guide](research/kdd2027/README.md), [empirical protocols](research/kdd2027/EMPIRICAL_PROTOCOL_20261015.md), [cloud protocol](research/kdd2027/CLOUD_EMPIRICAL_PROTOCOL_20261015.md), [retail protocol](research/kdd2027/RETAIL_EMPIRICAL_PROTOCOL_20261015.md), and [release scope](RELEASE_SCOPE.md) before attempting a full rerun.
 
-From a fresh clone on Linux, use the verified Python 3.10 environment and the research dependency file:
+### Selected Completed Findings
+
+These are distinct studies with different metrics and sampling units.
+
+| Study | Observed result | Scope of inference |
+| --- | --- | --- |
+| Matched finance, four test dates | At 5 s, under validation-selected combined mappings and 3 bps plus lagged spread, VQ64 minus LightGBM mean daily cash difference is **+66.7 USDT**; pointwise 95% one-day-block interval **[−83.7, 245.5]** | Interval includes zero; mean cash outcomes remain negative; snapshot/event timing limitations apply |
+| Retail, 2011 window | LightGBM simulated cost is **2.57%** below Ridge | Exploratory comparison; paired date-block intervals exclude zero, but this is not a causal savings estimate |
+| Frozen retail assessment, 2010 window | Selected LightGBM cost is **3.90%** below selected Ridge; MSE and utility select the same LightGBM, so incremental selection gain is **zero** | Same merchant as 2011, fixed products and fitted policies |
+| Independent-episode finite task | Nominal 95% coverage is **92.0%, 94.2%, 94.2%** at 16, 64, and 256 episodes; primary-cost selection gain is zero | The 16-episode result undercovers; larger estimates are compatible with 95% within Monte Carlo uncertainty |
+| Controlled dependence calibration | At persistence 0.98 over 256 days, null coverage is **47.6% / 77.0%** for one- / four-day blocks | Synthetic-path result; short blocks under-cover in this design, not a measured empirical-series guarantee |
+| Pipeline profiling | 14 configurations × 3 repeats = **42 runs**; million-event synthetic workloads took **1.180–3.770 s**, maximum sampled process-tree RSS **532.2 MiB** | Two small eight-feature Ridge predictors and uncontrolled host/cache load; not market throughput or a general speedup claim |
+
+Cloud capacity results reverse relative performance across two test dates. See the source tables and qualifications in the [paper](paper/main.pdf) and [completed evidence](evidence/completed_20261103/README.md).
+
+## Installation and Usage
+
+### Supported Research Environment
+
+The bounded research release is validated on Linux with Python 3.10+ and the pinned CPU dependencies in [`research/kdd2027/requirements.txt`](research/kdd2027/requirements.txt): NumPy 1.26.4, SciPy 1.14.1, scikit-learn 1.5.2, LightGBM 4.5.0, pandas 2.2.3, Matplotlib 3.9.2, PyTorch 2.5.1+cpu, openpyxl 3.1.5, and psutil 6.1.1. From a fresh clone:
 
 ```bash
 git clone https://github.com/computational-decision-lab/peg-bench.git
@@ -107,53 +151,100 @@ make test-research
 make check-evidence
 ```
 
-The 74 research tests use synthetic inputs. They require no licensed market feed or dataset download. Run a small complete ledger-to-inference example without third-party Python packages:
+The suite uses synthetic inputs and does not download or refit empirical datasets. Run the complete standard-library replay/inference demonstration in a fresh temporary directory:
 
 ```bash
-# Choose an output path that does not already exist.
-python -S research/kdd2027/run_software_demo.py --output-dir /tmp/peg-demo-new
+demo_root="$(mktemp -d)"
+python -S research/kdd2027/run_software_demo.py --output-dir "$demo_root/run"
 ```
 
-This produces session ledgers, a declared comparison plan, paired results and a manifest. It is a software demonstration, not an additional empirical result. With TeX Live and `latexmk` installed, `make paper` rebuilds the manuscript.
+This is software validation only, not an additional historical result. The [research README](research/kdd2027/README.md) documents reference replay, paired inference, empirical commands, input schemas, and output-directory requirements.
 
-For full runs, use the [task-specific instructions](research/kdd2027/README.md), [finite-task recipe](research/kdd2027/minimal_mechanism/README.md) and [November extension recipe](research/kdd2027/prospective_20261103/README.md). Retail needs the official UCI input; cloud needs its source trace; financial reruns need authorized snapshots in the expected format. Always choose fresh output directories. Six large synthetic profiling inputs are omitted from the release and regenerated from recorded seeds.
+### Experimental Root Pipeline
 
-## R — Result: completed work and observed findings
+The root [`requirements.txt`](requirements.txt) is unpinned and includes optional notebook/logging packages; it is not the supported reproducible environment. The pinned research environment includes the core libraries needed by the CPU synthetic demo. Run it outside the repository working tree so its fixed `outputs/demo` path cannot collide with existing artifacts:
 
-The rows below are separate studies. Their metrics, time periods and resampling units are not interchangeable. Values are documented in the [paper](paper/main.pdf), [historical task summaries](research/kdd2027/experiments/) and [November evidence](evidence/completed_20261103/).
+```bash
+source .venv/bin/activate
+python -m pip install tqdm pyyaml  # root trainer and YAML-configured CLIs; omitted from the research lock file
+repo_root="$(pwd)"
+demo_root="$(mktemp -d)"
+(cd "$demo_root" && "$repo_root/.venv/bin/python" "$repo_root/scripts/run_demo.py")
+```
 
-| Completed study | Observed result | Interpretation limit |
-| --- | --- | --- |
-| Matched finance, four test dates | At 5 s under validation-selected combined mappings and 3 bps plus lagged spread, VQ64 minus LightGBM mean daily cash difference is **+66.7 USDT**; pointwise 95% interval with one-day blocks **[−83.7, 245.5]** | The interval spans zero and mean cash results remain negative. Snapshot construction/event availability remain unverified |
-| Retail, 2011 window | LightGBM simulated cost is **2.57%** below Ridge; paired date-block intervals exclude zero | Exploratory comparison in one observed-sales scenario; no causal business-savings claim |
-| Cloud-capacity simulation | Relative model performance reverses across two test dates | Date-sensitive simulation evidence, not established production savings |
-| Independent-episode finite task | Nominal 95% coverage is **92.0%, 94.2%, 94.2%** at 16, 64, 256 episodes; primary-cost selection gain is zero | The 16-episode result undercovers; larger-sample estimates are compatible with 95% within Monte Carlo uncertainty, not a guarantee |
-| Dependent-path calibration | At persistence **0.98**, 256 days: null coverage **47.6% / 77.0%** for one- / four-day blocks | Fixed short blocks fail in this controlled process; rates do not establish coverage for empirical series |
-| Frozen retail assessment, 2010 window | Selected LightGBM cost is **3.90%** below selected Ridge; MSE and utility select the same LightGBM, so selection gain is **zero** | Same merchant as 2011, not cross-business validation or a new ranking reversal |
-| Complete-pipeline profiling | **14 configurations × 3 repeats = 42 runs**; million-event runs **1.180–3.770 s**; maximum sampled process-tree RSS **532.2 MiB** | Two small eight-feature Ridge predictors, uncontrolled cache/host load; not market-scale throughput or general parallel speedup |
+The demo writes synthetic data and model artifacts under `outputs/demo/` in that temporary directory. For the config-driven pipeline, Make targets are declared in [`Makefile`](Makefile): `make preprocess`, `make train-vqvae`, `make train-baseline`, `make build-preferences`, `make train-dpo`, and `make evaluate`. These require the expected raw panels, checkpoints, and intermediate files. Review YAML paths and device settings before running: several historical configs contain machine-specific absolute paths or default to CUDA. A new output directory is recommended for every run.
 
-**Engineering validation recorded on December 4, 2026:**
+The separate [`scripts/run_peg_bench_dpo_stage.py`](scripts/run_peg_bench_dpo_stage.py) consumes prepared train/validation/test panels, encoded arrays, a baseline checkpoint, and validation predictions for ACI calibration. It freezes preference construction and trains a DPO checkpoint before calling the policy backtest. It is a research-stage command, not part of the minimal synthetic demo and not a service deployment.
 
-- **74 research tests passed:** 29 replay/inference, 8 empirical accounting, 11 finite evaluation, 6 mechanism training and 20 extension checks; dependency checks passed.
-- **22 website checks passed.** The legacy root suite had **16 passes and two import errors**. `make test` still encounters these errors; `make test-research` is the supported research suite.
-- **310 frozen-evidence files and 65 copied source/protocol/summary files** passed hash checks. The paper source archive compiled independently with matching extracted PDF text; no overfull boxes or unresolved references remained. Four underfull text-box warnings remain.
-- A document/result review using Claude Opus found no confirmed blocking numerical or scientific-scope inconsistency in its supplied packet. This was not an experiment execution or acceptance assessment; see [the review and qualification](release_validation/opus_review.md).
+There is no project package installer (`pyproject.toml`/`setup.py`), service process, database migration, or API server. `make paper` builds `paper/main.tex` and requires TeX Live with `latexmk`.
 
-## T — Takeaways: present scope and next development steps
+## Testing and Engineering Quality
 
-The implemented evaluator makes comparisons auditable, but correct state accounting alone does not ensure calibrated inference or useful model selection. Undercoverage and zero selection gain are retained research results, not removed as unsuccessful experiments.
+### Recorded Validation
 
-| Area | Current status | Next concrete step |
-| --- | --- | --- |
-| Reference ledger, paired inference and synthetic validation | Implemented and tested | Extend only with declared task semantics and corresponding checks |
-| Unified software architecture | Independent task programs plus a composable reference path | A common task interface is future refactoring; it is not implemented in this release |
-| Historical preprocessing package | `peg_bench.data.window_index` and `panel_builder` are missing; other archived commands also import missing modules | Recover original source or separately implement and validate replacements; do not claim historical equivalence from test success alone |
-| Financial reconstruction | Matched forecasts, complete configurations and raw-event timing are not fully available | Recover authoritative inputs and timing provenance before claiming full replay or leakage-free evaluation |
-| Statistical/generalization evidence | Fixed-block undercoverage and same-merchant limits documented | Freeze new interval-method studies and evaluate unseen periods or additional merchants |
-| Paper | Buildable working preprint | Apply target-venue format, length and anonymization requirements before submission |
+The release validation snapshot recorded on 2026-12-04 reports:
 
-The legacy-source investigation is recorded in [the import diagnosis](release_validation/legacy_import_diagnosis.json). The archived [`reproduce_tables.py`](artifact_snapshot/scripts/reproduce_tables.py) prints a source map with original-machine paths; it does not regenerate the tables. Historical summaries support inspection, not complete score-path replay. The [release scope](RELEASE_SCOPE.md) specifies these boundaries.
+- **74 supported research tests passed:** 29 replay/inference, 8 empirical accounting, 11 finite-task evaluation, 6 mechanism-training, and 20 November-extension tests; pinned-environment dependency check passed.
+- **22 static-site checks passed.**
+- **Legacy root tests:** 16 passed and two import errors because `peg_bench.data.window_index` and `peg_bench.data.panel_builder` are missing. Four other archived modules import missing package components. `make test` therefore remains failing; this is not hidden by the supported research suite.
+- **Integrity:** 310 frozen-evidence files passed manifest hash/size checks; 65 copied research sources/protocols/summaries passed recorded hash checks. Integrity checks do not rerun model fitting or numerical analyses.
+- **Paper build:** the 23-page working preprint compiled with no unresolved references or overfull boxes in the recorded check; four underfull warnings remain. Target-venue checks are outstanding.
 
-Code is released under the [MIT license](LICENSE). External datasets keep their own terms: the UCI retail derivatives are attributed under [CC BY 4.0](evidence/completed_20261103/README.md). Raw commercial feeds and reconstructed commercial L2 tensors are excluded. The [Hugging Face evidence mirror](https://huggingface.co/datasets/colin-wang-research/peg-bench) requires approved authenticated downloads; it is not needed for the synthetic quick start.
+Run `make test-research` and `make check-evidence` for the supported path. The only GitHub Actions workflow, [`.github/workflows/pages.yml`](.github/workflows/pages.yml), deploys static `docs/` on pushes to `main` or manual dispatch. It does not run Python tests or build the paper.
 
-[Earlier research website](https://computational-decision-lab.github.io/peg-bench/) · [Current paper source](paper/README.md) · [Full validation record](release_validation/README.md)
+### Performance, Reliability, and Observability
+
+- The multi-day data builder supports bounded chunk processing, optional process workers, per-day checkpoints, and protocol/manifest outputs. The profiling experiment measures an offline synthetic workload; it does not establish exchange-scale throughput.
+- Replay/inference paths validate input continuity, common coverage, market fingerprints, terminal treatment, and declared comparison plans. Hash manifests provide artifact integrity evidence, not semantic correctness on their own.
+- Scripts generally emit console output and local JSON/CSV reports. There is no centralized logging, metrics backend, alerting, service health check, scheduler, or high-availability/recovery layer.
+- Output artifacts are filesystem-based. No automated backup/restore, transactional artifact store, or operational rollback procedure is provided.
+- Simulation uses fees and a visible-depth/volatility impact approximation, bounded by configured slippage; it does not perform matching-engine execution or model queue position, latency, financing, or market feedback.
+
+## Security and Operational Boundaries
+
+- This is a local/offline CLI research repository, not a network service. Authentication, authorization/RBAC, tenant isolation, and API access controls are not applicable implementations because those service surfaces do not exist.
+- The legacy Tardis downloader reads `TARDIS_API_KEY` from the environment (and accepts a CLI argument). No API key or commercial raw feed is included. Prefer an environment/secret manager over command-line arguments, shell history, or committed config files; check vendor terms before downloading or redistributing data.
+- Several old YAML/scripts retain machine-specific paths. Replace them with paths in your own environment before use; do not treat those values as portable defaults.
+- No personal data is intentionally included. Public results are normalized evidence derived from licensed market sources; they are not trading advice or a guarantee of execution quality.
+
+## Repository Map
+
+```text
+.
+├── src/                         # Earlier data, model, preference, simulation, evaluation modules
+├── scripts/                     # CLI entry points, experiment orchestration, audit utilities
+├── configs/                     # YAML experiment configurations (some historical paths need editing)
+├── tests/                       # Legacy root test suite; known missing-package import errors
+├── research/kdd2027/            # Supported reference and task-specific research implementations
+├── evidence/completed_20261103/ # Frozen normalized evidence, protocols, and audits
+├── paper/                       # Working paper, LaTeX sources, figures, and tables
+├── artifact_snapshot/           # Historical proxy artifacts; not a complete raw-data replay
+├── docs/                        # Static research website deployed through GitHub Pages
+├── site_tests/                  # Static-site contract tests
+├── release_validation/          # Recorded tests, integrity, build, and review results
+├── Makefile                     # Local demo/train/test/evidence/paper targets
+└── .github/workflows/pages.yml  # Static Pages deployment only
+```
+
+## Known Gaps and Engineering Priorities
+
+These are recommended priorities based on the inspected repository, not a promise of scheduled delivery.
+
+1. **Restore or retire missing historical modules deliberately.** Recover the original `peg_bench.data.*` sources or validate a replacement and then repair the root tests; do not claim historical equivalence from a green research-only suite.
+2. **Make the reproducible environment consistent.** Pin and document a supported environment for the root modeling pipeline, normalize machine-specific config paths, and add Python tests plus evidence checks to CI.
+3. **Strengthen empirical provenance.** Recover authoritative finance event-time inputs, verify snapshot construction, and expand held-out periods/merchants with a frozen statistical protocol.
+4. **Keep operational scope proportionate.** If the project becomes a service, first define its threat model and run lifecycle, then add credentials isolation, structured logs/metrics, health checks, recovery, and deployment controls. These are not needed to present the current offline artifact as a service.
+
+## Further Documentation and License
+
+- [Research implementation and commands](research/kdd2027/README.md)
+- [Statistical protocol](research/kdd2027/STATISTICAL_PROTOCOL.md)
+- [Finite-task implementation](research/kdd2027/minimal_mechanism/README.md)
+- [Completed November experiments](research/kdd2027/prospective_20261103/README.md)
+- [Release scope](RELEASE_SCOPE.md) and [release validation](release_validation/README.md)
+- [`DESIGN.md`](DESIGN.md) and [`PRODUCT.md`](PRODUCT.md) describe the static research website's presentation/product requirements; they are not backend architecture specifications.
+- [Working paper](paper/main.pdf) and [paper build notes](paper/README.md)
+
+Code is licensed under the [MIT License](LICENSE). External datasets retain their own conditions. UCI Online Retail and Online Retail II derivatives are attributed under [CC BY 4.0](evidence/completed_20261103/README.md). Raw commercial feeds and reconstructed L2 tensors are excluded from this release.
+
+[Research website](https://computational-decision-lab.github.io/peg-bench/) · [GitHub repository](https://github.com/computational-decision-lab/peg-bench)
